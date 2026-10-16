@@ -1,12 +1,28 @@
 # ARC VCC 2026 — Cursor Execution Prompts + Frontier Research Gate 01
 
-**Version:** 1.5 · **Date:** October 16, 2026 · **Companion to:** `ARC_VCC_2026_Winning_Engineering_Roadmap.md` v2.7
+**Version:** 1.6 · **Date:** October 16, 2026 · **Companion to:** `ARC_VCC_2026_Winning_Engineering_Roadmap.md` v2.8
 
 **Purpose:** Start now, spend minimally without compromising the science, obtain a functioning *trained* and rules-defensible VCC 2026 validation submission and a real offline scientific benchmark, then use independent frontier-model reasoning to choose the **next research direction**. This runbook covers **Gate 01 (the first October 18 baseline/triage decision)**, not the entire final-round campaign.
 
 **Important definitions:** (a) **Format gate:** official `vcc prep` accepts the actual 360,000-cell model-generated validation file. (b) **Public gate:** Arc scores an actual A/B/C submission. (c) **Scientific gate:** on *public experimentally measured data withheld from training*, our model is compared with controls/global-template baselines under an evaluator aligned with the 2026 metric profile. Public H1 benchmark scores are *development diagnostics*, **not** official 2026 A/B/C leaderboard scores. The scientific gate is permitted to report insufficient evidence; never invent a held-out score.
 
 **Time sequence:** C00 → C01 → C02 (locally); **C03** opens RunPod; C04 → C05 → C06 → C07 on RunPod; C08 locally compiles the evidence. Run frontier *Scout A and Scout B* while C03–C07 are in progress; the adjudicator only acts after the evidence is assembled. Ask a human before any actual VCC submission or paid cloud provisioning.
+
+---
+
+## C04B hotfix — actual target-label coverage changes the C05 data priority (v1.6)
+
+**Read** `docs/C04B_GWPS_DATA_PRIORITY_ADDENDUM.md` and run `scripts/c04b_gwps_audit.py` on RunPod after downloading the official Figshare **K562 genome-wide raw pseudobulk file**. C04 essential-only screens have **0/300 exact target overlap**, not merely low coverage. The user/agent estimated that 241/300 panel genes are expressed in K562; **this does not prove that 241 are observed, QC-valid perturbations in the new file**. Explicitly inspect `obs` target labels, controls/guide metadata, response quality and missingness; require source MD5 and SHA256. Do not load the full matrix, open sealed Jiang, or silently replace W1 baseline. C04B is a **parallel urgent source acquisition**, not a replacement for C05/C06 submission gates.
+
+**Corrected research sequence:** Protect and record two-source C05 W1 baseline → simultaneously audit 375-MB GWPS → compare one GWPS-augmented W1 / trained retrieval model on *exactly the same* Jiang development fold → choose following experiments from measured behavior. DepMap remains useful for low-signal/absent targets; Nadig is next to add donor contexts, **not assumed to add novel panel target identities**. PIE/H1 remain conditional. Recompute Jiang A549 seen/unseen classifications for the *augmented* training universe; the old 42/176 is only applicable to the original frozen corpus.
+
+**Report required by GPT-GATE01:** exact 300-panel observed-target overlap vs usable-QC-target overlap, per-target response quality, number of newly supervised expression genes (if any), original-vs-augmented paired score deltas on proper 218-target **proxy** diagnostics, data-manifest/source hashes, and whether this addition *actually* improves target-specific response. Do not report original A549 outcomes as direct evidence of performance on the official 300-target A/B/C or unseen D/E/F panels. Any new public response vectors used for inference are authorized via the organizer's October 16 reply but must be selected by a trained algorithm, with complete source and fold provenance.
+
+**Optional Cursor prompt C04B (run on RunPod, no restart):**
+
+```text
+You are implementing urgent C04B GWPS data-acquisition and coverage QC for our personal ARC VCC 2026 repo. Read docs/C04B_GWPS_DATA_PRIORITY_ADDENDUM.md, docs/ARC_VCC_2026_Winning_Engineering_Roadmap.md and all C04 manifests. Keep original C05 baseline, sealed folds, exact controls and decoder unchanged. Check Figshare article 20029387 and file 35774443 live metadata, download only K562_gwps_raw_bulk_01.h5ad on persistent storage, verify actual MD5 and SHA-256, and inspect target labels in .obs using backed mode. Run scripts/c04b_gwps_audit.py with correct official panel path and explicit obs-column arguments if needed. Separately quantify raw target presence and QC-valid/strong-response donor coverage; compare expected 241 expressed targets with actual targeted entries, and correct mistaken assumptions. Record source collection day 8 vs essential day 6. Measure training target union after GWPS and Jiang A549 seen/unseen reassignment without touching sealed contexts. If time remains, build a **registered optional** C05-GWPS W1 and trained same-target retrieval comparison against unchanged W1 on identical dev data, same count decoder, train-only hyperparameters. No test labels in fitting. If integration threatens a valid first submission, stop at the coverage report and queue the challenger. Return exact verified counts, files/checksums, runtime/billing estimate, tests, and GO/DEFER reason.
+```
 
 ---
 
@@ -82,7 +98,7 @@ Independent `SCOUT_A.md` and `SCOUT_B.md` independently prioritized **learned ta
 ### Added paste-ready GPT prompt — GPT-COMPETITIVE-GAP (run as part of Gate 01, not before experimental data)
 
 ```text
-You are an independent VCC 2026 score and science portfolio analyst. Maximize the PROBABILITY of a legally valid first place on withheld D/E/F, not the appearance of beating the A/B/C leaderboard through overfitting. Attached: roadmap v2.6, official cell-eval2 scorer definitions and reference-anchor config, our C05-C08 measured six-score matrices by context, provenance/fold manifests, Scout A/B, and (for competitor context only) the October 14 screenshot showing Illumina iCell at 0.4610 with PDS .874 EXPR .787 JAC .088 NMAE .419 FID .153 REACH .444. No inference about iCell architecture/data is authorized from six scores. Never treat public competitor score as a training label.
+You are an independent VCC 2026 score and science portfolio analyst. Maximize the PROBABILITY of a legally valid first place on withheld D/E/F, not the appearance of beating the A/B/C leaderboard through overfitting. Attached: roadmap v2.8, official cell-eval2 scorer definitions and reference-anchor config, our C05-C08 measured six-score matrices by context, provenance/fold manifests, Scout A/B, and (for competitor context only) the October 14 screenshot showing Illumina iCell at 0.4610 with PDS .874 EXPR .787 JAC .088 NMAE .419 FID .153 REACH .444. No inference about iCell architecture/data is authorized from six scores. Never treat public competitor score as a training label.
 
 1. Audit availability of honest whole-context plus unseen-target biological holdouts, exact 300-panel scoring, official scaler anchors, and independent test-set coverage. If incomplete, explicitly label proxy/inconclusive.
 2. For each of W1, H-ID, H-AMP, H-DE, H-MOE and H-DIST, use OUR actual measured error clusters and ablations (where available) to estimate a DIRECTIONAL six-component delta vector and risk; do not manufacture decimal score gains without held-out evidence. Compute net aggregate gain as sum of scaled deltas / 6 only if exact comparable anchors exist. Distinguish reference span leverage from feasibility of changing the raw metric. Recompute EXPR as a panel-wide ratio, never a per-target score average.

@@ -1,8 +1,22 @@
 # ARC Virtual Cell Challenge 2026 — First-Place Engineering Roadmap
 
-**Version:** 2.7 (October 16 organizer permissions clarification; retains v2.6 prior-art and scorer work) | **Prepared:** October 16, 2026 | **Objective:** Highest validated final-test score, not merely the highest unvalidated leaderboard result | **Team:** Solo developer supported by coding/research agents
+**Version:** 2.8 (October 16 GWPS target-coverage correction; retains v2.7 permissions and prior research) | **Prepared:** October 16, 2026 | **Objective:** Highest validated final-test score, not merely the highest unvalidated leaderboard result | **Team:** Solo developer supported by coding/research agents
 
 > **Operating thesis:** Predict the biological perturbation-response statistics as accurately as possible using trained models, then compile those predictions into biologically defensible, raw-count single-cell outputs with minimal unnecessary scoring loss. Treat compliance and scientific integrity as part of the optimization problem, not paperwork after the fact.
+
+## October 16 C04B priority correction — genome-wide K562 target coverage (v2.8)
+
+**ACTION NOW:** The frozen C04 **essential-only** screens have **zero exact perturbation-target overlap with the 300 official validation targets**, despite 2,395 training perturbations. Local separate analyses reported 241/300 targets expressed on the K562 training expression axis, but **expression-axis coverage is not perturbation supervision**. The latter covers 9,357/18,533 scored expression genes and leaves 9,176 response dimensions without direct supervised measurements.
+
+**Critical source:** Replogle's independently licensed CC BY 4.0 K562 **genome-wide** day-8 screen, available as `K562_gwps_raw_bulk_01.h5ad` (Figshare file ID `35774443`; agent-reported 374,587,922 bytes, expected MD5 `4570b53c9d62ff6df281e622f0350060`). Unlike the day-6 K562 essential screen, it assays genome-wide expressed perturbation targets. However, the **real usable panel-target overlap remains unverified until its `obs` is inspected and quality-control filters are applied**. Do not declare 241 targets measured merely because 241 are expressed. Official Figshare deposit: https://plus.figshare.com/articles/dataset/_Mapping_information-rich_genotype-phenotype_landscapes_with_genome-scale_Perturb-seq_Replogle_et_al_2022_processed_Perturb-seq_datasets/20029387
+
+**Priority order for the next two days:** (0) retain the original immutable C05 baseline and first-valid-submission gate; **(1) obtain and audit the ~375 MB K562 GWPS pseudobulk immediately**, preferably in parallel with C05 baseline fitting; (2) audit/licensed DepMap gene-functional priors for unmeasured or noisy target responses and final-panel generalization; (3) test a GWPS-augmented learned response predictor / trained same-target retrieval with unchanged decoder and heldout; (4) obtain Nadig HepG2/Jurkat as additional *contexts* if still beneficial; (5) defer Arc H1 heavy counts to decoder calibration and PIE full integration until a valid submission path is secure. The Nadig essential panels may add **zero new official target identities**, so prior Nadig-first advice is superseded for *validation-target coverage*.
+
+**Never contaminate evidence:** The published genome-wide source is **K562 day 8**, not the same intervention as K562 essential day 6: track as separate experiment/assay even where cell line matches. Treat absent measured gene as missing, not zero. Upon GWPS integration, **recompute the seen/unseen breakdown of Jiang A549 using the augmented training-target universe**; do not continue labeling 176 genes unseen without recomputing. Preserve four sealed Jiang contexts. A549 is a 218-target Mixscale proxy, not an official 300-target VCC full score. The 300 A/B/C validation panel can only be used as a **target list/input**, not a response-label training source.
+
+**Read the executable addendum** `docs/C04B_GWPS_DATA_PRIORITY_ADDENDUM.md`; run `scripts/c04b_gwps_audit.py` against the actual downloaded h5ad. Make no claim of measured score gain until a paired held-out ablation succeeds.
+
+---
 
 ## October 16 organizer clarification — permissions resolved, optional competitive branches unlocked (v2.7)
 
