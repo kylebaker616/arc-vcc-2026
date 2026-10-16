@@ -166,6 +166,7 @@ def _cmd_runpod_preflight(args: argparse.Namespace) -> int:
         repo=Path.cwd(),
         with_pytest=args.with_pytest,
         remote_health_path=args.remote_health,
+        owner_approved=args.owner_approved,
     )
     bill = document["bill"]["scenarios"]["c03_bootstrap"]
     print(
@@ -177,6 +178,134 @@ def _cmd_runpod_preflight(args: argparse.Namespace) -> int:
         f"pod_created_by_agent=False"
     )
     return 0 if document["local_bootstrap_ready"] else 1
+
+
+def _cmd_build_c04(args: argparse.Namespace) -> int:
+    apply_local_thread_caps()
+    from vcc26.io.step_c04 import write_c04
+
+    document = write_c04(
+        args.step_out,
+        repo=Path.cwd(),
+        replogle_k562=args.replogle_k562,
+        replogle_rpe1=args.replogle_rpe1,
+        jiang_zip=args.jiang_de,
+        h1_zip=args.h1_zip,
+        processed_dir=args.processed_dir,
+        report_dir=args.report_dir,
+        family_path=args.family_path,
+        acquire_families=not args.skip_family_download,
+    )
+    print(
+        f"build-c04 status={document['status']} "
+        f"scientific_gate={document['scientific_gate']} "
+        f"train_contexts={document['n_training_contexts']} "
+        f"holdout_contexts={document['n_development_holdout_contexts']} "
+        f"sealed_contexts={document['n_sealed_contexts']} "
+        f"mol_z={document['mol_z_status']} "
+        f"pie={document['pie_status']} "
+        f"h1_in_training={document['h1_in_training']}"
+    )
+    return 0 if document["status"] == "pass" else 1
+
+
+def _cmd_train_c05(args: argparse.Namespace) -> int:
+    apply_local_thread_caps()
+    from vcc26.io.step_c05 import write_c05
+
+    panel = args.panel
+    if panel is None:
+        from os import environ
+
+        root = environ.get("VCC_DATA_ROOT", "/workspace/vcc-data")
+        panel = Path(root) / "pert_counts.csv"
+    command = (
+        "uv run vcc26 train-c05 "
+        f"--processed-dir {args.processed_dir} "
+        f"--checkpoint-dir {args.checkpoint_dir} "
+        f"--report-dir {args.report_dir} "
+        f"--gwps {args.gwps} "
+        f"--panel {panel} "
+        f"--step-out {args.step_out}"
+    )
+    document = write_c05(
+        args.step_out,
+        repo=Path.cwd(),
+        processed_dir=args.processed_dir,
+        checkpoint_dir=args.checkpoint_dir,
+        report_dir=args.report_dir,
+        gwps_path=args.gwps,
+        panel_path=panel,
+        command=command,
+    )
+    seen = _stratum_mean(document, "seen")
+    unseen = _stratum_mean(document, "unseen")
+    audit = document["c04b_grouping_audit"]
+    print(
+        f"train-c05 status={document['status']} "
+        f"scientific_gate={document['scientific_gate']} "
+        f"checkpoint={document['checkpoint']['path']} "
+        f"weights_sha256={document['checkpoint']['weights_sha256']} "
+        f"seen_residual_pearson={seen} "
+        f"unseen_residual_pearson={unseen} "
+        f"grouped_loo={audit.get('grouped_k562_protocol', {}).get('mean_residual_pearson')} "
+        f"gwps_promoted={document['gwps_challenger']['promoted']} "
+        f"sealed_opened={document['sealed']['opened_for_selection']}"
+    )
+    return 0 if document["status"] == "pass" else 1
+
+
+def _cmd_decode_c06(args: argparse.Namespace) -> int:
+    apply_local_thread_caps()
+    from vcc26.io.step_c06 import default_bundle, write_c06
+
+    bundle = args.bundle if args.bundle is not None else default_bundle()
+    command = (
+        "uv run vcc26 decode-c06 "
+        f"--checkpoint {args.checkpoint} "
+        f"--bundle {bundle} "
+        f"--processed-dir {args.processed_dir} "
+        f"--out-dir {args.out_dir} "
+        f"--step-out {args.step_out} "
+        f"--seed {args.seed}"
+    )
+    if args.allow_fixture:
+        command += " --allow-fixture"
+    document = write_c06(
+        args.step_out,
+        repo=Path.cwd(),
+        checkpoint_path=args.checkpoint,
+        bundle=bundle,
+        processed_dir=args.processed_dir,
+        out_dir=args.out_dir,
+        command=command,
+        seed=args.seed,
+        allow_fixture=args.allow_fixture,
+        max_contexts=args.max_contexts,
+        max_targets=args.max_targets,
+        cells_per_target=args.cells_per_target,
+        diagnostic_cells=args.diagnostic_cells,
+    )
+    distribution = document.get("count_distribution_blocker")
+    print(
+        f"decode-c06 status={document['status']} "
+        f"ready_for_c07={document.get('ready_for_c07')} "
+        f"ready_for_c08={document.get('ready_for_c08')} "
+        f"packaging_blocker={document.get('packaging_blocker')} "
+        f"count_distribution_measured="
+        f"{None if not isinstance(distribution, dict) else distribution.get('measured')} "
+        f"w1_refit={document.get('w1_refit')} "
+        f"official_scores_claimed={document.get('official_scores_claimed')}"
+    )
+    return 0 if document["status"] == "pass" else 1
+
+
+def _stratum_mean(document: dict[str, object], stratum: str) -> object:
+    summaries = document["proxy_evaluation"]["summaries"]  # type: ignore[index]
+    for row in summaries:
+        if row["model"] == "W1" and row["stratum"] == stratum:
+            return row["residual_pearson_mean"]
+    return None
 
 
 def _cmd_validate_contract(args: argparse.Namespace) -> int:
@@ -269,7 +398,72 @@ def main(argv: list[str] | None = None) -> int:
     preflight.add_argument("--out", type=Path, default=Path("reports/steps/C03.json"))
     preflight.add_argument("--with-pytest", action="store_true")
     preflight.add_argument("--remote-health", type=Path, default=None)
+    preflight.add_argument(
+        "--owner-approved",
+        action="store_true",
+        help="Record that the owner already provisioned this pod. Does not create or pay for one.",
+    )
     preflight.set_defaults(func=_cmd_runpod_preflight)
+
+    c04 = sub.add_parser(
+        "build-c04",
+        help="Build licensed CRISPRi response tables and whole-context folds.",
+    )
+    c04.add_argument("--replogle-k562", type=Path, required=True)
+    c04.add_argument("--replogle-rpe1", type=Path, required=True)
+    c04.add_argument("--jiang-de", type=Path, required=True)
+    c04.add_argument("--h1-zip", type=Path, default=None)
+    c04.add_argument("--processed-dir", type=Path, default=Path("data/processed/c04"))
+    c04.add_argument("--report-dir", type=Path, default=Path("reports"))
+    c04.add_argument("--family-path", type=Path, default=Path("data/raw/hgnc_complete_set.txt"))
+    c04.add_argument("--step-out", type=Path, default=Path("reports/steps/C04.json"))
+    c04.add_argument(
+        "--skip-family-download",
+        action="store_true",
+        help="Do not fetch HGNC groups. Family blocking stays unavailable without a local file.",
+    )
+    c04.set_defaults(func=_cmd_build_c04)
+
+    c05 = sub.add_parser(
+        "train-c05",
+        help="Fit the essential-only W1 baseline. Does not open sealed Jiang responses.",
+    )
+    c05.add_argument("--processed-dir", type=Path, default=Path("data/processed/c04"))
+    c05.add_argument("--checkpoint-dir", type=Path, default=Path("checkpoints/c05"))
+    c05.add_argument("--report-dir", type=Path, default=Path("reports"))
+    c05.add_argument(
+        "--gwps",
+        type=Path,
+        default=Path("data/raw/replogle/K562_gwps_raw_bulk_01.h5ad"),
+    )
+    c05.add_argument("--panel", type=Path, default=None)
+    c05.add_argument("--step-out", type=Path, default=Path("reports/steps/C05.json"))
+    c05.set_defaults(func=_cmd_train_c05)
+
+    c06 = sub.add_parser(
+        "decode-c06",
+        help="Decode the frozen C05 checkpoint into raw counts. Does not refit W1 or submit.",
+    )
+    c06.add_argument(
+        "--checkpoint",
+        type=Path,
+        default=Path("checkpoints/c05/w1_dev_whole_context.npz"),
+    )
+    c06.add_argument("--bundle", type=Path, default=None)
+    c06.add_argument("--processed-dir", type=Path, default=Path("data/processed/c04"))
+    c06.add_argument("--out-dir", type=Path, default=Path("predictions/c06"))
+    c06.add_argument("--step-out", type=Path, default=Path("reports/steps/C06.json"))
+    c06.add_argument("--seed", type=int, default=0)
+    c06.add_argument("--max-contexts", type=int, default=None)
+    c06.add_argument("--max-targets", type=int, default=None)
+    c06.add_argument("--cells-per-target", type=int, default=None)
+    c06.add_argument("--diagnostic-cells", type=int, default=None)
+    c06.add_argument(
+        "--allow-fixture",
+        action="store_true",
+        help="Permit a non-official bundle. This does not write the submission .vcc.",
+    )
+    c06.set_defaults(func=_cmd_decode_c06)
 
     args = parser.parse_args(argv)
     try:

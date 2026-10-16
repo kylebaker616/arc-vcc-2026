@@ -1,0 +1,21 @@
+{
+  "label": "third_party_development_benchmark",
+  "package": "forrestsheldon/vcc2026-h1-benchmark",
+  "version": "v0.2.0",
+  "code_license": "MIT",
+  "derived_reference_relicensed": false,
+  "official_2026_score": false,
+  "in_training": false,
+  "primary_holdout": false,
+  "full_h1_h5ad_bytes": 15482497461,
+  "full_h1_h5ad_sha256": "a09977104fefb622368ca74b50c9d3c1e891733e6c83db07acfca49b0219c02b",
+  "full_h1_downloaded": false,
+  "reason_not_downloaded": "Arc adata_Training.h5ad is 15482497461 bytes, above 10737418240. Human confirmation was not given.",
+  "local_zip_bytes": 27511358,
+  "local_zip_sha256": "69d85faff91516d558c553711f494176d90b49b301ebd3a89695ca78f87a12fa",
+  "moments_perts": 127,
+  "moments_genes": 18080,
+  "benchmark_name": "VCC 2026 evaluation profile on a deterministic H1 resampling panel",
+  "official_score_flag_in_manifest": false,
+  "reference_used_as_training_rows": 0
+}

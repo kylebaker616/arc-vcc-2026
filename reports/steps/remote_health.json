@@ -1,0 +1,97 @@
+{
+  "kind": "remote_health",
+  "status": "pass",
+  "worker": true,
+  "single_shot": true,
+  "notebook_server_started": false,
+  "training_started": false,
+  "large_download_started": false,
+  "secrets_read": false,
+  "volume_kind": "network",
+  "warnings": [],
+  "environment": {
+    "python": "3.12.11",
+    "python_implementation": "CPython",
+    "os": "Linux",
+    "os_release": "6.8.0-136-generic",
+    "os_version": "#136~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Jul  3 16:29:11 UTC ",
+    "arch": "x86_64",
+    "platform": "Linux-6.8.0-136-generic-x86_64-with-glibc2.39"
+  },
+  "git": {
+    "sha": "65724dc8e62ce4f07bdc961c8e9030585d9e96db",
+    "initialized": true,
+    "commit_created": false,
+    "root": "vcc-implementation",
+    "status_short": "M README.md\n M docs/runpod_worker.md\n M scripts/bootstrap_runpod.sh\n M scripts/lib/common.sh\n M src/vcc26/cli.py\n M src/vcc26/io/step_c03.py\n M tests/unit/test_c03.py\n?? reports/steps/remote_health.json\n?? src/vcc26/runtime/allocation.py",
+    "diff_stat": "README.md                   |  4 ++\n docs/runpod_worker.md       | 15 +++++++-\n scripts/bootstrap_runpod.sh |  5 ++-\n scripts/lib/common.sh       | 12 ++++++\n src/vcc26/cli.py            |  6 +++\n src/vcc26/io/step_c03.py    | 71 ++++++++++++++++++++++++++++-------\n tests/unit/test_c03.py      | 91 +++++++++++++++++++++++++++++++++++++++++++++\n 7 files changed, 188 insertions(+), 16 deletions(-)",
+    "diff_summary": "M README.md\n M docs/runpod_worker.md\n M scripts/bootstrap_runpod.sh\n M scripts/lib/common.sh\n M src/vcc26/cli.py\n M src/vcc26/io/step_c03.py\n M tests/unit/test_c03.py\n?? reports/steps/remote_health.json\n?? src/vcc26/runtime/allocation.py"
+  },
+  "versions": {
+    "python": "3.12.11",
+    "uv": {
+      "command": "uv --version",
+      "exit_code": 0,
+      "output": "uv 0.9.0\n"
+    },
+    "vcc": {
+      "command": "vcc --version",
+      "exit_code": 0,
+      "output": "vcc 0.2.2\nPython 3.12.11 (Linux-6.8.0-136-generic-x86_64-with-glibc2.39)\nbuild: release \u00b7 endpoint: https://virtualcellchallenge.org\n"
+    },
+    "torch": "not_installed",
+    "cuda_available": false
+  },
+  "torch_cuda_group_installed": false,
+  "watchdog": {
+    "kind": "watchdog",
+    "single_shot": true,
+    "notebook_server_started": false,
+    "elapsed_s": 0.001268,
+    "collect_s": 0.001306,
+    "cpu_count": 256,
+    "open_file_limit_soft": 524288,
+    "open_file_limit_hard": 524288,
+    "memory_total_bytes": 1081943908352,
+    "memory_available_bytes": 1011775991808,
+    "disks": {
+      "container_root": {
+        "label": "/",
+        "exists": true,
+        "total_bytes": 37580963840,
+        "free_bytes": 36620062720,
+        "used_bytes": 960901120
+      },
+      "persistent_root": {
+        "label": "/workspace",
+        "exists": true,
+        "total_bytes": 1036535086579712,
+        "free_bytes": 481560939069440,
+        "used_bytes": 554974147510272
+      }
+    },
+    "persistent_root_label": "/workspace",
+    "persistent_root_distinct_from_container": true,
+    "gpu": {
+      "present": true,
+      "cuda_driver_visible": true,
+      "name": "NVIDIA GeForce RTX 4090",
+      "memory_total_mib": 49140,
+      "memory_free_mib": 48536
+    },
+    "warnings": []
+  },
+  "checks": [
+    {
+      "command": "uv run pytest -q",
+      "exit_code": 0,
+      "output": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 43.78s\n"
+    },
+    {
+      "command": "vcc --help",
+      "exit_code": 0,
+      "output": "Usage: vcc [OPTIONS] COMMAND [ARGS]...\n\n  vcc \u2014 submit predictions to the Virtual Cell Challenge.\n\n  Run `vcc version` for version details, or `vcc COMMAND --help` for a\n  command.\n\nOptions:\n  --json           Emit machine-readable JSON instead of human-readable text.\n  --profile TEXT   Named credential profile [env: VCC_PROFILE].\n  --endpoint TEXT  Base URL of the VCC site to talk to [env: VCC_ENDPOINT].\n  --version        Show the vcc version and exit.\n  -h, --help       Show this message and exit.\n\nCommands:\n  cancel    Abandon an in-progress submission, freeing your team's slot.\n  datasets  List and download Virtual Cell Challenge reference data.\n  login     Authenticate with a VCC API token.\n  logout    Remove the stored credential for the active profile.\n  prep      Validate, slim, normalize, and package an .h5ad into a .vcc.\n  sample    Generate a random, valid dummy prediction for testing `vcc...\n  skill     Install the VCC agent skill into your coding agent (Claude...\n  status    Show the status (and scores, once published) of one submission.\n  submit    Upload a prediction and start scoring.\n  version   Print the vcc version.\n  whoami    Show the authenticated account, team, and whether you can...\n"
+    }
+  ],
+  "failures": []
+}

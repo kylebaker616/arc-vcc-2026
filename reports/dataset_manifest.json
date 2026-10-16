@@ -1,0 +1,77 @@
+{
+  "files": [
+    {
+      "dataset_id": "replogle2022-k562-essential-raw-bulk",
+      "name": "K562_essential_raw_bulk_01.h5ad",
+      "bytes": 79766954,
+      "sha256": "80de95e54fcbca0e0537d569b43ec92fde6bd0482801505504baebe3118dcadf",
+      "md5": "8321d5d3ffc99db2a5c71edca4189735",
+      "expected_md5": "8321d5d3ffc99db2a5c71edca4189735",
+      "md5_matches_upstream": true,
+      "license": "CC-BY-4.0"
+    },
+    {
+      "dataset_id": "replogle2022-rpe1-essential-raw-bulk",
+      "name": "rpe1_raw_bulk_01.h5ad",
+      "bytes": 95350546,
+      "sha256": "603c655f1cfa41d649baf3ae63fca224cc11f297e40d4ed59d390b1e8d2e2db2",
+      "md5": "74765fa87635467a869ea972356ae0e7",
+      "expected_md5": "74765fa87635467a869ea972356ae0e7",
+      "md5_matches_upstream": true,
+      "license": "CC-BY-4.0"
+    },
+    {
+      "dataset_id": "jiang2024-de-results",
+      "name": "DE_results_all_pathway.zip",
+      "bytes": 324112587,
+      "sha256": "d2f6d920abaf5e05de6e5343acdfae6a18537d23bf9003e80aa73cce97193c80",
+      "md5": "f077cba680a1affc599f5153d99b0e45",
+      "expected_md5": "f077cba680a1affc599f5153d99b0e45",
+      "md5_matches_upstream": true,
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "not_downloaded": [
+    {
+      "dataset_id": "replogle2022-figshare-20029387-all",
+      "bytes": 171486801162,
+      "license": "CC-BY-4.0",
+      "reason": "full article is above 10 GB; only the two essential raw-bulk files were taken"
+    },
+    {
+      "dataset_id": "arc2025-h1-adata-training",
+      "bytes": 15482497461,
+      "license": "public challenge object; third-party zip does not relicense it",
+      "reason": "above 10 GB without human confirmation"
+    },
+    {
+      "dataset_id": "nadig2024-hepg2-raw-singlecell",
+      "bytes": null,
+      "listed_size": "5.2G on the GEO FTP index",
+      "license_status": "ambiguous",
+      "reason": "GEO FTP listing does not state a copyright license"
+    },
+    {
+      "dataset_id": "nadig2024-jurkat-raw-singlecell",
+      "bytes": null,
+      "listed_size": "8.7G on the GEO FTP index",
+      "license_status": "ambiguous",
+      "reason": "GEO FTP listing does not state a copyright license"
+    },
+    {
+      "dataset_id": "jiang2024-seurat-rds",
+      "license": "CC-BY-4.0",
+      "reason": "individual RDS objects are 2.6-5.6 GB and this runtime does not parse RDS"
+    },
+    {
+      "dataset_id": "tahoe-100m",
+      "role": "optional_cell_state_pretraining_not_crispri_labels",
+      "reason": "not required for the two-context minimum"
+    },
+    {
+      "dataset_id": "scbasecount",
+      "role": "optional_cell_state_pretraining_not_crispri_labels",
+      "reason": "not required for the two-context minimum"
+    }
+  ]
+}

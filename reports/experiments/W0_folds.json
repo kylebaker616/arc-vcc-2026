@@ -1,0 +1,152 @@
+{
+  "primary_fold": "dev_whole_context",
+  "seed": 0,
+  "n_components": 16,
+  "lambda_b2": 1.0,
+  "lambda_w1": 1.0,
+  "selection_objective": "leave_one_training_context_out_mse",
+  "selection_contexts": [
+    "replogle_k562_essential",
+    "replogle_rpe1_essential"
+  ],
+  "development_context": "jiang_a549",
+  "development_labels_used_in_fit": false,
+  "gwps_in_baseline_fit": false,
+  "sealed_opened_for_selection": false,
+  "sealed_manifest_sha256": "780163a4e2b4d46f75b92fe8011eae612e108632a6fb7025bff17dddde25f0f7",
+  "sealed_content_sha256": "a2bb07191a1563e51e0b6f2ca10f446cca55aae8ed51ec20da4ab294741cf700",
+  "n_seen": 42,
+  "n_unseen": 176,
+  "family_targets": [
+    "METTL16",
+    "TFB1M",
+    "TFB2M"
+  ],
+  "family_underpowered": true,
+  "family_lambda_w1": 1.0,
+  "official_metric": false,
+  "lambda_grid_b2": [
+    {
+      "lambda": 0.0,
+      "mean_mse": 0.4350820284709257,
+      "per_context_mse": [
+        0.44453126970200163,
+        0.42563278723984976
+      ],
+      "per_context": [
+        "replogle_k562_essential",
+        "replogle_rpe1_essential"
+      ]
+    },
+    {
+      "lambda": 0.25,
+      "mean_mse": 0.35667043417330635,
+      "per_context_mse": [
+        0.3195389985476846,
+        0.39380186979892806
+      ],
+      "per_context": [
+        "replogle_k562_essential",
+        "replogle_rpe1_essential"
+      ]
+    },
+    {
+      "lambda": 0.5,
+      "mean_mse": 0.3026501282797999,
+      "per_context_mse": [
+        0.232184070434192,
+        0.37311618612540787
+      ],
+      "per_context": [
+        "replogle_k562_essential",
+        "replogle_rpe1_essential"
+      ]
+    },
+    {
+      "lambda": 0.75,
+      "mean_mse": 0.27302111079040664,
+      "per_context_mse": [
+        0.18246648536152396,
+        0.36357573621928935
+      ],
+      "per_context": [
+        "replogle_k562_essential",
+        "replogle_rpe1_essential"
+      ]
+    },
+    {
+      "lambda": 1.0,
+      "mean_mse": 0.2677833817051265,
+      "per_context_mse": [
+        0.17038624332968044,
+        0.3651805200805725
+      ],
+      "per_context": [
+        "replogle_k562_essential",
+        "replogle_rpe1_essential"
+      ]
+    }
+  ],
+  "lambda_grid_w1": [
+    {
+      "lambda": 0.0,
+      "mean_mse": 0.3239736835114847,
+      "per_context_mse": [
+        0.27284745990107656,
+        0.3750999071218928
+      ],
+      "per_context": [
+        "replogle_k562_essential",
+        "replogle_rpe1_essential"
+      ]
+    },
+    {
+      "lambda": 0.25,
+      "mean_mse": 0.2965985317119324,
+      "per_context_mse": [
+        0.22556429672665407,
+        0.3676327666972107
+      ],
+      "per_context": [
+        "replogle_k562_essential",
+        "replogle_rpe1_essential"
+      ]
+    },
+    {
+      "lambda": 0.5,
+      "mean_mse": 0.27810843081102193,
+      "per_context_mse": [
+        0.1927263729066139,
+        0.36349048871542994
+      ],
+      "per_context": [
+        "replogle_k562_essential",
+        "replogle_rpe1_essential"
+      ]
+    },
+    {
+      "lambda": 0.75,
+      "mean_mse": 0.2685033808087533,
+      "per_context_mse": [
+        0.17433368844095604,
+        0.36267307317655056
+      ],
+      "per_context": [
+        "replogle_k562_essential",
+        "replogle_rpe1_essential"
+      ]
+    },
+    {
+      "lambda": 1.0,
+      "mean_mse": 0.2677833817051265,
+      "per_context_mse": [
+        0.17038624332968044,
+        0.3651805200805725
+      ],
+      "per_context": [
+        "replogle_k562_essential",
+        "replogle_rpe1_essential"
+      ]
+    }
+  ]
+}

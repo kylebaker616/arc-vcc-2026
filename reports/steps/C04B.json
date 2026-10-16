@@ -1,0 +1,221 @@
+{
+  "step": "C04B",
+  "status": "pass",
+  "decision": "GO",
+  "challenger": "GO",
+  "reason": "Checksum, labels, and panel coverage pass, and the registered same-target retrieval improved template-removed Pearson on the fixed Jiang A549 development fold. The original essential-only path, sealed folds, and count decoder stay unchanged.",
+  "generated_at": "2026-10-16T18:58:57Z",
+  "git": {
+    "sha": "a73394bc3ced5a4480c0364e0e797681c65ebf43",
+    "initialized": true,
+    "commit_created": false,
+    "root": "vcc-implementation",
+    "status_short": "M README.md\n M docs/data_provenance.md\n M docs/decision_log.md\n M docs/license_ledger.md\n M docs/runpod_worker.md\n M pyproject.toml\n M reports/steps/C03.json\n M scripts/bootstrap_runpod.sh\n M scripts/c04b_gwps_audit.py\n M scripts/lib/common.sh\n M src/vcc26/cli.py\n M src/vcc26/errors.py\n M src/vcc26/inference/leakage.py\n M src/vcc26/io/step_c03.py\n M tests/unit/test_c03.py\n M uv.lock\n?? reports/c04b_gwps_coverage.json\n?? reports/c04b_gwps_qc.json\n?? reports/data_coverage.csv\n?? reports/dataset_manifest.json\n?? reports/donor_response_memory_manifest.csv\n?? reports/experiments/c04b_retrieval_pairs.csv\n?? reports/feature_coverage.csv\n?? reports/fold_target_overlap.csv\n?? reports/folds.json\n?? reports/h1_benchmark_inventory.json\n?? reports/mol_z_dataset_audit.json\n?? reports/pie_readiness.json\n?? reports/steps/C04.json\n?? reports/steps/C04B.json\n?? reports/steps/remote_health.json\n?? scripts/c04b_gwps_qc.py\n?? src/vcc26/data/\n?? src/vcc26/io/step_c04.py\n?? src/vcc26/io/step_c04b.py\n?? src/vcc26/runtime/allocation.py\n?? tests/unit/test_c04.py\n?? tests/unit/test_c04b.py",
+    "diff_stat": "README.md                      |  19 ++++\n docs/data_provenance.md        |   7 ++\n docs/decision_log.md           |  36 ++++++\n docs/license_ledger.md         |  13 ++-\n docs/runpod_worker.md          |  15 ++-\n pyproject.toml                 |   1 +\n reports/steps/C03.json         | 246 +++++++++++++++++++++++++++++++----------\n scripts/bootstrap_runpod.sh    |   5 +-\n scripts/c04b_gwps_audit.py     | 206 +++++++++++++++++++++++-----------\n scripts/lib/common.sh          |  12 ++\n src/vcc26/cli.py               |  54 +++++++++\n src/vcc26/errors.py            |   4 +\n src/vcc26/inference/leakage.py |  20 ++--\n src/vcc26/io/step_c03.py       |  71 +++++++++---\n tests/unit/test_c03.py         |  91 +++++++++++++++\n uv.lock                        | 150 ++++++++++++++-----------\n 16 files changed, 739 insertions(+), 211 deletions(-)",
+    "diff_summary": "M README.md\n M docs/data_provenance.md\n M docs/decision_log.md\n M docs/license_ledger.md\n M docs/runpod_worker.md\n M pyproject.toml\n M reports/steps/C03.json\n M scripts/bootstrap_runpod.sh\n M scripts/c04b_gwps_audit.py\n M scripts/lib/common.sh\n M src/vcc26/cli.py\n M src/vcc26/errors.py\n M src/vcc26/inference/leakage.py\n M src/vcc26/io/step_c03.py\n M tests/unit/test_c03.py\n M uv.lock\n?? reports/c04b_gwps_coverage.json\n?? reports/c04b_gwps_qc.json\n?? reports/data_coverage.csv\n?? reports/dataset_manifest.json\n?? reports/donor_response_memory_manifest.csv\n?? reports/experiments/c04b_retrieval_pairs.csv\n?? reports/feature_coverage.csv\n?? reports/fold_target_overlap.csv\n?? reports/folds.json\n?? reports/h1_benchmark_inventory.json\n?? reports/mol_z_dataset_audit.json\n?? reports/pie_readiness.json\n?? reports/steps/C04.json\n?? reports/steps/C04B.json\n?? reports/steps/remote_health.json\n?? scripts/c04b_gwps_qc.py\n?? src/vcc26/data/\n?? src/vcc26/io/step_c04.py\n?? src/vcc26/io/step_c04b.py\n?? src/vcc26/runtime/allocation.py\n?? tests/unit/test_c04.py\n?? tests/unit/test_c04b.py"
+  },
+  "environment": {
+    "python": "3.12.11",
+    "python_implementation": "CPython",
+    "os": "Linux",
+    "os_release": "6.8.0-136-generic",
+    "os_version": "#136~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Jul  3 16:29:11 UTC ",
+    "arch": "x86_64",
+    "platform": "Linux-6.8.0-136-generic-x86_64-with-glibc2.39"
+  },
+  "figshare": {
+    "article_id": 20029387,
+    "doi": "10.25452/figshare.plus.20029387.v1",
+    "license": "CC BY 4.0",
+    "article_bytes": 171486801162,
+    "file_id": 35774443,
+    "file_name": "K562_gwps_raw_bulk_01.h5ad",
+    "remote_bytes": 374587922,
+    "remote_computed_md5": "4570b53c9d62ff6df281e622f0350060",
+    "remote_supplied_md5": "4570b53c9d62ff6df281e622f0350060",
+    "download_url": "https://ndownloader.figshare.com/files/35774443"
+  },
+  "local_file": {
+    "path": "data/raw/replogle/K562_gwps_raw_bulk_01.h5ad",
+    "bytes": 374587922,
+    "md5": "4570b53c9d62ff6df281e622f0350060",
+    "sha256": "7cec96b3b76169abbf6b6ab9d10bf00d71d942d89e63292351f745e130b154db",
+    "md5_matches_figshare_computed": true,
+    "md5_matches_figshare_supplied": true,
+    "bytes_match_figshare": true
+  },
+  "official_tables": {
+    "panel_path": "alias://VCC_DATA_ROOT/pert_counts.csv",
+    "panel_status": "present_hash_matches_c01",
+    "panel_sha256": "f57edd7b912ebd718efc7ee9d0f334772513e7cc418d133ce525470e373b3276",
+    "panel_bytes": 1906,
+    "gene_axis_status": "present_hash_matches_c01",
+    "gene_axis_sha256": "25bfa66715e186bebabce7ac788bbcea47e2bf59ca70be1f8f3a06f2f0e47201",
+    "gene_axis_bytes": 119295
+  },
+  "collection_days": {
+    "k562_gwps_day": 8,
+    "k562_essential_day": 6,
+    "rpe1_essential_day": 7,
+    "source": "figshare_article_description",
+    "stored_in_h5ad": false,
+    "h5ad_uns_keys": [],
+    "collection_day_column_in_obs": false
+  },
+  "audit": {
+    "returncode": 0,
+    "stdout": "GWPS observed target overlap: 272/300 (90.67%)\nMeasured expression-axis panel overlap: 231/300\nQC still required. Wrote /workspace/vcc-implementation/reports/c04b_gwps_coverage.json",
+    "stderr": "",
+    "output": "reports/c04b_gwps_coverage.json",
+    "panel_targeted_overlap_count": 272,
+    "panel_measured_expression_axis_count": 231,
+    "panel_unparsed_index_overlap_count": 0,
+    "panel_var_names_overlap_count": 0,
+    "targeted_distinct_raw": 9866,
+    "official_gene_axis_count": 18533,
+    "source_expression_axis_in_official_count": 7681,
+    "qc_status": "NOT_ASSESSED",
+    "sha256": "7cec96b3b76169abbf6b6ab9d10bf00d71d942d89e63292351f745e130b154db"
+  },
+  "qc": {
+    "output": "reports/c04b_gwps_qc.json",
+    "essential_targeted_panel": 0,
+    "essential_expression_panel": 241,
+    "gwps_raw_targeted_panel": 272,
+    "gwps_expression_panel": 231,
+    "gwps_qc_valid_panel": 258,
+    "gwps_strong_response_panel": 139,
+    "gwps_weak_panel": 14,
+    "gwps_raw_targets": 9866,
+    "gwps_qc_valid_targets": 9119,
+    "gwps_strong_response_targets": 4101
+  },
+  "development_reassignment": {
+    "context": "jiang_a549",
+    "original_seen": 42,
+    "original_unseen": 176,
+    "augmented_seen": 187,
+    "augmented_unseen": 31,
+    "n_essential_train_targets": 2395,
+    "n_gwps_targets": 9866,
+    "n_augmented_train_targets": 9870,
+    "n_gained_seen": 145,
+    "sealed_contexts_opened": false
+  },
+  "expression_supervision": {
+    "official_gene_count": 18533,
+    "supervised_before": 9359,
+    "newly_supervised_expression_genes": 28,
+    "supervised_after": 9387
+  },
+  "comparison": {
+    "status": "measured",
+    "official_metric": false,
+    "proxy": "jiang_a549_mixscale_log2fc_template_removed_pearson",
+    "decoder_invoked": false,
+    "decoder_reason": "The unchanged count decoder caps chunks at 256 genes and the official control count matrices are not mounted. Neither arm called it.",
+    "template": "mean of frozen essential K562 and RPE1 profiles; GWPS not in the template",
+    "hyperparameters_fit_on": [
+      "replogle_k562_essential",
+      "replogle_rpe1_essential"
+    ],
+    "development_labels_used_in_fit": false,
+    "essential_retrieval": {
+      "alpha": 0.0,
+      "lambda": 0.0,
+      "loo_mean_residual_pearson": 0.13107039686898497
+    },
+    "gwps_retrieval": {
+      "alpha": 1.0,
+      "lambda": 0.0,
+      "loo_mean_residual_pearson": 0.3271922487831308
+    },
+    "untrained_equal_donor": {
+      "alpha": 0.5,
+      "lambda": 0.0,
+      "paired_against_essential": {
+        "n_paired_targets": 42,
+        "mean_paired_delta": 0.07866950701771938,
+        "fraction_targets_improved": 1.0
+      }
+    },
+    "paired": {
+      "n_paired_targets": 42,
+      "mean_paired_delta": 0.11833654801025041,
+      "fraction_targets_improved": 0.8571428571428571
+    },
+    "paired_scope": "Targets where both arms have a finite template-removed Pearson. GWPS-only targets are reported in donor_strata and are not in this delta.",
+    "donor_strata": {
+      "both_donors": {
+        "n_targets": 42,
+        "residual_pearson_essential": 0.122511032597963,
+        "residual_pearson_gwps": 0.24084758060821346,
+        "sign_agreement_essential": 0.5419504238527442,
+        "sign_agreement_gwps": 0.6083580764904399
+      },
+      "gwps_only": {
+        "n_targets": 145,
+        "residual_pearson_essential": null,
+        "residual_pearson_gwps": 0.3942432332255932,
+        "sign_agreement_essential": null,
+        "sign_agreement_gwps": 0.6293967593949831
+      },
+      "essential_only": {
+        "n_targets": 0,
+        "residual_pearson_essential": null,
+        "residual_pearson_gwps": null,
+        "sign_agreement_essential": null,
+        "sign_agreement_gwps": null
+      },
+      "neither": {
+        "n_targets": 31,
+        "residual_pearson_essential": null,
+        "residual_pearson_gwps": null,
+        "sign_agreement_essential": null,
+        "sign_agreement_gwps": null
+      }
+    },
+    "residual_pearson_essential": 0.122511032597963,
+    "residual_pearson_gwps": 0.35979073370725123,
+    "sign_agreement_essential": 0.5419504238527442,
+    "sign_agreement_gwps": 0.6246714937158878,
+    "magnitude_pearson_essential": 0.1891730992887595,
+    "magnitude_pearson_gwps": 0.16427280342829337,
+    "gwps_load": {
+      "control_rows_used": 514,
+      "perturbation_rows_used": 2710,
+      "perturbation_rows_skipped_nonpositive": 0,
+      "targets_loaded": 2536,
+      "full_matrix_retained": false
+    },
+    "pairs_csv": "reports/experiments/c04b_retrieval_pairs.csv"
+  },
+  "baseline_protection": {
+    "c04_processed_tables_rewritten": false,
+    "sealed_fold_opened": false,
+    "sealed_mtime_unchanged": true,
+    "decoder_sha256": "3b33c8773665de16454209b95cf1b66ac084c32519cf5de3556a2e03a92da858",
+    "decoder_invoked": false,
+    "permissions_sha256": "17df3ea4cf241a4ada0c9da51df9c0a2051f2324d6dd8a454be8a3fcf1d24ea2",
+    "permissions_unchanged": true,
+    "c05_checkpoint_present": false
+  },
+  "commands": [
+    {
+      "command": "GET https://api.figshare.com/v2/articles/20029387",
+      "exit_code": 0
+    },
+    {
+      "command": "/workspace/vcc-implementation/.venv/bin/python3 /workspace/vcc-implementation/scripts/c04b_gwps_audit.py --h5ad /workspace/vcc-implementation/data/raw/replogle/K562_gwps_raw_bulk_01.h5ad --panel /workspace/vcc-data/pert_counts.csv --gene-axis /workspace/vcc-data/gene_names.csv --obs-target-col gene_transcript --output /workspace/vcc-implementation/reports/c04b_gwps_coverage.json",
+      "exit_code": 0
+    }
+  ],
+  "duration_s": 87.174,
+  "resources": {
+    "peak_rss_bytes": 1982025728,
+    "duration_s": 87.174,
+    "gpu_hours": 0,
+    "cost_usd": 0,
+    "billing_note": "No new pod was created and the GPU was not used. Incremental GPU-hours are 0. A live RunPod price was not read. The published card is not a quote for this already provisioned pod."
+  }
+}

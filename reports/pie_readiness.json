@@ -1,0 +1,14 @@
+{
+  "status": "DEFER",
+  "checkpoint": "arcinstitute/PIE_replogle_xdataset",
+  "weights_file": "best_auprc.ckpt",
+  "weights_downloaded": false,
+  "weights_bytes_from_content_length": 966412013,
+  "license_name": "Arc Research Institute PIE Model Non-Commercial License",
+  "license_updated": "2026-10-02",
+  "code_license": "CC-BY-NC-SA-4.0",
+  "entrant_status": "unverified",
+  "pie_enabled": false,
+  "anonymous_context_inputs_verified": false,
+  "reason": "Weights were not downloaded. The noncommercial grant does not by itself establish this entry's entrant category, and prize use still needs that category recorded before a checkpoint is loaded."
+}

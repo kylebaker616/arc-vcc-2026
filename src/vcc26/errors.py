@@ -29,3 +29,7 @@ class InspectError(VCCError):
 
 class FinalControlsDownloadRefused(InspectError):
     """Final-phase controls are not downloaded before the organizer release date."""
+
+
+class DataError(VCCError):
+    """A public training table failed a shape, license, or leakage check."""

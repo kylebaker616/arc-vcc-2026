@@ -81,6 +81,9 @@ fi
 
 uv tool install vcc-cli
 export PATH="${HOME}/.local/bin:${PATH}"
+if [[ -x "${HOME}/.local/bin/vcc" && -d /usr/local/bin ]]; then
+  ln -sfn "${HOME}/.local/bin/vcc" /usr/local/bin/vcc
+fi
 
 mkdir -p \
   "${PERSIST_ROOT}/vcc-data" \
@@ -88,7 +91,7 @@ mkdir -p \
   "${PERSIST_ROOT}/predictions" \
   "${PERSIST_ROOT}/logs"
 
-threads="$(nproc 2>/dev/null || echo 8)"
+threads="$(pod_thread_count)"
 cat > "${PERSIST_ROOT}/vcc-worker.env" <<EOF
 VCC_PERSISTENT_ROOT=${PERSIST_ROOT}
 VCC_DATA_ROOT=${PERSIST_ROOT}/vcc-data

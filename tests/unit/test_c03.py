@@ -181,6 +181,97 @@ def test_c03_report_stays_blocked_until_the_owner_provisions(repo_root: Path) ->
     assert document["notebook_server_started"] is False
 
 
+def test_c03_passes_only_after_remote_health_and_owner_approval(repo_root: Path) -> None:
+    bill = project_bill(load_price_card(repo_root / "configs/runtime/runpod_price_card.yaml"))
+    local = {
+        "status": "not_a_worker",
+        "single_shot": True,
+        "notebook_server_started": False,
+        "torch_cuda_group_installed": False,
+        "failures": [],
+        "versions": {
+            "python": "3.12.11",
+            "torch": "not_installed",
+            "uv": {"exit_code": 0},
+            "vcc": {"exit_code": 0},
+        },
+        "watchdog": {
+            "memory_total_bytes": 8,
+            "memory_available_bytes": 1,
+            "disks": {"container_root": {"free_bytes": 10}},
+        },
+    }
+    remote = {
+        "status": "pass",
+        "volume_kind": "network",
+        "failures": [],
+        "watchdog": {
+            "persistent_root_distinct_from_container": True,
+            "memory_total_bytes": 100,
+            "memory_available_bytes": 80,
+            "disks": {"container_root": {"free_bytes": 30}},
+        },
+    }
+    waiting = assemble_c03(
+        bill=bill,
+        commands=[],
+        git_info={"sha": "abc", "diff_summary": "clean"},
+        local_health=local,
+        remote_health=remote,
+        duration_s=1.0,
+    )
+    assert waiting["status"] == "blocked"
+    assert waiting["owner_approval"]["status"] == "pending"
+    assert "owner approval has not been recorded on this report" in waiting["blockers"]
+    approved = assemble_c03(
+        bill=bill,
+        commands=[],
+        git_info={"sha": "abc", "diff_summary": "clean"},
+        local_health=local,
+        remote_health=remote,
+        duration_s=1.0,
+        owner_approved=True,
+        observed={"cgroup_cpu_quota_cores": 40.86, "secrets_read": False},
+    )
+    assert approved["status"] == "pass"
+    assert approved["remote_worker_healthy"] is True
+    assert approved["mounted_storage_persistent"] is True
+    assert approved["owner_approval"]["status"] == "approved"
+    assert approved["owner_approval"]["pod_created_by_agent"] is False
+    assert approved["owner_approval"]["payment_by_agent"] is False
+    assert approved["owner_approval"]["credentials_exposed"] is False
+    assert approved["resources"]["gpu_hours"] == 0
+    assert approved["resources"]["cost_usd"] == "0.00"
+    assert approved["resources"]["charges_created_by_agent"] is False
+    assert approved["observed_capacity"]["secrets_read"] is False
+    assert approved["notebook_server_started"] is False
+
+
+def test_allocation_omits_secrets(monkeypatch: pytest.MonkeyPatch) -> None:
+    from vcc26.runtime.allocation import observe_allocation
+
+    monkeypatch.setenv("RUNPOD_API_KEY", "super-secret-value")
+    monkeypatch.setenv("RUNPOD_PUBLIC_IP", "203.0.113.9")
+    monkeypatch.setenv("RUNPOD_POD_ID", "pod-example")
+    snapshot = observe_allocation()
+    encoded = json.dumps(snapshot)
+    assert "super-secret-value" not in encoded
+    assert "203.0.113.9" not in encoded
+    assert snapshot["pod_id"] == "pod-example"
+    assert snapshot["secrets_read"] is False
+    assert snapshot["checkout_rate_visible_in_guest"] is False
+
+
+def test_bootstrap_publishes_vcc_and_caps_threads(repo_root: Path) -> None:
+    bootstrap = (repo_root / "scripts/bootstrap_runpod.sh").read_text(encoding="utf-8")
+    common = (repo_root / "scripts/lib/common.sh").read_text(encoding="utf-8")
+    assert "ln -sfn" in bootstrap
+    assert "/usr/local/bin/vcc" in bootstrap
+    assert "pod_thread_count" in bootstrap
+    assert "pod_thread_count" in common
+    assert "cpu.max" in common
+
+
 def test_runpod_preflight_cli_writes_a_blocked_report(
     repo_root: Path,
     tmp_path: Path,

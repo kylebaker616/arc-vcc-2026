@@ -1,0 +1,2388 @@
+{
+  "step": "C05",
+  "status": "pass",
+  "scientific_gate": "proxy_only",
+  "generated_at": "2026-10-16T19:42:42Z",
+  "git": {
+    "sha": "a73394bc3ced5a4480c0364e0e797681c65ebf43",
+    "initialized": true,
+    "commit_created": false,
+    "root": "vcc-implementation",
+    "status_short": "M README.md\n M docs/data_provenance.md\n M docs/decision_log.md\n M docs/license_ledger.md\n M docs/runpod_worker.md\n M pyproject.toml\n M reports/steps/C03.json\n M scripts/bootstrap_runpod.sh\n M scripts/c04b_gwps_audit.py\n M scripts/lib/common.sh\n M src/vcc26/cli.py\n M src/vcc26/errors.py\n M src/vcc26/inference/leakage.py\n M src/vcc26/io/step_c03.py\n M tests/unit/test_c03.py\n M uv.lock\n?? reports/c04b_gwps_coverage.json\n?? reports/c04b_gwps_qc.json\n?? reports/data_coverage.csv\n?? reports/dataset_manifest.json\n?? reports/donor_response_memory_manifest.csv\n?? reports/experiments/W0_baselines.csv\n?? reports/experiments/W0_folds.json\n?? reports/experiments/c04b_retrieval_pairs.csv\n?? reports/experiments/signal_diagnostics.csv\n?? reports/feature_coverage.csv\n?? reports/fold_target_overlap.csv\n?? reports/folds.json\n?? reports/h1_benchmark_inventory.json\n?? reports/mol_z_dataset_audit.json\n?? reports/pie_readiness.json\n?? reports/steps/C04.json\n?? reports/steps/C04B.json\n?? reports/steps/C05.json\n?? reports/steps/remote_health.json\n?? scripts/c04b_gwps_qc.py\n?? src/vcc26/data/\n?? src/vcc26/io/step_c04.py\n?? src/vcc26/io/step_c04b.py\n?? src/vcc26/io/step_c05.py\n?? src/vcc26/model/diagnostics.py\n?? src/vcc26/model/w1.py\n?? src/vcc26/runtime/allocation.py\n?? tests/unit/test_c04.py\n?? tests/unit/test_c04b.py\n?? tests/unit/test_c05.py",
+    "diff_stat": "README.md                      |  37 +++++++\n docs/data_provenance.md        |   8 ++\n docs/decision_log.md           |  56 ++++++++++\n docs/license_ledger.md         |  14 ++-\n docs/runpod_worker.md          |  15 ++-\n pyproject.toml                 |   1 +\n reports/steps/C03.json         | 246 +++++++++++++++++++++++++++++++----------\n scripts/bootstrap_runpod.sh    |   5 +-\n scripts/c04b_gwps_audit.py     | 206 +++++++++++++++++++++++-----------\n scripts/lib/common.sh          |  12 ++\n src/vcc26/cli.py               | 124 +++++++++++++++++++++\n src/vcc26/errors.py            |   4 +\n src/vcc26/inference/leakage.py |  20 ++--\n src/vcc26/io/step_c03.py       |  71 +++++++++---\n tests/unit/test_c03.py         |  91 +++++++++++++++\n uv.lock                        | 150 ++++++++++++++-----------\n 16 files changed, 849 insertions(+), 211 deletions(-)",
+    "diff_summary": "M README.md\n M docs/data_provenance.md\n M docs/decision_log.md\n M docs/license_ledger.md\n M docs/runpod_worker.md\n M pyproject.toml\n M reports/steps/C03.json\n M scripts/bootstrap_runpod.sh\n M scripts/c04b_gwps_audit.py\n M scripts/lib/common.sh\n M src/vcc26/cli.py\n M src/vcc26/errors.py\n M src/vcc26/inference/leakage.py\n M src/vcc26/io/step_c03.py\n M tests/unit/test_c03.py\n M uv.lock\n?? reports/c04b_gwps_coverage.json\n?? reports/c04b_gwps_qc.json\n?? reports/data_coverage.csv\n?? reports/dataset_manifest.json\n?? reports/donor_response_memory_manifest.csv\n?? reports/experiments/W0_baselines.csv\n?? reports/experiments/W0_folds.json\n?? reports/experiments/c04b_retrieval_pairs.csv\n?? reports/experiments/signal_diagnostics.csv\n?? reports/feature_coverage.csv\n?? reports/fold_target_overlap.csv\n?? reports/folds.json\n?? reports/h1_benchmark_inventory.json\n?? reports/mol_z_dataset_audit.json\n?? reports/pie_readiness.json\n?? reports/steps/C04.json\n?? reports/steps/C04B.json\n?? reports/steps/C05.json\n?? reports/steps/remote_health.json\n?? scripts/c04b_gwps_qc.py\n?? src/vcc26/data/\n?? src/vcc26/io/step_c04.py\n?? src/vcc26/io/step_c04b.py\n?? src/vcc26/io/step_c05.py\n?? src/vcc26/model/diagnostics.py\n?? src/vcc26/model/w1.py\n?? src/vcc26/runtime/allocation.py\n?? tests/unit/test_c04.py\n?? tests/unit/test_c04b.py\n?? tests/unit/test_c05.py"
+  },
+  "environment": {
+    "python": "3.12.11",
+    "python_implementation": "CPython",
+    "os": "Linux",
+    "os_release": "6.8.0-136-generic",
+    "os_version": "#136~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Jul  3 16:29:11 UTC ",
+    "arch": "x86_64",
+    "platform": "Linux-6.8.0-136-generic-x86_64-with-glibc2.39"
+  },
+  "commands": [
+    {
+      "command": "uv run vcc26 train-c05 --processed-dir data/processed/c04 --checkpoint-dir checkpoints/c05 --report-dir reports --gwps data/raw/replogle/K562_gwps_raw_bulk_01.h5ad --panel /workspace/vcc-data/pert_counts.csv --step-out reports/steps/C05.json",
+      "exit_code": 0
+    },
+    {
+      "command": "uv run ruff check .",
+      "exit_code": 0,
+      "duration_s": 0.478
+    },
+    {
+      "command": "uv run pytest -q",
+      "exit_code": 0,
+      "duration_s": 37.13,
+      "result": "107 passed"
+    }
+  ],
+  "seed": 0,
+  "n_components": 16,
+  "fold_id": "dev_whole_context",
+  "training_contexts": [
+    "replogle_k562_essential",
+    "replogle_rpe1_essential"
+  ],
+  "development_context": "jiang_a549",
+  "development_labels_used_in_fit": false,
+  "development_scores_did_not_select_the_checkpoint": true,
+  "gwps_in_baseline_fit": false,
+  "w1_is_b3": true,
+  "selected_lambda_collapses_target_signatures": true,
+  "reading": {
+    "selected_program_lambda": 1.0,
+    "checkpoint_is_training_center": true,
+    "checkpoint_target_specific_residual_defined": false,
+    "lambda0_is_checkpoint": false,
+    "lambda0_role": "sensitivity_not_selected_on_jiang",
+    "b0_mean_inverse_rank": 0.009132420091324199,
+    "b0_residual_pearson_mean": 0.65491083116512,
+    "b0_note": "B0 predicts zero. After subtracting the Replogle training mean, a near-zero Mixscale profile correlates with the negative of that mean. The inverse rank stays at the tie value, so this residual correlation is not target identity.",
+    "cross_assay_note": "Training values are CPM log2 fold changes. Jiang values are Mixscale log2 fold changes. Mean squared error and magnitude are not on one scale. Response Pearson and template-removed Pearson are shape diagnostics, not official Flex scores."
+  },
+  "lambda_selection": {
+    "objective": "leave_one_training_context_out_mse",
+    "gene_b2": {
+      "lambda": 1.0,
+      "objective": "leave_one_training_context_out_mse",
+      "development_labels_used": false,
+      "grid": [
+        {
+          "lambda": 0.0,
+          "mean_mse": 0.4350820284709257,
+          "per_context_mse": [
+            0.44453126970200163,
+            0.42563278723984976
+          ],
+          "per_context": [
+            "replogle_k562_essential",
+            "replogle_rpe1_essential"
+          ]
+        },
+        {
+          "lambda": 0.25,
+          "mean_mse": 0.35667043417330635,
+          "per_context_mse": [
+            0.3195389985476846,
+            0.39380186979892806
+          ],
+          "per_context": [
+            "replogle_k562_essential",
+            "replogle_rpe1_essential"
+          ]
+        },
+        {
+          "lambda": 0.5,
+          "mean_mse": 0.3026501282797999,
+          "per_context_mse": [
+            0.232184070434192,
+            0.37311618612540787
+          ],
+          "per_context": [
+            "replogle_k562_essential",
+            "replogle_rpe1_essential"
+          ]
+        },
+        {
+          "lambda": 0.75,
+          "mean_mse": 0.27302111079040664,
+          "per_context_mse": [
+            0.18246648536152396,
+            0.36357573621928935
+          ],
+          "per_context": [
+            "replogle_k562_essential",
+            "replogle_rpe1_essential"
+          ]
+        },
+        {
+          "lambda": 1.0,
+          "mean_mse": 0.2677833817051265,
+          "per_context_mse": [
+            0.17038624332968044,
+            0.3651805200805725
+          ],
+          "per_context": [
+            "replogle_k562_essential",
+            "replogle_rpe1_essential"
+          ]
+        }
+      ]
+    },
+    "program_w1": {
+      "lambda": 1.0,
+      "objective": "leave_one_training_context_out_mse",
+      "development_labels_used": false,
+      "grid": [
+        {
+          "lambda": 0.0,
+          "mean_mse": 0.3239736835114847,
+          "per_context_mse": [
+            0.27284745990107656,
+            0.3750999071218928
+          ],
+          "per_context": [
+            "replogle_k562_essential",
+            "replogle_rpe1_essential"
+          ]
+        },
+        {
+          "lambda": 0.25,
+          "mean_mse": 0.2965985317119324,
+          "per_context_mse": [
+            0.22556429672665407,
+            0.3676327666972107
+          ],
+          "per_context": [
+            "replogle_k562_essential",
+            "replogle_rpe1_essential"
+          ]
+        },
+        {
+          "lambda": 0.5,
+          "mean_mse": 0.27810843081102193,
+          "per_context_mse": [
+            0.1927263729066139,
+            0.36349048871542994
+          ],
+          "per_context": [
+            "replogle_k562_essential",
+            "replogle_rpe1_essential"
+          ]
+        },
+        {
+          "lambda": 0.75,
+          "mean_mse": 0.2685033808087533,
+          "per_context_mse": [
+            0.17433368844095604,
+            0.36267307317655056
+          ],
+          "per_context": [
+            "replogle_k562_essential",
+            "replogle_rpe1_essential"
+          ]
+        },
+        {
+          "lambda": 1.0,
+          "mean_mse": 0.2677833817051265,
+          "per_context_mse": [
+            0.17038624332968044,
+            0.3651805200805725
+          ],
+          "per_context": [
+            "replogle_k562_essential",
+            "replogle_rpe1_essential"
+          ]
+        }
+      ]
+    },
+    "context_coefficient_for_unseen_context": 0,
+    "interaction_for_unseen_context": 0
+  },
+  "seen_unseen": {
+    "seen": 42,
+    "unseen": 176,
+    "seen_targets": [
+      "ARID5B",
+      "ATF5",
+      "CEBPG",
+      "COPS4",
+      "CRKL",
+      "CUL1",
+      "DNM1L",
+      "DR1",
+      "DRAP1",
+      "EIF2B1",
+      "FOXO1",
+      "GRB2",
+      "GUK1",
+      "HSF1",
+      "KIN",
+      "MCRS1",
+      "MEF2A",
+      "MTOR",
+      "MYC",
+      "NFKBIE",
+      "PDCD5",
+      "POLR2G",
+      "POLR2L",
+      "PPP2CA",
+      "PRKCA",
+      "PTEN",
+      "PTPN11",
+      "RAD51",
+      "RBX1",
+      "RNF14",
+      "SHC1",
+      "SKP1",
+      "SMARCE1",
+      "SP1",
+      "SRF",
+      "STAT5A",
+      "TAF3",
+      "TAF7",
+      "TAF8",
+      "TTF2",
+      "TYK2",
+      "ZC3H3"
+    ],
+    "unseen_targets": [
+      "ADAR",
+      "AKT1",
+      "ATF2",
+      "ATF3",
+      "BATF",
+      "BATF2",
+      "BIRC2",
+      "BIRC3",
+      "BRD9",
+      "CASP10",
+      "CASP3",
+      "CASP7",
+      "CASP8",
+      "CEBPB",
+      "CEBPE",
+      "CHUK",
+      "CLK1",
+      "CREB1",
+      "CREBBP",
+      "CSF1",
+      "CSF2",
+      "DTX3L",
+      "EHF",
+      "ELK1",
+      "EP300",
+      "ETS1",
+      "ETS2",
+      "ETV7",
+      "FADD",
+      "FBXO6",
+      "FMNL2",
+      "FOS",
+      "FOXM1",
+      "FOXN3",
+      "FOXO3",
+      "FOXO4",
+      "FOXP2",
+      "GRB10",
+      "H1F0",
+      "HDAC4",
+      "HDAC5",
+      "HERC5",
+      "HERC6",
+      "HES4",
+      "HLA-DQB1",
+      "HLX",
+      "HRAS",
+      "ID1",
+      "ID2",
+      "ID3",
+      "IFI16",
+      "IFNAR1",
+      "IFNAR2",
+      "IFNGR1",
+      "IFNGR2",
+      "IGF2",
+      "IKBKB",
+      "IKBKE",
+      "IKBKG",
+      "INSR",
+      "IRF1",
+      "IRF2",
+      "IRF3",
+      "IRF5",
+      "IRF7",
+      "IRF9",
+      "IRS1",
+      "IRS2",
+      "IRS4",
+      "ITCH",
+      "JAK1",
+      "JAK2",
+      "JUN",
+      "JUNB",
+      "KLF4",
+      "KLF6",
+      "KRAS",
+      "MAFB",
+      "MAFF",
+      "MAP2K3",
+      "MAP3K14",
+      "MAP3K7",
+      "MAPK1",
+      "MAPK14",
+      "MAPK3",
+      "MAPK8",
+      "MAPK9",
+      "MED15",
+      "MMP9",
+      "MTF1",
+      "NFAT5",
+      "NFE2L3",
+      "NFKB1",
+      "NFKBIA",
+      "NKX3-1",
+      "NRAS",
+      "PAK1",
+      "PARP12",
+      "PIK3CA",
+      "PLEK",
+      "POU2F1",
+      "PPARG",
+      "PRDM1",
+      "PTGES3",
+      "PTGS2",
+      "RAF1",
+      "RAP1GAP",
+      "RAPGEF1",
+      "RARRES3",
+      "RBL1",
+      "RELA",
+      "RELB",
+      "REPIN1",
+      "RFX5",
+      "RHOA",
+      "RNF114",
+      "RPS6KB1",
+      "RUNX1",
+      "RUNX2",
+      "RUNX3",
+      "SGK1",
+      "SMAD1",
+      "SMAD2",
+      "SMAD3",
+      "SMAD4",
+      "SMAD5",
+      "SMAD6",
+      "SMAD7",
+      "SMAD9",
+      "SMARCA5",
+      "SMURF1",
+      "SMURF2",
+      "SOCS1",
+      "SOX2",
+      "SOX4",
+      "SOX9",
+      "SP100",
+      "SP110",
+      "SRC",
+      "SREBF1",
+      "SREBF2",
+      "STAT1",
+      "STAT2",
+      "STAT3",
+      "STAT4",
+      "STAT6",
+      "TAPBPL",
+      "TBX21",
+      "TGFBR1",
+      "TGFBR2",
+      "TGFBR3",
+      "TGIF1",
+      "TNFRSF1A",
+      "TNFRSF1B",
+      "TRAF1",
+      "TRAF2",
+      "TRAF3",
+      "TRAFD1",
+      "TRIM21",
+      "TRIM22",
+      "TSC1",
+      "TSC2",
+      "TSC22D1",
+      "TTF1",
+      "UBA7",
+      "UBE2L6",
+      "USP18",
+      "VAV1",
+      "XBP1",
+      "ZBP1",
+      "ZFP36",
+      "ZFP36L1",
+      "ZNF22",
+      "ZNF267",
+      "ZNF593",
+      "ZNFX1"
+    ],
+    "definition": "seen means the target is in the essential K562 or RPE1 training set"
+  },
+  "official_six_metric_10x_flex": {
+    "official_metric": false,
+    "panel": "not_the_official_300_target_10x_flex_panel",
+    "score": {
+      "PDS": null,
+      "EXPR": null,
+      "JAC": null,
+      "NMAE": null,
+      "FID": null,
+      "REACH": null
+    },
+    "scaled_aggregate": null,
+    "reason": "Jiang A549 labels are author Mixscale log2 fold changes, not 10x Flex counts. The development panel has 218 targets, not 300. Cell-level counts and official reference anchors are absent, so PDS, EXPR, JAC, NMAE, FID, and REACH are not computed."
+  },
+  "proxy_evaluation": {
+    "official_metric": false,
+    "proxy": "jiang_mixscale_log2fc_versus_replogle_cpm_log2fc",
+    "scale_comparable": false,
+    "template": "frozen_train_only_projection_center",
+    "summaries": [
+      {
+        "model": "B0",
+        "stratum": "all",
+        "n_targets": 218,
+        "n_scored_response_pearson": 0,
+        "response_pearson_mean": null,
+        "response_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "n_scored_residual_pearson": 218,
+        "residual_pearson_mean": 0.65491083116512,
+        "residual_pearson_bootstrap": {
+          "n": 218,
+          "mean": 0.65491083116512,
+          "p05": 0.6381090459485469,
+          "p50": 0.6547751591771076,
+          "p95": 0.6715724479191766
+        },
+        "sign_agreement_mean": 0.7320366715097555,
+        "residual_cosine_mean": 0.6930231553337286,
+        "magnitude_pearson": 0.20122624629962305,
+        "mean_inverse_rank": 0.009132420091324199,
+        "mean_abs_amplitude_gap": 0.08686422392699433,
+        "official_metric": false
+      },
+      {
+        "model": "B0",
+        "stratum": "seen",
+        "n_targets": 42,
+        "n_scored_response_pearson": 0,
+        "response_pearson_mean": null,
+        "response_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "n_scored_residual_pearson": 42,
+        "residual_pearson_mean": 0.6095038915267493,
+        "residual_pearson_bootstrap": {
+          "n": 42,
+          "mean": 0.6095038915267493,
+          "p05": 0.5615499508903995,
+          "p50": 0.6058208492367213,
+          "p95": 0.6507045070547943
+        },
+        "sign_agreement_mean": 0.7271149082219268,
+        "residual_cosine_mean": 0.6767660508599442,
+        "magnitude_pearson": 0.12664281331463728,
+        "mean_inverse_rank": 0.0091324200913242,
+        "mean_abs_amplitude_gap": 0.10523385094085182,
+        "official_metric": false
+      },
+      {
+        "model": "B0",
+        "stratum": "unseen",
+        "n_targets": 176,
+        "n_scored_response_pearson": 0,
+        "response_pearson_mean": null,
+        "response_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "n_scored_residual_pearson": 176,
+        "residual_pearson_mean": 0.6657465781242767,
+        "residual_pearson_bootstrap": {
+          "n": 176,
+          "mean": 0.6657465781242767,
+          "p05": 0.6520416729946296,
+          "p50": 0.6655369865699163,
+          "p95": 0.680852649002593
+        },
+        "sign_agreement_mean": 0.7332111832034418,
+        "residual_cosine_mean": 0.696902691628609,
+        "magnitude_pearson": 0.19120335483648263,
+        "mean_inverse_rank": 0.0091324200913242,
+        "mean_abs_amplitude_gap": 0.08248056293505104,
+        "official_metric": false
+      },
+      {
+        "model": "B0",
+        "stratum": "magnitude_quartile_1",
+        "quartile_source": "held_out_mean_absolute_residual_evaluator_only",
+        "n_targets": 55,
+        "n_scored_residual_pearson": 55,
+        "residual_pearson_mean": 0.7600769969782842,
+        "residual_pearson_bootstrap": {
+          "n": 55,
+          "mean": 0.7600769969782842,
+          "p05": 0.7425474627161329,
+          "p50": 0.760068478791385,
+          "p95": 0.7764590707079411
+        },
+        "sign_agreement_mean": 0.7643428021531523,
+        "magnitude_pearson": 0.23551492521693113,
+        "official_metric": false
+      },
+      {
+        "model": "B0",
+        "stratum": "magnitude_quartile_2",
+        "quartile_source": "held_out_mean_absolute_residual_evaluator_only",
+        "n_targets": 54,
+        "n_scored_residual_pearson": 54,
+        "residual_pearson_mean": 0.6768125886298842,
+        "residual_pearson_bootstrap": {
+          "n": 54,
+          "mean": 0.6768125886298842,
+          "p05": 0.6545529125044407,
+          "p50": 0.6763937546718413,
+          "p95": 0.6942876799317772
+        },
+        "sign_agreement_mean": 0.7404335511219976,
+        "magnitude_pearson": -0.15027945179356414,
+        "official_metric": false
+      },
+      {
+        "model": "B0",
+        "stratum": "magnitude_quartile_3",
+        "quartile_source": "held_out_mean_absolute_residual_evaluator_only",
+        "n_targets": 55,
+        "n_scored_residual_pearson": 55,
+        "residual_pearson_mean": 0.6239328245544113,
+        "residual_pearson_bootstrap": {
+          "n": 55,
+          "mean": 0.6239328245544113,
+          "p05": 0.5963342453872019,
+          "p50": 0.627299079231273,
+          "p95": 0.655494592264155
+        },
+        "sign_agreement_mean": 0.7245450815443758,
+        "magnitude_pearson": 0.09231601564691616,
+        "official_metric": false
+      },
+      {
+        "model": "B0",
+        "stratum": "magnitude_quartile_4",
+        "quartile_source": "held_out_mean_absolute_residual_evaluator_only",
+        "n_targets": 54,
+        "n_scored_residual_pearson": 54,
+        "residual_pearson_mean": 0.5574470596978547,
+        "residual_pearson_bootstrap": {
+          "n": 54,
+          "mean": 0.5574470596978547,
+          "p05": 0.5192666316861103,
+          "p50": 0.5567172559447129,
+          "p95": 0.598386571231694
+        },
+        "sign_agreement_mean": 0.6983657226884218,
+        "magnitude_pearson": 0.16294304128476533,
+        "official_metric": false
+      },
+      {
+        "model": "B1",
+        "stratum": "all",
+        "n_targets": 218,
+        "n_scored_response_pearson": 218,
+        "response_pearson_mean": 0.024657117258189927,
+        "response_pearson_bootstrap": {
+          "n": 218,
+          "mean": 0.024657117258189927,
+          "p05": 0.010604869787940355,
+          "p50": 0.024942671352388708,
+          "p95": 0.038333454587806993
+        },
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "residual_cosine_mean": null,
+        "magnitude_pearson": null,
+        "mean_inverse_rank": null,
+        "mean_abs_amplitude_gap": 0.2001076428256377,
+        "official_metric": false
+      },
+      {
+        "model": "B1",
+        "stratum": "seen",
+        "n_targets": 42,
+        "n_scored_response_pearson": 42,
+        "response_pearson_mean": 0.0690791268479689,
+        "response_pearson_bootstrap": {
+          "n": 42,
+          "mean": 0.0690791268479689,
+          "p05": 0.03600063429073652,
+          "p50": 0.06834944804497067,
+          "p95": 0.10198198882996101
+        },
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "residual_cosine_mean": null,
+        "magnitude_pearson": null,
+        "mean_inverse_rank": null,
+        "mean_abs_amplitude_gap": 0.21911595972261771,
+        "official_metric": false
+      },
+      {
+        "model": "B1",
+        "stratum": "unseen",
+        "n_targets": 176,
+        "n_scored_response_pearson": 176,
+        "response_pearson_mean": 0.014056410424265397,
+        "response_pearson_bootstrap": {
+          "n": 176,
+          "mean": 0.014056410424265397,
+          "p05": -0.0028481825702770798,
+          "p50": 0.013255786170725582,
+          "p95": 0.027586287639998625
+        },
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "residual_cosine_mean": null,
+        "magnitude_pearson": null,
+        "mean_inverse_rank": null,
+        "mean_abs_amplitude_gap": 0.19557156720249474,
+        "official_metric": false
+      },
+      {
+        "model": "B1",
+        "stratum": "magnitude_quartile_1",
+        "quartile_source": "held_out_mean_absolute_residual_evaluator_only",
+        "n_targets": 55,
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "magnitude_pearson": null,
+        "official_metric": false
+      },
+      {
+        "model": "B1",
+        "stratum": "magnitude_quartile_2",
+        "quartile_source": "held_out_mean_absolute_residual_evaluator_only",
+        "n_targets": 54,
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "magnitude_pearson": null,
+        "official_metric": false
+      },
+      {
+        "model": "B1",
+        "stratum": "magnitude_quartile_3",
+        "quartile_source": "held_out_mean_absolute_residual_evaluator_only",
+        "n_targets": 55,
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "magnitude_pearson": null,
+        "official_metric": false
+      },
+      {
+        "model": "B1",
+        "stratum": "magnitude_quartile_4",
+        "quartile_source": "held_out_mean_absolute_residual_evaluator_only",
+        "n_targets": 54,
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "magnitude_pearson": null,
+        "official_metric": false
+      },
+      {
+        "model": "B2",
+        "stratum": "all",
+        "n_targets": 218,
+        "n_scored_response_pearson": 218,
+        "response_pearson_mean": 0.024657117258189927,
+        "response_pearson_bootstrap": {
+          "n": 218,
+          "mean": 0.024657117258189927,
+          "p05": 0.012320960542954376,
+          "p50": 0.026124995969484935,
+          "p95": 0.039967692831889
+        },
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "residual_cosine_mean": null,
+        "magnitude_pearson": null,
+        "mean_inverse_rank": null,
+        "mean_abs_amplitude_gap": 0.2001076428256377,
+        "official_metric": false
+      },
+      {
+        "model": "B2",
+        "stratum": "seen",
+        "n_targets": 42,
+        "n_scored_response_pearson": 42,
+        "response_pearson_mean": 0.0690791268479689,
+        "response_pearson_bootstrap": {
+          "n": 42,
+          "mean": 0.0690791268479689,
+          "p05": 0.03397602099752474,
+          "p50": 0.07160260962599482,
+          "p95": 0.10342445591457834
+        },
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "residual_cosine_mean": null,
+        "magnitude_pearson": null,
+        "mean_inverse_rank": null,
+        "mean_abs_amplitude_gap": 0.21911595972261771,
+        "official_metric": false
+      },
+      {
+        "model": "B2",
+        "stratum": "unseen",
+        "n_targets": 176,
+        "n_scored_response_pearson": 176,
+        "response_pearson_mean": 0.014056410424265397,
+        "response_pearson_bootstrap": {
+          "n": 176,
+          "mean": 0.014056410424265397,
+          "p05": 0.0001655042668338622,
+          "p50": 0.014854914146480033,
+          "p95": 0.027795076576185827
+        },
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "residual_cosine_mean": null,
+        "magnitude_pearson": null,
+        "mean_inverse_rank": null,
+        "mean_abs_amplitude_gap": 0.19557156720249474,
+        "official_metric": false
+      },
+      {
+        "model": "B2",
+        "stratum": "magnitude_quartile_1",
+        "quartile_source": "held_out_mean_absolute_residual_evaluator_only",
+        "n_targets": 55,
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "magnitude_pearson": null,
+        "official_metric": false
+      },
+      {
+        "model": "B2",
+        "stratum": "magnitude_quartile_2",
+        "quartile_source": "held_out_mean_absolute_residual_evaluator_only",
+        "n_targets": 54,
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "magnitude_pearson": null,
+        "official_metric": false
+      },
+      {
+        "model": "B2",
+        "stratum": "magnitude_quartile_3",
+        "quartile_source": "held_out_mean_absolute_residual_evaluator_only",
+        "n_targets": 55,
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "magnitude_pearson": null,
+        "official_metric": false
+      },
+      {
+        "model": "B2",
+        "stratum": "magnitude_quartile_4",
+        "quartile_source": "held_out_mean_absolute_residual_evaluator_only",
+        "n_targets": 54,
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "magnitude_pearson": null,
+        "official_metric": false
+      },
+      {
+        "model": "B3",
+        "stratum": "all",
+        "n_targets": 218,
+        "n_scored_response_pearson": 218,
+        "response_pearson_mean": 0.024657117258189927,
+        "response_pearson_bootstrap": {
+          "n": 218,
+          "mean": 0.024657117258189927,
+          "p05": 0.010464494873727265,
+          "p50": 0.023939603487083093,
+          "p95": 0.0372951183043227
+        },
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "residual_cosine_mean": null,
+        "magnitude_pearson": null,
+        "mean_inverse_rank": null,
+        "mean_abs_amplitude_gap": 0.2001076428256377,
+        "official_metric": false
+      },
+      {
+        "model": "B3",
+        "stratum": "seen",
+        "n_targets": 42,
+        "n_scored_response_pearson": 42,
+        "response_pearson_mean": 0.0690791268479689,
+        "response_pearson_bootstrap": {
+          "n": 42,
+          "mean": 0.0690791268479689,
+          "p05": 0.04009522646599424,
+          "p50": 0.07104724211831773,
+          "p95": 0.10063796181549747
+        },
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "residual_cosine_mean": null,
+        "magnitude_pearson": null,
+        "mean_inverse_rank": null,
+        "mean_abs_amplitude_gap": 0.21911595972261771,
+        "official_metric": false
+      },
+      {
+        "model": "B3",
+        "stratum": "unseen",
+        "n_targets": 176,
+        "n_scored_response_pearson": 176,
+        "response_pearson_mean": 0.014056410424265397,
+        "response_pearson_bootstrap": {
+          "n": 176,
+          "mean": 0.014056410424265397,
+          "p05": -7.511312068485226e-05,
+          "p50": 0.014325102035797888,
+          "p95": 0.02979831300440845
+        },
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "residual_cosine_mean": null,
+        "magnitude_pearson": null,
+        "mean_inverse_rank": null,
+        "mean_abs_amplitude_gap": 0.19557156720249474,
+        "official_metric": false
+      },
+      {
+        "model": "B3",
+        "stratum": "magnitude_quartile_1",
+        "quartile_source": "held_out_mean_absolute_residual_evaluator_only",
+        "n_targets": 55,
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "magnitude_pearson": null,
+        "official_metric": false
+      },
+      {
+        "model": "B3",
+        "stratum": "magnitude_quartile_2",
+        "quartile_source": "held_out_mean_absolute_residual_evaluator_only",
+        "n_targets": 54,
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "magnitude_pearson": null,
+        "official_metric": false
+      },
+      {
+        "model": "B3",
+        "stratum": "magnitude_quartile_3",
+        "quartile_source": "held_out_mean_absolute_residual_evaluator_only",
+        "n_targets": 55,
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "magnitude_pearson": null,
+        "official_metric": false
+      },
+      {
+        "model": "B3",
+        "stratum": "magnitude_quartile_4",
+        "quartile_source": "held_out_mean_absolute_residual_evaluator_only",
+        "n_targets": 54,
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "magnitude_pearson": null,
+        "official_metric": false
+      },
+      {
+        "model": "W1",
+        "stratum": "all",
+        "n_targets": 218,
+        "n_scored_response_pearson": 218,
+        "response_pearson_mean": 0.024657117258189927,
+        "response_pearson_bootstrap": {
+          "n": 218,
+          "mean": 0.024657117258189927,
+          "p05": 0.012435424643657834,
+          "p50": 0.02538506629071357,
+          "p95": 0.037958253223448736
+        },
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "residual_cosine_mean": null,
+        "magnitude_pearson": null,
+        "mean_inverse_rank": null,
+        "mean_abs_amplitude_gap": 0.2001076428256377,
+        "official_metric": false
+      },
+      {
+        "model": "W1",
+        "stratum": "seen",
+        "n_targets": 42,
+        "n_scored_response_pearson": 42,
+        "response_pearson_mean": 0.0690791268479689,
+        "response_pearson_bootstrap": {
+          "n": 42,
+          "mean": 0.0690791268479689,
+          "p05": 0.0361379938633176,
+          "p50": 0.06701207925461428,
+          "p95": 0.10174842245418773
+        },
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "residual_cosine_mean": null,
+        "magnitude_pearson": null,
+        "mean_inverse_rank": null,
+        "mean_abs_amplitude_gap": 0.21911595972261771,
+        "official_metric": false
+      },
+      {
+        "model": "W1",
+        "stratum": "unseen",
+        "n_targets": 176,
+        "n_scored_response_pearson": 176,
+        "response_pearson_mean": 0.014056410424265397,
+        "response_pearson_bootstrap": {
+          "n": 176,
+          "mean": 0.014056410424265397,
+          "p05": 0.0006922698287907237,
+          "p50": 0.01385982990773386,
+          "p95": 0.029722491651308938
+        },
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "residual_cosine_mean": null,
+        "magnitude_pearson": null,
+        "mean_inverse_rank": null,
+        "mean_abs_amplitude_gap": 0.19557156720249474,
+        "official_metric": false
+      },
+      {
+        "model": "W1",
+        "stratum": "magnitude_quartile_1",
+        "quartile_source": "held_out_mean_absolute_residual_evaluator_only",
+        "n_targets": 55,
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "magnitude_pearson": null,
+        "official_metric": false
+      },
+      {
+        "model": "W1",
+        "stratum": "magnitude_quartile_2",
+        "quartile_source": "held_out_mean_absolute_residual_evaluator_only",
+        "n_targets": 54,
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "magnitude_pearson": null,
+        "official_metric": false
+      },
+      {
+        "model": "W1",
+        "stratum": "magnitude_quartile_3",
+        "quartile_source": "held_out_mean_absolute_residual_evaluator_only",
+        "n_targets": 55,
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "magnitude_pearson": null,
+        "official_metric": false
+      },
+      {
+        "model": "W1",
+        "stratum": "magnitude_quartile_4",
+        "quartile_source": "held_out_mean_absolute_residual_evaluator_only",
+        "n_targets": 54,
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "magnitude_pearson": null,
+        "official_metric": false
+      },
+      {
+        "model": "B2_lambda0",
+        "stratum": "all",
+        "n_targets": 218,
+        "n_scored_response_pearson": 218,
+        "response_pearson_mean": 0.024243504069864415,
+        "response_pearson_bootstrap": {
+          "n": 218,
+          "mean": 0.024243504069864415,
+          "p05": 0.01179195568568823,
+          "p50": 0.02313985247766659,
+          "p95": 0.037044533601675846
+        },
+        "n_scored_residual_pearson": 42,
+        "residual_pearson_mean": 0.1294170107061963,
+        "residual_pearson_bootstrap": {
+          "n": 42,
+          "mean": 0.1294170107061963,
+          "p05": 0.06828997939616886,
+          "p50": 0.12496265765025646,
+          "p95": 0.1886985678590064
+        },
+        "sign_agreement_mean": 0.5414235238862349,
+        "residual_cosine_mean": 0.12791797977245525,
+        "magnitude_pearson": 0.1513573762806657,
+        "mean_inverse_rank": 0.12118433492824598,
+        "mean_abs_amplitude_gap": 0.1729111709983523,
+        "official_metric": false
+      },
+      {
+        "model": "B2_lambda0",
+        "stratum": "seen",
+        "n_targets": 42,
+        "n_scored_response_pearson": 42,
+        "response_pearson_mean": 0.06693227744189838,
+        "response_pearson_bootstrap": {
+          "n": 42,
+          "mean": 0.06693227744189838,
+          "p05": 0.04716499638195884,
+          "p50": 0.0673415024182701,
+          "p95": 0.08912860406604241
+        },
+        "n_scored_residual_pearson": 42,
+        "residual_pearson_mean": 0.1294170107061963,
+        "residual_pearson_bootstrap": {
+          "n": 42,
+          "mean": 0.1294170107061963,
+          "p05": 0.06074640610222113,
+          "p50": 0.12364272422238978,
+          "p95": 0.1899588585484629
+        },
+        "sign_agreement_mean": 0.5414235238862349,
+        "residual_cosine_mean": 0.12791797977245525,
+        "magnitude_pearson": 0.013003382888419669,
+        "mean_inverse_rank": 0.12118433492824598,
+        "mean_abs_amplitude_gap": 0.07795332023813616,
+        "official_metric": false
+      },
+      {
+        "model": "B2_lambda0",
+        "stratum": "unseen",
+        "n_targets": 176,
+        "n_scored_response_pearson": 176,
+        "response_pearson_mean": 0.014056410424265397,
+        "response_pearson_bootstrap": {
+          "n": 176,
+          "mean": 0.014056410424265397,
+          "p05": -0.0014811737612486634,
+          "p50": 0.014229359126244474,
+          "p95": 0.030657441491551096
+        },
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "residual_cosine_mean": null,
+        "magnitude_pearson": null,
+        "mean_inverse_rank": null,
+        "mean_abs_amplitude_gap": 0.19557156720249474,
+        "official_metric": false
+      },
+      {
+        "model": "B2_lambda0",
+        "stratum": "magnitude_quartile_1",
+        "quartile_source": "held_out_mean_absolute_residual_evaluator_only",
+        "n_targets": 55,
+        "n_scored_residual_pearson": 6,
+        "residual_pearson_mean": 0.12391504090636123,
+        "residual_pearson_bootstrap": {
+          "n": 6,
+          "mean": 0.12391504090636123,
+          "p05": -0.05315046431913221,
+          "p50": 0.12127941756478458,
+          "p95": 0.28763928560891616
+        },
+        "sign_agreement_mean": 0.5418672019278272,
+        "magnitude_pearson": -0.12414240622129721,
+        "official_metric": false
+      },
+      {
+        "model": "B2_lambda0",
+        "stratum": "magnitude_quartile_2",
+        "quartile_source": "held_out_mean_absolute_residual_evaluator_only",
+        "n_targets": 54,
+        "n_scored_residual_pearson": 7,
+        "residual_pearson_mean": 0.008633059723678524,
+        "residual_pearson_bootstrap": {
+          "n": 7,
+          "mean": 0.008633059723678524,
+          "p05": -0.18951249083145766,
+          "p50": 0.008764643591358992,
+          "p95": 0.19028431122834574
+        },
+        "sign_agreement_mean": 0.5139262471607767,
+        "magnitude_pearson": 0.1485227791403292,
+        "official_metric": false
+      },
+      {
+        "model": "B2_lambda0",
+        "stratum": "magnitude_quartile_3",
+        "quartile_source": "held_out_mean_absolute_residual_evaluator_only",
+        "n_targets": 55,
+        "n_scored_residual_pearson": 13,
+        "residual_pearson_mean": 0.22112098716133438,
+        "residual_pearson_bootstrap": {
+          "n": 13,
+          "mean": 0.22112098716133438,
+          "p05": 0.10723170558200819,
+          "p50": 0.21167426568436642,
+          "p95": 0.30475221071665637
+        },
+        "sign_agreement_mean": 0.5637829032113189,
+        "magnitude_pearson": 0.09250076162373508,
+        "official_metric": false
+      },
+      {
+        "model": "B2_lambda0",
+        "stratum": "magnitude_quartile_4",
+        "quartile_source": "held_out_mean_absolute_residual_evaluator_only",
+        "n_targets": 54,
+        "n_scored_residual_pearson": 16,
+        "residual_pearson_mean": 0.10981374706618624,
+        "residual_pearson_bootstrap": {
+          "n": 16,
+          "mean": 0.10981374706618624,
+          "p05": 0.03346869528844374,
+          "p50": 0.11011375180851363,
+          "p95": 0.19150219015060857
+        },
+        "sign_agreement_mean": 0.5351202074863949,
+        "magnitude_pearson": 0.019397726893911196,
+        "official_metric": false
+      },
+      {
+        "model": "W1_lambda0",
+        "stratum": "all",
+        "n_targets": 218,
+        "n_scored_response_pearson": 218,
+        "response_pearson_mean": 0.025110073801749202,
+        "response_pearson_bootstrap": {
+          "n": 218,
+          "mean": 0.025110073801749202,
+          "p05": 0.011090905987527716,
+          "p50": 0.02520457187058109,
+          "p95": 0.04221744333457946
+        },
+        "n_scored_residual_pearson": 42,
+        "residual_pearson_mean": 0.207053427552247,
+        "residual_pearson_bootstrap": {
+          "n": 42,
+          "mean": 0.207053427552247,
+          "p05": 0.1020693281365776,
+          "p50": 0.20267095552812706,
+          "p95": 0.3015278656194053
+        },
+        "sign_agreement_mean": 0.5444441677791654,
+        "residual_cosine_mean": 0.19488100576662817,
+        "magnitude_pearson": 0.11320478221215831,
+        "mean_inverse_rank": 0.1532413614452288,
+        "mean_abs_amplitude_gap": 0.1806053058207872,
+        "official_metric": false
+      },
+      {
+        "model": "W1_lambda0",
+        "stratum": "seen",
+        "n_targets": 42,
+        "n_scored_response_pearson": 42,
+        "response_pearson_mean": 0.07143018700263372,
+        "response_pearson_bootstrap": {
+          "n": 42,
+          "mean": 0.07143018700263372,
+          "p05": 0.04443647205553348,
+          "p50": 0.07148304328249863,
+          "p95": 0.09775001383993583
+        },
+        "n_scored_residual_pearson": 42,
+        "residual_pearson_mean": 0.207053427552247,
+        "residual_pearson_bootstrap": {
+          "n": 42,
+          "mean": 0.207053427552247,
+          "p05": 0.08573945902751352,
+          "p50": 0.19866939950709364,
+          "p95": 0.30872898528177195
+        },
+        "sign_agreement_mean": 0.5444441677791654,
+        "residual_cosine_mean": 0.19488100576662817,
+        "magnitude_pearson": -0.07501046598055963,
+        "mean_inverse_rank": 0.1532413614452288,
+        "mean_abs_amplitude_gap": 0.11788954384029827,
+        "official_metric": false
+      },
+      {
+        "model": "W1_lambda0",
+        "stratum": "unseen",
+        "n_targets": 176,
+        "n_scored_response_pearson": 176,
+        "response_pearson_mean": 0.014056410424265397,
+        "response_pearson_bootstrap": {
+          "n": 176,
+          "mean": 0.014056410424265397,
+          "p05": -0.0019798158171601223,
+          "p50": 0.014626347747070594,
+          "p95": 0.028560737376223763
+        },
+        "n_scored_residual_pearson": 0,
+        "residual_pearson_mean": null,
+        "residual_pearson_bootstrap": {
+          "n": 0,
+          "mean": null,
+          "p05": null,
+          "p50": null,
+          "p95": null
+        },
+        "sign_agreement_mean": null,
+        "residual_cosine_mean": null,
+        "magnitude_pearson": null,
+        "mean_inverse_rank": null,
+        "mean_abs_amplitude_gap": 0.19557156720249474,
+        "official_metric": false
+      },
+      {
+        "model": "W1_lambda0",
+        "stratum": "magnitude_quartile_1",
+        "quartile_source": "held_out_mean_absolute_residual_evaluator_only",
+        "n_targets": 55,
+        "n_scored_residual_pearson": 6,
+        "residual_pearson_mean": 0.2176271777389948,
+        "residual_pearson_bootstrap": {
+          "n": 6,
+          "mean": 0.2176271777389948,
+          "p05": -0.07607023540498323,
+          "p50": 0.21762717773899484,
+          "p95": 0.5175770501127914
+        },
+        "sign_agreement_mean": 0.56856924406498,
+        "magnitude_pearson": -0.0794457009433758,
+        "official_metric": false
+      },
+      {
+        "model": "W1_lambda0",
+        "stratum": "magnitude_quartile_2",
+        "quartile_source": "held_out_mean_absolute_residual_evaluator_only",
+        "n_targets": 54,
+        "n_scored_residual_pearson": 7,
+        "residual_pearson_mean": 0.06514188639461163,
+        "residual_pearson_bootstrap": {
+          "n": 7,
+          "mean": 0.06514188639461163,
+          "p05": -0.23870923726867255,
+          "p50": 0.07326000681069939,
+          "p95": 0.39504361197662063
+        },
+        "sign_agreement_mean": 0.5291192949762811,
+        "magnitude_pearson": 0.1643875404500082,
+        "official_metric": false
+      },
+      {
+        "model": "W1_lambda0",
+        "stratum": "magnitude_quartile_3",
+        "quartile_source": "held_out_mean_absolute_residual_evaluator_only",
+        "n_targets": 55,
+        "n_scored_residual_pearson": 13,
+        "residual_pearson_mean": 0.35189469350943653,
+        "residual_pearson_bootstrap": {
+          "n": 13,
+          "mean": 0.35189469350943653,
+          "p05": 0.1691285817954665,
+          "p50": 0.352443971452854,
+          "p95": 0.4728936223602025
+        },
+        "sign_agreement_mean": 0.5872664798306384,
+        "magnitude_pearson": 0.0361518295914754,
+        "official_metric": false
+      },
+      {
+        "model": "W1_lambda0",
+        "stratum": "magnitude_quartile_4",
+        "quartile_source": "held_out_mean_absolute_residual_evaluator_only",
+        "n_targets": 54,
+        "n_scored_residual_pearson": 16,
+        "residual_pearson_mean": 0.14749104189846576,
+        "residual_pearson_bootstrap": {
+          "n": 16,
+          "mean": 0.14749104189846576,
+          "p05": 0.027591126454206402,
+          "p50": 0.15129497869461797,
+          "p95": 0.29241871152037946
+        },
+        "sign_agreement_mean": 0.5073087674814251,
+        "magnitude_pearson": 0.007423318148214174,
+        "official_metric": false
+      }
+    ],
+    "examples": {
+      "checkpoint_w1_seen_response_pearson": {
+        "lowest": [
+          {
+            "target": "TYK2",
+            "stratum": "seen",
+            "n_genes": 3996,
+            "response_pearson": -0.25881042907122415,
+            "residual_pearson": null,
+            "sign_agreement": null,
+            "residual_cosine": null,
+            "mean_abs_prediction": 0.0,
+            "mean_abs_truth": 0.3207721532750362,
+            "amplitude_gap": 0.3207721532750362,
+            "model": "W1",
+            "inverse_rank": null,
+            "retrieval_rank": null,
+            "official_metric": false
+          },
+          {
+            "target": "ARID5B",
+            "stratum": "seen",
+            "n_genes": 3763,
+            "response_pearson": -0.13537780879662378,
+            "residual_pearson": null,
+            "sign_agreement": null,
+            "residual_cosine": null,
+            "mean_abs_prediction": 0.0,
+            "mean_abs_truth": 0.18294962176954604,
+            "amplitude_gap": 0.18294962176954604,
+            "model": "W1",
+            "inverse_rank": null,
+            "retrieval_rank": null,
+            "official_metric": false
+          },
+          {
+            "target": "SHC1",
+            "stratum": "seen",
+            "n_genes": 3845,
+            "response_pearson": -0.10661741973361721,
+            "residual_pearson": null,
+            "sign_agreement": null,
+            "residual_cosine": null,
+            "mean_abs_prediction": 0.0,
+            "mean_abs_truth": 0.19973455038545868,
+            "amplitude_gap": 0.19973455038545868,
+            "model": "W1",
+            "inverse_rank": null,
+            "retrieval_rank": null,
+            "official_metric": false
+          },
+          {
+            "target": "DNM1L",
+            "stratum": "seen",
+            "n_genes": 4066,
+            "response_pearson": -0.10318544726343684,
+            "residual_pearson": null,
+            "sign_agreement": null,
+            "residual_cosine": null,
+            "mean_abs_prediction": 0.0,
+            "mean_abs_truth": 0.2248660249033899,
+            "amplitude_gap": 0.2248660249033899,
+            "model": "W1",
+            "inverse_rank": null,
+            "retrieval_rank": null,
+            "official_metric": false
+          },
+          {
+            "target": "PTPN11",
+            "stratum": "seen",
+            "n_genes": 4052,
+            "response_pearson": -0.1029330596020401,
+            "residual_pearson": null,
+            "sign_agreement": null,
+            "residual_cosine": null,
+            "mean_abs_prediction": 0.0,
+            "mean_abs_truth": 0.16342662417334483,
+            "amplitude_gap": 0.16342662417334483,
+            "model": "W1",
+            "inverse_rank": null,
+            "retrieval_rank": null,
+            "official_metric": false
+          }
+        ],
+        "highest": [
+          {
+            "target": "TTF2",
+            "stratum": "seen",
+            "n_genes": 4109,
+            "response_pearson": 0.21920131030915402,
+            "residual_pearson": null,
+            "sign_agreement": null,
+            "residual_cosine": null,
+            "mean_abs_prediction": 0.0,
+            "mean_abs_truth": 0.3045308917488122,
+            "amplitude_gap": 0.3045308917488122,
+            "model": "W1",
+            "inverse_rank": null,
+            "retrieval_rank": null,
+            "official_metric": false
+          },
+          {
+            "target": "TAF8",
+            "stratum": "seen",
+            "n_genes": 3945,
+            "response_pearson": 0.22130205973135084,
+            "residual_pearson": null,
+            "sign_agreement": null,
+            "residual_cosine": null,
+            "mean_abs_prediction": 0.0,
+            "mean_abs_truth": 0.20341966536340975,
+            "amplitude_gap": 0.20341966536340975,
+            "model": "W1",
+            "inverse_rank": null,
+            "retrieval_rank": null,
+            "official_metric": false
+          },
+          {
+            "target": "KIN",
+            "stratum": "seen",
+            "n_genes": 4698,
+            "response_pearson": 0.29641420922626577,
+            "residual_pearson": null,
+            "sign_agreement": null,
+            "residual_cosine": null,
+            "mean_abs_prediction": 0.0,
+            "mean_abs_truth": 0.2865351098823427,
+            "amplitude_gap": 0.2865351098823427,
+            "model": "W1",
+            "inverse_rank": null,
+            "retrieval_rank": null,
+            "official_metric": false
+          },
+          {
+            "target": "CUL1",
+            "stratum": "seen",
+            "n_genes": 5033,
+            "response_pearson": 0.320073964236804,
+            "residual_pearson": null,
+            "sign_agreement": null,
+            "residual_cosine": null,
+            "mean_abs_prediction": 0.0,
+            "mean_abs_truth": 0.4063170026629407,
+            "amplitude_gap": 0.4063170026629407,
+            "model": "W1",
+            "inverse_rank": null,
+            "retrieval_rank": null,
+            "official_metric": false
+          },
+          {
+            "target": "DR1",
+            "stratum": "seen",
+            "n_genes": 4153,
+            "response_pearson": 0.33092401706129004,
+            "residual_pearson": null,
+            "sign_agreement": null,
+            "residual_cosine": null,
+            "mean_abs_prediction": 0.0,
+            "mean_abs_truth": 0.2976485111581847,
+            "amplitude_gap": 0.2976485111581847,
+            "model": "W1",
+            "inverse_rank": null,
+            "retrieval_rank": null,
+            "official_metric": false
+          }
+        ]
+      },
+      "checkpoint_w1_unseen_response_pearson": {
+        "lowest": [
+          {
+            "target": "MAP3K7",
+            "stratum": "unseen",
+            "n_genes": 4394,
+            "response_pearson": -0.2879592415174106,
+            "residual_pearson": null,
+            "sign_agreement": null,
+            "residual_cosine": null,
+            "mean_abs_prediction": 0.0,
+            "mean_abs_truth": 0.17127099723868383,
+            "amplitude_gap": 0.17127099723868383,
+            "model": "W1",
+            "inverse_rank": null,
+            "retrieval_rank": null,
+            "official_metric": false
+          },
+          {
+            "target": "IFNAR1",
+            "stratum": "unseen",
+            "n_genes": 3844,
+            "response_pearson": -0.28238398786675317,
+            "residual_pearson": null,
+            "sign_agreement": null,
+            "residual_cosine": null,
+            "mean_abs_prediction": 0.0,
+            "mean_abs_truth": 0.27902250440757986,
+            "amplitude_gap": 0.27902250440757986,
+            "model": "W1",
+            "inverse_rank": null,
+            "retrieval_rank": null,
+            "official_metric": false
+          },
+          {
+            "target": "JAK1",
+            "stratum": "unseen",
+            "n_genes": 4676,
+            "response_pearson": -0.276897066173025,
+            "residual_pearson": null,
+            "sign_agreement": null,
+            "residual_cosine": null,
+            "mean_abs_prediction": 0.0,
+            "mean_abs_truth": 0.20757884311869942,
+            "amplitude_gap": 0.20757884311869942,
+            "model": "W1",
+            "inverse_rank": null,
+            "retrieval_rank": null,
+            "official_metric": false
+          },
+          {
+            "target": "RAP1GAP",
+            "stratum": "unseen",
+            "n_genes": 3859,
+            "response_pearson": -0.2607335824081171,
+            "residual_pearson": null,
+            "sign_agreement": null,
+            "residual_cosine": null,
+            "mean_abs_prediction": 0.0,
+            "mean_abs_truth": 0.19998390651824965,
+            "amplitude_gap": 0.19998390651824965,
+            "model": "W1",
+            "inverse_rank": null,
+            "retrieval_rank": null,
+            "official_metric": false
+          },
+          {
+            "target": "IFNAR2",
+            "stratum": "unseen",
+            "n_genes": 3982,
+            "response_pearson": -0.2561597300207465,
+            "residual_pearson": null,
+            "sign_agreement": null,
+            "residual_cosine": null,
+            "mean_abs_prediction": 0.0,
+            "mean_abs_truth": 0.2827061082203738,
+            "amplitude_gap": 0.2827061082203738,
+            "model": "W1",
+            "inverse_rank": null,
+            "retrieval_rank": null,
+            "official_metric": false
+          }
+        ],
+        "highest": [
+          {
+            "target": "TRAF3",
+            "stratum": "unseen",
+            "n_genes": 3477,
+            "response_pearson": 0.25647687493034405,
+            "residual_pearson": null,
+            "sign_agreement": null,
+            "residual_cosine": null,
+            "mean_abs_prediction": 0.0,
+            "mean_abs_truth": 0.13482859007032905,
+            "amplitude_gap": 0.13482859007032905,
+            "model": "W1",
+            "inverse_rank": null,
+            "retrieval_rank": null,
+            "official_metric": false
+          },
+          {
+            "target": "JUNB",
+            "stratum": "unseen",
+            "n_genes": 3962,
+            "response_pearson": 0.263106449551999,
+            "residual_pearson": null,
+            "sign_agreement": null,
+            "residual_cosine": null,
+            "mean_abs_prediction": 0.0,
+            "mean_abs_truth": 0.1975038326392406,
+            "amplitude_gap": 0.1975038326392406,
+            "model": "W1",
+            "inverse_rank": null,
+            "retrieval_rank": null,
+            "official_metric": false
+          },
+          {
+            "target": "TGFBR2",
+            "stratum": "unseen",
+            "n_genes": 3918,
+            "response_pearson": 0.31570722543119445,
+            "residual_pearson": null,
+            "sign_agreement": null,
+            "residual_cosine": null,
+            "mean_abs_prediction": 0.0,
+            "mean_abs_truth": 0.18477810127647726,
+            "amplitude_gap": 0.18477810127647726,
+            "model": "W1",
+            "inverse_rank": null,
+            "retrieval_rank": null,
+            "official_metric": false
+          },
+          {
+            "target": "TSC1",
+            "stratum": "unseen",
+            "n_genes": 4049,
+            "response_pearson": 0.3186836710265349,
+            "residual_pearson": null,
+            "sign_agreement": null,
+            "residual_cosine": null,
+            "mean_abs_prediction": 0.0,
+            "mean_abs_truth": 0.1990967465560878,
+            "amplitude_gap": 0.1990967465560878,
+            "model": "W1",
+            "inverse_rank": null,
+            "retrieval_rank": null,
+            "official_metric": false
+          },
+          {
+            "target": "KRAS",
+            "stratum": "unseen",
+            "n_genes": 4073,
+            "response_pearson": 0.3322200651651822,
+            "residual_pearson": null,
+            "sign_agreement": null,
+            "residual_cosine": null,
+            "mean_abs_prediction": 0.0,
+            "mean_abs_truth": 0.16264159955560228,
+            "amplitude_gap": 0.16264159955560228,
+            "model": "W1",
+            "inverse_rank": null,
+            "retrieval_rank": null,
+            "official_metric": false
+          }
+        ]
+      },
+      "lambda0_w1_seen_residual_pearson": {
+        "lowest": [
+          {
+            "target": "CEBPG",
+            "stratum": "seen",
+            "n_genes": 3999,
+            "response_pearson": -0.034663543288159605,
+            "residual_pearson": -0.6681862082734089,
+            "sign_agreement": 0.24406101525381346,
+            "residual_cosine": -0.7608794653733236,
+            "mean_abs_prediction": 0.6146530895806465,
+            "mean_abs_truth": 0.1805359713026842,
+            "amplitude_gap": 0.4341171182779623,
+            "model": "W1_lambda0",
+            "inverse_rank": 0.023809523809523808,
+            "retrieval_rank": 42.0,
+            "official_metric": false
+          },
+          {
+            "target": "RBX1",
+            "stratum": "seen",
+            "n_genes": 4015,
+            "response_pearson": 0.21216265047037733,
+            "residual_pearson": -0.5526979938147217,
+            "sign_agreement": 0.312079701120797,
+            "residual_cosine": -0.6308190544250138,
+            "mean_abs_prediction": 0.1378387616198257,
+            "mean_abs_truth": 0.16076977160229078,
+            "amplitude_gap": 0.022931009982465084,
+            "model": "W1_lambda0",
+            "inverse_rank": 0.025,
+            "retrieval_rank": 40.0,
+            "official_metric": false
+          },
+          {
+            "target": "ATF5",
+            "stratum": "seen",
+            "n_genes": 4151,
+            "response_pearson": 0.14463272353269738,
+            "residual_pearson": -0.488069466831439,
+            "sign_agreement": 0.33919537460852806,
+            "residual_cosine": -0.5339374731752228,
+            "mean_abs_prediction": 0.17628129505510282,
+            "mean_abs_truth": 0.17738289841254667,
+            "amplitude_gap": 0.0011016033574438588,
+            "model": "W1_lambda0",
+            "inverse_rank": 0.02564102564102564,
+            "retrieval_rank": 39.0,
+            "official_metric": false
+          },
+          {
+            "target": "COPS4",
+            "stratum": "seen",
+            "n_genes": 3987,
+            "response_pearson": 0.1341617481302526,
+            "residual_pearson": -0.4616179566303727,
+            "sign_agreement": 0.31928768497617255,
+            "residual_cosine": -0.5727745751479817,
+            "mean_abs_prediction": 0.10547294107560727,
+            "mean_abs_truth": 0.1913828046961976,
+            "amplitude_gap": 0.08590986362059032,
+            "model": "W1_lambda0",
+            "inverse_rank": 0.024390243902439025,
+            "retrieval_rank": 41.0,
+            "official_metric": false
+          },
+          {
+            "target": "HSF1",
+            "stratum": "seen",
+            "n_genes": 3964,
+            "response_pearson": 0.13526128599691634,
+            "residual_pearson": -0.3726690037106572,
+            "sign_agreement": 0.22426841574167508,
+            "residual_cosine": -0.6557706731859114,
+            "mean_abs_prediction": 0.10948889113875442,
+            "mean_abs_truth": 0.24007757425195958,
+            "amplitude_gap": 0.13058868311320515,
+            "model": "W1_lambda0",
+            "inverse_rank": 0.02631578947368421,
+            "retrieval_rank": 38.0,
+            "official_metric": false
+          }
+        ],
+        "highest": [
+          {
+            "target": "SHC1",
+            "stratum": "seen",
+            "n_genes": 3845,
+            "response_pearson": -0.020497356285652576,
+            "residual_pearson": 0.7058513417174268,
+            "sign_agreement": 0.7656697009102731,
+            "residual_cosine": 0.7728132875958643,
+            "mean_abs_prediction": 0.11767078900751579,
+            "mean_abs_truth": 0.19973455038545868,
+            "amplitude_gap": 0.08206376137794288,
+            "model": "W1_lambda0",
+            "inverse_rank": 1.0,
+            "retrieval_rank": 1.0,
+            "official_metric": false
+          },
+          {
+            "target": "PRKCA",
+            "stratum": "seen",
+            "n_genes": 3673,
+            "response_pearson": -0.03131255909262047,
+            "residual_pearson": 0.7089766114813667,
+            "sign_agreement": 0.6969779471821399,
+            "residual_cosine": 0.7423616492920839,
+            "mean_abs_prediction": 0.13858811203026253,
+            "mean_abs_truth": 0.14078065215176355,
+            "amplitude_gap": 0.0021925401215010243,
+            "model": "W1_lambda0",
+            "inverse_rank": 0.07142857142857142,
+            "retrieval_rank": 14.0,
+            "official_metric": false
+          },
+          {
+            "target": "GRB2",
+            "stratum": "seen",
+            "n_genes": 3900,
+            "response_pearson": -0.0034300630023989718,
+            "residual_pearson": 0.7404263377432427,
+            "sign_agreement": 0.8323076923076923,
+            "residual_cosine": 0.8435697819540285,
+            "mean_abs_prediction": 0.07334856044808503,
+            "mean_abs_truth": 0.23254628858322973,
+            "amplitude_gap": 0.1591977281351447,
+            "model": "W1_lambda0",
+            "inverse_rank": 1.0,
+            "retrieval_rank": 1.0,
+            "official_metric": false
+          },
+          {
+            "target": "PTPN11",
+            "stratum": "seen",
+            "n_genes": 4052,
+            "response_pearson": 0.051973839029348955,
+            "residual_pearson": 0.7476672637896433,
+            "sign_agreement": 0.7517275419545904,
+            "residual_cosine": 0.7721913953816814,
+            "mean_abs_prediction": 0.12070797132146223,
+            "mean_abs_truth": 0.16342662417334483,
+            "amplitude_gap": 0.0427186528518826,
+            "model": "W1_lambda0",
+            "inverse_rank": 0.3333333333333333,
+            "retrieval_rank": 3.0,
+            "official_metric": false
+          },
+          {
+            "target": "SP1",
+            "stratum": "seen",
+            "n_genes": 4313,
+            "response_pearson": 0.08917281657262298,
+            "residual_pearson": 0.7530159514588338,
+            "sign_agreement": 0.7806631115233017,
+            "residual_cosine": 0.810071744987838,
+            "mean_abs_prediction": 0.11600923377338607,
+            "mean_abs_truth": 0.1571352904040582,
+            "amplitude_gap": 0.04112605663067212,
+            "model": "W1_lambda0",
+            "inverse_rank": 1.0,
+            "retrieval_rank": 1.0,
+            "official_metric": false
+          }
+        ]
+      },
+      "lambda0_w1_unseen_residual_pearson": {
+        "lowest": [],
+        "highest": []
+      }
+    }
+  },
+  "family_block": {
+    "family": "7BS N6-adenosine DNA/RNA methyltransferases",
+    "targets": [
+      "METTL16",
+      "TFB1M",
+      "TFB2M"
+    ],
+    "program_lambda": 1.0,
+    "per_context": [
+      {
+        "context_id": "replogle_k562_essential",
+        "targets_scored": [
+          "METTL16",
+          "TFB2M"
+        ],
+        "targets_absent": [
+          "TFB1M"
+        ],
+        "n_targets": 2,
+        "response_pearson_mean": 0.0015266229905036878,
+        "residual_pearson_mean": null,
+        "sign_agreement_mean": null,
+        "residual_cosine_mean": null,
+        "official_metric": false,
+        "underpowered": true
+      },
+      {
+        "context_id": "replogle_rpe1_essential",
+        "targets_scored": [
+          "METTL16",
+          "TFB1M",
+          "TFB2M"
+        ],
+        "targets_absent": [],
+        "n_targets": 3,
+        "response_pearson_mean": 0.08436607320097907,
+        "residual_pearson_mean": null,
+        "sign_agreement_mean": null,
+        "residual_cosine_mean": null,
+        "official_metric": false,
+        "underpowered": true
+      }
+    ],
+    "underpowered": true,
+    "official_metric": false,
+    "labels_used_in_fit": false
+  },
+  "checkpoint": {
+    "format": "vcc26.w1_lowrank.v1",
+    "seed": 0,
+    "fold_id": "dev_whole_context",
+    "lambda": 1.0,
+    "n_genes": 7226,
+    "n_targets": 2395,
+    "n_components": 16,
+    "weights_sha256": "fa08a476e8edd85b8ca23fe906c8c47ca0c446000a224240f1e55524c33fc876",
+    "contains_perturbation_labels": false,
+    "unseen_target_rule": "training_center",
+    "gwps_in_fit": false,
+    "path": "checkpoints/c05/w1_dev_whole_context.npz",
+    "absolute_on_workspace": true,
+    "git_ignored": true,
+    "probe_target": "AAAS"
+  },
+  "family_checkpoint": {
+    "path": "checkpoints/c05/w1_dev_never_trained_target.npz",
+    "weights_sha256": "a1a3392c00fdb382839ac1cb0e4fca70317372bcdf3f483f3eeafe3c7c172c54",
+    "lambda": 1.0,
+    "n_targets": 2392,
+    "role": "diagnostic_not_the_submission_checkpoint"
+  },
+  "artifact_manifest": {
+    "artifact_id": "c05-w1-dev-whole-context",
+    "seed": 0,
+    "input_data_origin": "replogle2022-essential-k562-rpe1",
+    "fold_ids": [
+      "dev_whole_context"
+    ],
+    "training_inputs": [
+      "experimental_perturbation_response"
+    ],
+    "inference_inputs": [
+      "frozen_model_weights",
+      "official_control_features",
+      "phase_manifest"
+    ],
+    "weights_sha256": "fa08a476e8edd85b8ca23fe906c8c47ca0c446000a224240f1e55524c33fc876"
+  },
+  "panel_overlap": {
+    "status": "measured",
+    "sha256": "f57edd7b912ebd718efc7ee9d0f334772513e7cc418d133ce525470e373b3276",
+    "n_panel": 300,
+    "n_overlap": 0,
+    "overlap_targets": [],
+    "used_for_model_selection": false,
+    "official_metric": false
+  },
+  "c04b_grouping_audit": {
+    "c04b_status": "pass",
+    "c04b_decision_not_rewritten": "GO",
+    "published_source_only_loo": 0.3271922487831308,
+    "published_magnitude_pearson_essential": 0.1891730992887595,
+    "published_magnitude_pearson_gwps": 0.16427280342829337,
+    "magnitude_worsened_in_c04b": true,
+    "w1_refit": false,
+    "status": "measured",
+    "gwps_sha256": "7cec96b3b76169abbf6b6ab9d10bf00d71d942d89e63292351f745e130b154db",
+    "gwps_load": {
+      "control_rows_used": 514,
+      "perturbation_rows_used": 2540,
+      "perturbation_rows_skipped_nonpositive": 0,
+      "targets_loaded": 2391,
+      "full_matrix_retained": false
+    },
+    "protocol": "alpha=1, lambda=0, template from the essential donor that remains. Grouped K562 holdout drops both K562 essential and K562 genome-wide.",
+    "essential_only_ungrouped": {
+      "group_same_cell_line": false,
+      "alpha": 0.0,
+      "lambda": 0.0,
+      "mean_residual_pearson": 0.13107039686898497,
+      "per_holdout": [
+        {
+          "held_out": "replogle_k562_essential",
+          "cell_line": "K562",
+          "donors_used": [
+            "replogle_rpe1_essential"
+          ],
+          "gwps_used": false,
+          "n_scored_targets": 2055,
+          "mean_residual_pearson": 0.16247213700979696
+        },
+        {
+          "held_out": "replogle_rpe1_essential",
+          "cell_line": "RPE1",
+          "donors_used": [
+            "replogle_k562_essential"
+          ],
+          "gwps_used": false,
+          "n_scored_targets": 2055,
+          "mean_residual_pearson": 0.09966865672817297
+        }
+      ],
+      "development_labels_used": false
+    },
+    "published_protocol_ungrouped": {
+      "group_same_cell_line": false,
+      "alpha": 1.0,
+      "lambda": 0.0,
+      "mean_residual_pearson": 0.3271922487831308,
+      "per_holdout": [
+        {
+          "held_out": "replogle_k562_essential",
+          "cell_line": "K562",
+          "donors_used": [
+            "replogle_rpe1_essential"
+          ],
+          "gwps_used": true,
+          "n_scored_targets": 2056,
+          "mean_residual_pearson": 0.5547617283859134
+        },
+        {
+          "held_out": "replogle_rpe1_essential",
+          "cell_line": "RPE1",
+          "donors_used": [
+            "replogle_k562_essential"
+          ],
+          "gwps_used": true,
+          "n_scored_targets": 2393,
+          "mean_residual_pearson": 0.09962276918034815
+        }
+      ],
+      "development_labels_used": false
+    },
+    "grouped_k562_protocol": {
+      "group_same_cell_line": true,
+      "alpha": 1.0,
+      "lambda": 0.0,
+      "mean_residual_pearson": 0.13104745309507254,
+      "per_holdout": [
+        {
+          "held_out": "replogle_k562_essential",
+          "cell_line": "K562",
+          "donors_used": [
+            "replogle_rpe1_essential"
+          ],
+          "gwps_used": false,
+          "n_scored_targets": 2055,
+          "mean_residual_pearson": 0.16247213700979696
+        },
+        {
+          "held_out": "replogle_rpe1_essential",
+          "cell_line": "RPE1",
+          "donors_used": [
+            "replogle_k562_essential"
+          ],
+          "gwps_used": true,
+          "n_scored_targets": 2393,
+          "mean_residual_pearson": 0.09962276918034815
+        }
+      ],
+      "development_labels_used": false
+    },
+    "published_loo_abs_delta": 0.0,
+    "promotion": {
+      "role": "optional_registered_challenger",
+      "promoted": false,
+      "replaces_baseline": false,
+      "w1_refit": false,
+      "magnitude_worsened": true,
+      "published_loo_survives_grouped_k562": false,
+      "published_loo": 0.3271922487831308,
+      "ungrouped_loo": 0.3271922487831308,
+      "corrected_loo": 0.13104745309507254,
+      "tolerance": 0.01,
+      "reasons": [
+        "template-removed magnitude correlation worsened (0.189173 to 0.164273)",
+        "a residual or sign gain is not a promotion rule",
+        "the published source-only correlation does not survive grouping K562 essential with K562 genome-wide",
+        "a second W1 fit is deferred so the October 18 checkpoint stays the baseline"
+      ]
+    },
+    "development_labels_used": false,
+    "sealed_contexts_opened": false
+  },
+  "gwps_challenger": {
+    "role": "optional_registered_challenger",
+    "promoted": false,
+    "replaces_baseline": false,
+    "w1_refit": false,
+    "magnitude_worsened": true,
+    "published_loo_survives_grouped_k562": false,
+    "published_loo": 0.3271922487831308,
+    "ungrouped_loo": 0.3271922487831308,
+    "corrected_loo": 0.13104745309507254,
+    "tolerance": 0.01,
+    "reasons": [
+      "template-removed magnitude correlation worsened (0.189173 to 0.164273)",
+      "a residual or sign gain is not a promotion rule",
+      "the published source-only correlation does not survive grouping K562 essential with K562 genome-wide",
+      "a second W1 fit is deferred so the October 18 checkpoint stays the baseline"
+    ]
+  },
+  "deferred": {
+    "H-ID": "DEFER",
+    "H-MZ": "BLOCKED",
+    "H-CAL": "DEFER",
+    "H-AMP": "DEFER",
+    "H-DE": "DEFER",
+    "W2-R": "DEFER",
+    "PIE": "DEFER",
+    "C04R": "BLOCKED",
+    "efficacy_head": "preregistered_gate_02_not_fit",
+    "gwps_w1": "registered_not_promoted"
+  },
+  "sealed": {
+    "contexts": [
+      "jiang_bxpc3",
+      "jiang_hap1",
+      "jiang_ht29",
+      "jiang_mcf7"
+    ],
+    "opened_for_selection": false,
+    "response_labels_read": false,
+    "manifest_sha256": "780163a4e2b4d46f75b92fe8011eae612e108632a6fb7025bff17dddde25f0f7",
+    "content_sha256": "a2bb07191a1563e51e0b6f2ca10f446cca55aae8ed51ec20da4ab294741cf700",
+    "manifest_byte_hash_matches": true
+  },
+  "decoder_invoked": false,
+  "c04_tables_rewritten": false,
+  "limitations": [
+    "W1 is fit on Replogle K562 essential and RPE1 essential CPM log2 fold changes only.",
+    "Jiang A549 is a 218-target Mixscale proxy, not the official 300-target 10x Flex score.",
+    "Official PDS, EXPR, JAC, NMAE, FID, and REACH are null: no Flex counts or anchors.",
+    "DepMap functional features are not joined, so H-ID and H-MZ were not fit.",
+    "PIE stays deferred. The count decoder was not called.",
+    "The family block has three targets and is underpowered.",
+    "GWPS is a registered challenger and was not used in the W1 checkpoint.",
+    "Sealed Jiang contexts were byte-hashed only."
+  ],
+  "blockers": [],
+  "duration_s": 48.236,
+  "resources": {
+    "peak_rss_bytes": 4054974464,
+    "duration_s": 48.236,
+    "gpu_hours": 0,
+    "gpu_used": false,
+    "cost_usd": 0
+  },
+  "c06_handoff": {
+    "checkpoint": "checkpoints/c05/w1_dev_whole_context.npz",
+    "weights_sha256": "fa08a476e8edd85b8ca23fe906c8c47ca0c446000a224240f1e55524c33fc876",
+    "format": "vcc26.w1_lowrank.v1",
+    "seed": 0,
+    "fold_id": "dev_whole_context",
+    "stage_a_formula": "For a training target, center + loadings @ ((1-lambda) * target_coefficient). For any other target, the training center. Context offset and interaction are zero outside K562 essential and RPE1 essential.",
+    "gene_axis": "intersection of the two essential screens, not the 18533 official genes",
+    "genes_outside_axis": "missing, not zero",
+    "inference_inputs": [
+      "frozen_model_weights",
+      "official_control_features",
+      "phase_manifest",
+      "target_gene"
+    ],
+    "inference_must_not_read": [
+      "experimental response files",
+      "GWPS",
+      "sealed Jiang responses",
+      "donor response memory"
+    ],
+    "official_panel_training_overlap": 0,
+    "official_panel_behavior": "Targets absent from the essential training set use the unseen fallback. The fallback is the learned training-center prior, applied by the same rule to every absent target. Shrinkage does not change that prediction.",
+    "decoder": "not fit in C05; C06 owns distribution-faithful count sampling",
+    "proxy_residual_pearson_seen": null,
+    "proxy_residual_pearson_unseen": null,
+    "proxy_is_not_official_score": true,
+    "do_not_refit_on_validation_targets": true
+  },
+  "next_step": "C06 reads checkpoints/c05/w1_dev_whole_context.npz and builds the count decoder. Do not refit W1. Do not open sealed Jiang files. Do not replace the checkpoint with GWPS."
+}

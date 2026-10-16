@@ -1,0 +1,67 @@
+{
+  "repository": "https://github.com/xinyizhanglab/perturbation-decomposition",
+  "commit": "a15214780619736d393f40240e56ba992fd416a3",
+  "commit_date": "2026-07-24T06:31:19Z",
+  "default_branch": "main",
+  "github_repo_size_kb": 189,
+  "github_license_spdx": null,
+  "license_files": [],
+  "code_license_status": "unverified",
+  "readme_claims_mit": true,
+  "mit_independently_verified": false,
+  "processed_files_in_tree": [],
+  "processed_files_present": false,
+  "claimed_processed_bytes": "about 90 MB in the README; not present at this commit",
+  "result_files_in_tree": [],
+  "saved_predictions_present": false,
+  "saved_prediction_contamination": "not_checkable_files_absent",
+  "intended_sources": [
+    {
+      "context": "K562",
+      "upstream": "Replogle 2022",
+      "modality": "CRISPRi"
+    },
+    {
+      "context": "RPE1",
+      "upstream": "Replogle 2022",
+      "modality": "CRISPRi"
+    },
+    {
+      "context": "HepG2",
+      "upstream": "Nadig 2024",
+      "modality": "CRISPRi"
+    },
+    {
+      "context": "Jurkat",
+      "upstream": "Nadig 2024",
+      "modality": "CRISPRi"
+    },
+    {
+      "context": "K562",
+      "upstream": "Norman 2019",
+      "modality": "CRISPRa"
+    },
+    {
+      "context": "five cell lines",
+      "upstream": "Tahoe-100M",
+      "modality": "small_molecule"
+    }
+  ],
+  "overlap_with_local_replogle_nadig": "The README names the same Replogle K562/RPE1 and Nadig HepG2/Jurkat screens used as our response-label candidates. Local files from this repository were not copied, so there is no second copy to deduplicate.",
+  "depmap": {
+    "file_in_tree": true,
+    "upstream_portal_license": "CC-BY-4.0 on DepMap public CRISPR data",
+    "derivative_license": "not granted by a missing embedding file"
+  },
+  "clean_crispri_folds_reconstructable": false,
+  "within_cl_timing_applies_to_cross_cl": false,
+  "c04r_executed": false,
+  "status": "BLOCKED",
+  "reasons": [
+    "GitHub license API returned no SPDX license and the tree has no LICENSE file. A README line that says MIT was not treated as the license.",
+    "data/processed is absent from the pinned tree, so the claimed pseudobulk and DepMap embeddings were not retrieved.",
+    "results/ is absent from the pinned tree. Saved predictions could not be checked for holdout contamination because they are not in the commit.",
+    "Clean CRISPRi folds cannot be reconstructed from this commit: the processed K562, RPE1, HepG2, and Jurkat tables are not in the tree.",
+    "The README timing of about 10 minutes per cell line is for within-cell-line CPU Ridge. It is not a measured runtime for cross-cell-line evaluation."
+  ]
+}

@@ -94,11 +94,58 @@ bash scripts/sync_code.sh push
 export VCC_VOLUME_KIND=network
 export VCC_PERSISTENT_ROOT=/workspace
 bash scripts/bootstrap_runpod.sh
+uv run vcc26 runpod-preflight \
+  --remote-health reports/steps/remote_health.json \
+  --owner-approved \
+  --out reports/steps/C03.json
 ```
 
 `uv sync` does not install PyTorch. `requirements/cuda.txt` is the optional CUDA group, used only with `bash scripts/bootstrap_runpod.sh --with-cuda` on Linux. Training data and checkpoints stay on the network volume. `scripts/sync_code.sh` copies code and small reports, not matrices or secrets. Stop the pod from the RunPod UI after pulling reports. The network volume keeps billing until it is deleted. A pod volume does not follow a replacement GPU.
 
 `vcc submit` still waits for a separate human decision. The bootstrap does not read a token.
+
+Public CRISPRi tables and whole-context folds (C04). Files larger than 10 GB are refused unless a person confirms them. The command writes compact tables under `data/processed/c04/` and the coverage reports under `reports/`. It does not train.
+
+C04B audits the K562 genome-wide day-8 pseudobulk without rewriting those tables. It expects `K562_gwps_raw_bulk_01.h5ad` under `data/raw/replogle/` and the official panel under `$VCC_DATA_ROOT`:
+
+```bash
+uv run python scripts/c04b_gwps_qc.py
+```
+
+C05 fits the essential-only W1 checkpoint on the frozen K562 and RPE1 tables. It scores Jiang A549 as a Mixscale proxy and does not open the sealed Jiang contexts. The checkpoint stays under `checkpoints/`, which Git ignores.
+
+C06 reads that frozen checkpoint and samples nonnegative integer counts from context NTC compositions and empirical library sizes. It does not refit W1. Genes outside the shared response axis stay missing rather than being filled with a zero log2 fold-change. The official 360,000-cell file is written only when `manifest.json` and `context_A/B/C.h5ad` are present and match the C01 hashes. `vcc submit` is not called.
+
+```bash
+uv run vcc26 decode-c06 \
+  --checkpoint checkpoints/c05/w1_dev_whole_context.npz \
+  --bundle "${VCC_DATA_ROOT:-/workspace/vcc-data}" \
+  --processed-dir data/processed/c04 \
+  --out-dir predictions/c06 \
+  --step-out reports/steps/C06.json
+```
+
+```bash
+uv run vcc26 train-c05 \
+  --processed-dir data/processed/c04 \
+  --checkpoint-dir checkpoints/c05 \
+  --report-dir reports \
+  --gwps data/raw/replogle/K562_gwps_raw_bulk_01.h5ad \
+  --panel "${VCC_DATA_ROOT:-/workspace/vcc-data}/pert_counts.csv" \
+  --step-out reports/steps/C05.json
+```
+
+```bash
+uv run vcc26 build-c04 \
+  --replogle-k562 data/raw/replogle/K562_essential_raw_bulk_01.h5ad \
+  --replogle-rpe1 data/raw/replogle/rpe1_raw_bulk_01.h5ad \
+  --jiang-de data/raw/jiang/DE_results_all_pathway.zip \
+  --h1-zip data/raw/h1/vcc2026-h1-benchmark-v0.2.0.zip \
+  --processed-dir data/processed/c04 \
+  --report-dir reports \
+  --family-path data/raw/hgnc_complete_set.txt \
+  --step-out reports/steps/C04.json
+```
 
 ## Compliance
 
@@ -120,6 +167,7 @@ bash scripts/bootstrap_runpod.sh
 - `src/vcc26/io/controls.py` — backed control inspection, source manifest, compact stats cache
 - `src/vcc26/io/assay.py` — C01A measured NTC depth, sparsity, gene order, and guide strata
 - `src/vcc26/fixture/` — tiny engineering fixture, not an official submission
+- `src/vcc26/data/` — public CRISPRi tables, CPM log fold changes, and whole-context folds
 - `src/vcc26/inference/` — coefficient-only prediction, multinomial decoder, memory guard
 - `src/vcc26/io/csr_writer.py` — CSR shards combined without a dense matrix
 - `src/vcc26/io/phase.py` — validation A/B/C versus final D/E/F, without downloading final controls

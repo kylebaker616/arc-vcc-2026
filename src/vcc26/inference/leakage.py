@@ -12,7 +12,11 @@ from typing import Any
 
 _HOME_PATH = re.compile(r"(?:/Users|/home)/[^\s\"']+")
 
-BANNED_MODULES = ("vcc26.train_labels", "vcc26.model.mock_fit")
+BANNED_MODULES = (
+    "vcc26.train_labels",
+    "vcc26.model.mock_fit",
+    "vcc26.data",
+)
 _PACKAGE_ROOT = Path(__file__).resolve().parents[1]
 _SRC_ROOT = _PACKAGE_ROOT.parent
 
@@ -32,10 +36,9 @@ def static_inference_graph() -> dict[str, Any]:
             continue
         seen.add(path)
         for module in _imported_modules(path):
-            if module == BANNED_MODULES[0] or module.startswith(BANNED_MODULES[0] + "."):
-                violations.append(f"{path.name} imports {module}")
-            if module == BANNED_MODULES[1]:
-                violations.append(f"{path.name} imports {module}")
+            for banned in BANNED_MODULES:
+                if module == banned or module.startswith(banned + "."):
+                    violations.append(f"{path.name} imports {module}")
             resolved = _module_path(module)
             if resolved is not None and resolved not in seen:
                 queue.append(resolved)
@@ -51,14 +54,15 @@ def static_inference_graph() -> dict[str, Any]:
 def fresh_interpreter_proof() -> dict[str, Any]:
     """Import the inference stage in a new interpreter and list banned modules."""
 
+    checks = " or ".join(
+        f"name == '{name}' or name.startswith('{name}.')" for name in BANNED_MODULES
+    )
     script = (
         "import sys\n"
         "import vcc26.inference.stage\n"
         "banned = [\n"
         "    name for name in sys.modules\n"
-        "    if name == 'vcc26.train_labels'\n"
-        "    or name.startswith('vcc26.train_labels.')\n"
-        "    or name == 'vcc26.model.mock_fit'\n"
+        f"    if {checks}\n"
         "]\n"
         "print('\\n'.join(banned))\n"
         "raise SystemExit(0 if not banned else 3)\n"

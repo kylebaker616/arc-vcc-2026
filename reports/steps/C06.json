@@ -1,0 +1,610 @@
+{
+  "step": "C06",
+  "status": "pass",
+  "scientific_gate": "decoder_only",
+  "official_metric": false,
+  "official_scores_claimed": false,
+  "official_six_metric_10x_flex": {
+    "PDS": null,
+    "EXPR": null,
+    "JAC": null,
+    "NMAE": null,
+    "FID": null,
+    "REACH": null
+  },
+  "generated_at": "2026-10-16T22:02:43Z",
+  "git": {
+    "sha": "a73394bc3ced5a4480c0364e0e797681c65ebf43",
+    "initialized": true,
+    "commit_created": false,
+    "root": "vcc-implementation",
+    "status_short": "M README.md\n M docs/data_provenance.md\n M docs/decision_log.md\n M docs/license_ledger.md\n M docs/runpod_worker.md\n M pyproject.toml\n M reports/steps/C03.json\n M scripts/bootstrap_runpod.sh\n M scripts/c04b_gwps_audit.py\n M scripts/lib/common.sh\n M src/vcc26/cli.py\n M src/vcc26/errors.py\n M src/vcc26/inference/leakage.py\n M src/vcc26/io/step_c03.py\n M tests/unit/test_c03.py\n M uv.lock\n?? reports/c04b_gwps_coverage.json\n?? reports/c04b_gwps_qc.json\n?? reports/data_coverage.csv\n?? reports/dataset_manifest.json\n?? reports/donor_response_memory_manifest.csv\n?? reports/experiments/W0_baselines.csv\n?? reports/experiments/W0_folds.json\n?? reports/experiments/c04b_retrieval_pairs.csv\n?? reports/experiments/signal_diagnostics.csv\n?? reports/feature_coverage.csv\n?? reports/fold_target_overlap.csv\n?? reports/folds.json\n?? reports/h1_benchmark_inventory.json\n?? reports/mol_z_dataset_audit.json\n?? reports/pie_readiness.json\n?? reports/steps/C04.json\n?? reports/steps/C04B.json\n?? reports/steps/C05.json\n?? reports/steps/C06.json\n?? reports/steps/remote_health.json\n?? scripts/c04b_gwps_qc.py\n?? src/vcc26/data/\n?? src/vcc26/inference/ntc_calibrate.py\n?? src/vcc26/inference/ntc_decoder.py\n?? src/vcc26/io/h5ad_stream.py\n?? src/vcc26/io/step_c04.py\n?? src/vcc26/io/step_c04b.py\n?? src/vcc26/io/step_c05.py\n?? src/vcc26/io/step_c06.py\n?? src/vcc26/model/diagnostics.py\n?? src/vcc26/model/w1.py\n?? src/vcc26/runtime/allocation.py\n?? tests/unit/test_c04.py\n?? tests/unit/test_c04b.py\n?? tests/unit/test_c05.py\n?? tests/unit/test_c06.py",
+    "diff_stat": "README.md                      |  48 ++++++++\n docs/data_provenance.md        |  12 ++\n docs/decision_log.md           |  96 ++++++++++++++++\n docs/license_ledger.md         |  14 ++-\n docs/runpod_worker.md          |  15 ++-\n pyproject.toml                 |   1 +\n reports/steps/C03.json         | 246 +++++++++++++++++++++++++++++++----------\n scripts/bootstrap_runpod.sh    |   5 +-\n scripts/c04b_gwps_audit.py     | 206 +++++++++++++++++++++++-----------\n scripts/lib/common.sh          |  12 ++\n src/vcc26/cli.py               | 194 ++++++++++++++++++++++++++++++++\n src/vcc26/errors.py            |   4 +\n src/vcc26/inference/leakage.py |  20 ++--\n src/vcc26/io/step_c03.py       |  71 +++++++++---\n tests/unit/test_c03.py         |  91 +++++++++++++++\n uv.lock                        | 150 ++++++++++++++-----------\n 16 files changed, 974 insertions(+), 211 deletions(-)",
+    "diff_summary": "M README.md\n M docs/data_provenance.md\n M docs/decision_log.md\n M docs/license_ledger.md\n M docs/runpod_worker.md\n M pyproject.toml\n M reports/steps/C03.json\n M scripts/bootstrap_runpod.sh\n M scripts/c04b_gwps_audit.py\n M scripts/lib/common.sh\n M src/vcc26/cli.py\n M src/vcc26/errors.py\n M src/vcc26/inference/leakage.py\n M src/vcc26/io/step_c03.py\n M tests/unit/test_c03.py\n M uv.lock\n?? reports/c04b_gwps_coverage.json\n?? reports/c04b_gwps_qc.json\n?? reports/data_coverage.csv\n?? reports/dataset_manifest.json\n?? reports/donor_response_memory_manifest.csv\n?? reports/experiments/W0_baselines.csv\n?? reports/experiments/W0_folds.json\n?? reports/experiments/c04b_retrieval_pairs.csv\n?? reports/experiments/signal_diagnostics.csv\n?? reports/feature_coverage.csv\n?? reports/fold_target_overlap.csv\n?? reports/folds.json\n?? reports/h1_benchmark_inventory.json\n?? reports/mol_z_dataset_audit.json\n?? reports/pie_readiness.json\n?? reports/steps/C04.json\n?? reports/steps/C04B.json\n?? reports/steps/C05.json\n?? reports/steps/C06.json\n?? reports/steps/remote_health.json\n?? scripts/c04b_gwps_qc.py\n?? src/vcc26/data/\n?? src/vcc26/inference/ntc_calibrate.py\n?? src/vcc26/inference/ntc_decoder.py\n?? src/vcc26/io/h5ad_stream.py\n?? src/vcc26/io/step_c04.py\n?? src/vcc26/io/step_c04b.py\n?? src/vcc26/io/step_c05.py\n?? src/vcc26/io/step_c06.py\n?? src/vcc26/model/diagnostics.py\n?? src/vcc26/model/w1.py\n?? src/vcc26/runtime/allocation.py\n?? tests/unit/test_c04.py\n?? tests/unit/test_c04b.py\n?? tests/unit/test_c05.py\n?? tests/unit/test_c06.py"
+  },
+  "environment": {
+    "python": "3.12.11",
+    "python_implementation": "CPython",
+    "os": "Linux",
+    "os_release": "6.8.0-136-generic",
+    "os_version": "#136~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Jul  3 16:29:11 UTC ",
+    "arch": "x86_64",
+    "platform": "Linux-6.8.0-136-generic-x86_64-with-glibc2.39"
+  },
+  "commands": [
+    {
+      "command": "uv run vcc26 decode-c06 --checkpoint checkpoints/c05/w1_dev_whole_context.npz --bundle /workspace/vcc-data --processed-dir data/processed/c04 --out-dir predictions/c06 --step-out reports/steps/C06.json --seed 0",
+      "exit_code": 0
+    },
+    {
+      "command": "uv run ruff check .",
+      "exit_code": 0
+    },
+    {
+      "command": "uv run pytest -q --tb=line",
+      "exit_code": 0,
+      "result": "117 passed, 7 warnings in 42.65s"
+    }
+  ],
+  "seed": 0,
+  "decoder_mode": "distribution_faithful",
+  "ntc_mode": "fit_and_sample",
+  "generator": "multinomial_empirical_library_size",
+  "copies_ntc_rows": false,
+  "w1_refit": false,
+  "challengers_promoted": {
+    "gwps": false,
+    "depmap": false,
+    "pie": false,
+    "w2r": false,
+    "h_mz": false
+  },
+  "checkpoint": {
+    "path": "checkpoints/c05/w1_dev_whole_context.npz",
+    "weights_sha256": "fa08a476e8edd85b8ca23fe906c8c47ca0c446000a224240f1e55524c33fc876",
+    "expected_weights_sha256": "fa08a476e8edd85b8ca23fe906c8c47ca0c446000a224240f1e55524c33fc876",
+    "weights_match_frozen_c05": true,
+    "format": "vcc26.w1_lowrank.v1",
+    "fold_id": "dev_whole_context",
+    "lambda": 1.0,
+    "n_stage_a_genes": 7226,
+    "n_training_targets": 2395,
+    "contains_perturbation_labels": false
+  },
+  "stage_a": {
+    "rule": "Unseen official targets receive the training center on the shared response axis. Official genes outside that axis stay missing and are held at the context NTC rate before composition renormalization.",
+    "shared_profile": true,
+    "max_abs_difference_across_targets": 0.0,
+    "panel_training_overlap": 0,
+    "all_targets_receive_center": true,
+    "lambda": 1.0,
+    "shrunk_coefficient_max_abs": 0.0,
+    "center": {
+      "n_stage_a_genes": 7226,
+      "n_official_genes": 18533,
+      "n_on_official_axis": 6840,
+      "n_off_official_axis": 11693,
+      "n_stage_a_genes_absent_from_official": 386,
+      "log2fc_min": -0.96642005443573,
+      "log2fc_max": 0.5583128333091736,
+      "log2fc_mean": -0.07245706635593163,
+      "log2fc_median": -0.05582926981151104,
+      "n_abs_log2fc_gt_0_5": 169,
+      "n_abs_log2fc_gt_1": 0,
+      "finite": true
+    },
+    "biological_zero_shot": "lambda is 1 and the official panel does not overlap essential training, so every panel target is the same training-center response"
+  },
+  "bundle": {
+    "alias": "${VCC_DATA_ROOT}",
+    "manifest_present": true,
+    "contexts": [
+      "A",
+      "B",
+      "C"
+    ],
+    "context_label_source": "phase_manifest",
+    "n_genes": 18533,
+    "n_targets": 300,
+    "gene_file_sha256": "25bfa66715e186bebabce7ac788bbcea47e2bf59ca70be1f8f3a06f2f0e47201",
+    "gene_order_sha256": "e7f9a3f37c34fac61d98d2478eceec0806e2dffd19df49c7b9eb2f258fa42529",
+    "pert_file_sha256": "f57edd7b912ebd718efc7ee9d0f334772513e7cc418d133ce525470e373b3276",
+    "official_gene_order": true,
+    "official_pert_file": true,
+    "cells_per_target": 400
+  },
+  "sealed": {
+    "opened_for_selection": false,
+    "response_labels_read": false,
+    "verified": true,
+    "allow_fixture": false
+  },
+  "watchdog": {
+    "memory_total_bytes": 1081943908352,
+    "memory_available_bytes": 1017364291584,
+    "warnings": []
+  },
+  "limitations": [
+    "W1 was not refit. Lambda remains the C05 training-fold selection.",
+    "Every official panel target receives the same training-center log2 fold-change.",
+    "Genes outside the 7,226-gene axis are not assigned a zero log2 fold-change.",
+    "Library size is the measured per-context depth multiset, not a constant 20,000.",
+    "The multinomial matches that depth. NB dispersion is measured and not used to sample.",
+    "No official PDS, EXPR, JAC, NMAE, FID, or REACH value is computed or claimed.",
+    "GWPS, DepMap, PIE, and W2-R are not promoted."
+  ],
+  "submission_packaged": true,
+  "official_submission": true,
+  "packaging_blocker": null,
+  "count_distribution_blocker": null,
+  "controls": [
+    {
+      "context": "A",
+      "n_cells": 18400,
+      "n_genes": 18533,
+      "counts_are_integers": true,
+      "total_counts": 388857059.0,
+      "fraction_zero": 0.6776886880980812,
+      "n_genes_never_detected": 2398,
+      "n_positive_library_sizes": 18400,
+      "library_size_quantiles": {
+        "q0.1": 9026.9,
+        "q0.25": 13986.0,
+        "q0.5": 20109.0,
+        "q0.75": 27234.5,
+        "q0.9": 34328.3
+      },
+      "guide_field": "ntc_id",
+      "n_guides": 46,
+      "guide_median_depth_cv": 0.03127524882825032,
+      "dispersion": {
+        "n_genes_with_mean": 16135,
+        "median_phi": 0.41621689896509045,
+        "used_for_sampling": false
+      },
+      "depth_constant_20000": false
+    },
+    {
+      "context": "B",
+      "n_cells": 18400,
+      "n_genes": 18533,
+      "counts_are_integers": true,
+      "total_counts": 367814894.0,
+      "fraction_zero": 0.7022151526419383,
+      "n_genes_never_detected": 2853,
+      "n_positive_library_sizes": 18400,
+      "library_size_quantiles": {
+        "q0.1": 10552.7,
+        "q0.25": 15721.5,
+        "q0.5": 19946.0,
+        "q0.75": 24708.75,
+        "q0.9": 29600.100000000002
+      },
+      "guide_field": "ntc_id",
+      "n_guides": 46,
+      "guide_median_depth_cv": 0.02109956467758517,
+      "dispersion": {
+        "n_genes_with_mean": 15680,
+        "median_phi": 0.2953317120730657,
+        "used_for_sampling": false
+      },
+      "depth_constant_20000": false
+    },
+    {
+      "context": "C",
+      "n_cells": 18400,
+      "n_genes": 18533,
+      "counts_are_integers": true,
+      "total_counts": 389280268.0,
+      "fraction_zero": 0.682663641706099,
+      "n_genes_never_detected": 2317,
+      "n_positive_library_sizes": 18400,
+      "library_size_quantiles": {
+        "q0.1": 9971.6,
+        "q0.25": 14414.0,
+        "q0.5": 20034.0,
+        "q0.75": 26741.5,
+        "q0.9": 33875.3
+      },
+      "guide_field": "ntc_id",
+      "n_guides": 46,
+      "guide_median_depth_cv": 0.030798059708953086,
+      "dispersion": {
+        "n_genes_with_mean": 16216,
+        "median_phi": 0.36910402555863464,
+        "used_for_sampling": false
+      },
+      "depth_constant_20000": false
+    }
+  ],
+  "comparator": [
+    {
+      "context": "A",
+      "shared_profile_applied": true,
+      "analytical": {
+        "comparator": "zero_effect_ntc_composition",
+        "generator": "multinomial_empirical_library_size",
+        "copies_ntc_rows": false,
+        "total_variation": 0.03790310964672926,
+        "mass_ratio": 0.9463847052974295,
+        "log2_renorm_offset": -0.07950133668921773,
+        "extreme_fraction": 0.0,
+        "expression_weighted_log2fc": -0.10822334506555462,
+        "max_abs_log2fc_on_axis": 0.96642005443573,
+        "n_on_axis_supported": 6818,
+        "n_on_axis_silent": 22,
+        "center_shift_implausible": false,
+        "reasons": [],
+        "thresholds": {
+          "total_variation": 0.25,
+          "mass_ratio": [
+            0.5,
+            2.0
+          ],
+          "extreme_abs_log2fc": 1.0,
+          "extreme_fraction": 0.02,
+          "zero_rate_mae": 0.2
+        },
+        "technical_match": {
+          "zero_rate_mae": 0.045250163852711314,
+          "n_genes_in_mae": 9685,
+          "median_library_size": 20109.0,
+          "exceeds_threshold": false,
+          "threshold": 0.2,
+          "arm": "zero_effect"
+        },
+        "official_score_claimed": false
+      },
+      "realized_zero_effect": {
+        "n_cells": 400,
+        "n_genes": 18533,
+        "nnz": 2489619,
+        "stored_explicit_zeros": 0,
+        "min_count": 1,
+        "dtype": "int32",
+        "depths_subset_of_controls": true,
+        "library_size_quantiles": {
+          "q0.1": 8614.4,
+          "q0.25": 14197.25,
+          "q0.5": 19809.0,
+          "q0.75": 27022.0,
+          "q0.9": 35000.7
+        },
+        "detected_gene_quantiles": {
+          "q0.1": 4357.2,
+          "q0.25": 5586.0,
+          "q0.5": 6387.0,
+          "q0.75": 7134.75,
+          "q0.9": 7713.1
+        },
+        "fraction_zero": 0.6641640587060919,
+        "composition_correlation": 0.9998302251005998
+      },
+      "realized_w1_center": {
+        "n_cells": 400,
+        "n_genes": 18533,
+        "nnz": 2538720,
+        "stored_explicit_zeros": 0,
+        "min_count": 1,
+        "dtype": "int32",
+        "depths_subset_of_controls": true,
+        "library_size_quantiles": {
+          "q0.1": 9698.1,
+          "q0.25": 14295.75,
+          "q0.5": 20417.5,
+          "q0.75": 27460.25,
+          "q0.9": 35609.9
+        },
+        "detected_gene_quantiles": {
+          "q0.1": 4662.3,
+          "q0.25": 5627.25,
+          "q0.5": 6528.5,
+          "q0.75": 7248.75,
+          "q0.9": 7816.7
+        },
+        "fraction_zero": 0.6575406032482598,
+        "composition_correlation": 0.9998198007294659
+      },
+      "copies_ntc_rows": false
+    },
+    {
+      "context": "B",
+      "shared_profile_applied": true,
+      "analytical": {
+        "comparator": "zero_effect_ntc_composition",
+        "generator": "multinomial_empirical_library_size",
+        "copies_ntc_rows": false,
+        "total_variation": 0.032137165854635726,
+        "mass_ratio": 0.9634394116478705,
+        "log2_renorm_offset": -0.05373415308210254,
+        "extreme_fraction": 0.0,
+        "expression_weighted_log2fc": -0.07566630862298582,
+        "max_abs_log2fc_on_axis": 0.96642005443573,
+        "n_on_axis_supported": 6836,
+        "n_on_axis_silent": 4,
+        "center_shift_implausible": false,
+        "reasons": [],
+        "thresholds": {
+          "total_variation": 0.25,
+          "mass_ratio": [
+            0.5,
+            2.0
+          ],
+          "extreme_abs_log2fc": 1.0,
+          "extreme_fraction": 0.02,
+          "zero_rate_mae": 0.2
+        },
+        "technical_match": {
+          "zero_rate_mae": 0.04370071306420016,
+          "n_genes_in_mae": 9571,
+          "median_library_size": 19946.0,
+          "exceeds_threshold": false,
+          "threshold": 0.2,
+          "arm": "zero_effect"
+        },
+        "official_score_claimed": false
+      },
+      "realized_zero_effect": {
+        "n_cells": 400,
+        "n_genes": 18533,
+        "nnz": 2235183,
+        "stored_explicit_zeros": 0,
+        "min_count": 1,
+        "dtype": "int32",
+        "depths_subset_of_controls": true,
+        "library_size_quantiles": {
+          "q0.1": 8852.5,
+          "q0.25": 15059.5,
+          "q0.5": 19243.0,
+          "q0.75": 23590.5,
+          "q0.9": 27733.600000000013
+        },
+        "detected_gene_quantiles": {
+          "q0.1": 4053.7000000000003,
+          "q0.25": 5315.25,
+          "q0.5": 5896.0,
+          "q0.75": 6339.25,
+          "q0.9": 6725.000000000001
+        },
+        "fraction_zero": 0.698486078886311,
+        "composition_correlation": 0.9998690048602337
+      },
+      "realized_w1_center": {
+        "n_cells": 400,
+        "n_genes": 18533,
+        "nnz": 2270230,
+        "stored_explicit_zeros": 0,
+        "min_count": 1,
+        "dtype": "int32",
+        "depths_subset_of_controls": true,
+        "library_size_quantiles": {
+          "q0.1": 9816.700000000003,
+          "q0.25": 15054.25,
+          "q0.5": 19821.5,
+          "q0.75": 24730.5,
+          "q0.9": 29781.800000000003
+        },
+        "detected_gene_quantiles": {
+          "q0.1": 4277.900000000001,
+          "q0.25": 5316.25,
+          "q0.5": 5938.5,
+          "q0.75": 6444.5,
+          "q0.9": 6890.5
+        },
+        "fraction_zero": 0.6937584309070307,
+        "composition_correlation": 0.9998853651357256
+      },
+      "copies_ntc_rows": false
+    },
+    {
+      "context": "C",
+      "shared_profile_applied": true,
+      "analytical": {
+        "comparator": "zero_effect_ntc_composition",
+        "generator": "multinomial_empirical_library_size",
+        "copies_ntc_rows": false,
+        "total_variation": 0.030500079363871384,
+        "mass_ratio": 0.9701523620275921,
+        "log2_renorm_offset": -0.04371675513395165,
+        "extreme_fraction": 0.0,
+        "expression_weighted_log2fc": -0.064065297419671,
+        "max_abs_log2fc_on_axis": 0.96642005443573,
+        "n_on_axis_supported": 6831,
+        "n_on_axis_silent": 9,
+        "center_shift_implausible": false,
+        "reasons": [],
+        "thresholds": {
+          "total_variation": 0.25,
+          "mass_ratio": [
+            0.5,
+            2.0
+          ],
+          "extreme_abs_log2fc": 1.0,
+          "extreme_fraction": 0.02,
+          "zero_rate_mae": 0.2
+        },
+        "technical_match": {
+          "zero_rate_mae": 0.0362953570620098,
+          "n_genes_in_mae": 9923,
+          "median_library_size": 20034.0,
+          "exceeds_threshold": false,
+          "threshold": 0.2,
+          "arm": "zero_effect"
+        },
+        "official_score_claimed": false
+      },
+      "realized_zero_effect": {
+        "n_cells": 400,
+        "n_genes": 18533,
+        "nnz": 2435206,
+        "stored_explicit_zeros": 0,
+        "min_count": 1,
+        "dtype": "int32",
+        "depths_subset_of_controls": true,
+        "library_size_quantiles": {
+          "q0.1": 9937.9,
+          "q0.25": 14192.75,
+          "q0.5": 19793.5,
+          "q0.75": 25874.5,
+          "q0.9": 32381.5
+        },
+        "detected_gene_quantiles": {
+          "q0.1": 4518.8,
+          "q0.25": 5406.0,
+          "q0.5": 6233.5,
+          "q0.75": 6859.5,
+          "q0.9": 7424.4
+        },
+        "fraction_zero": 0.6715040738142772,
+        "composition_correlation": 0.999836028479937
+      },
+      "realized_w1_center": {
+        "n_cells": 400,
+        "n_genes": 18533,
+        "nnz": 2508648,
+        "stored_explicit_zeros": 0,
+        "min_count": 1,
+        "dtype": "int32",
+        "depths_subset_of_controls": true,
+        "library_size_quantiles": {
+          "q0.1": 11333.7,
+          "q0.25": 15672.5,
+          "q0.5": 20621.5,
+          "q0.75": 27835.5,
+          "q0.9": 34367.90000000001
+        },
+        "detected_gene_quantiles": {
+          "q0.1": 4856.7,
+          "q0.25": 5632.25,
+          "q0.5": 6331.5,
+          "q0.75": 7054.25,
+          "q0.9": 7532.4
+        },
+        "fraction_zero": 0.6615971510278962,
+        "composition_correlation": 0.999846877900835
+      },
+      "copies_ntc_rows": false
+    }
+  ],
+  "probe": {
+    "n_obs": 2400,
+    "n_vars": 18533,
+    "cells_per_target": 400,
+    "n_contexts": 2,
+    "n_targets": 3,
+    "obs_columns": [
+      "context",
+      "target_gene"
+    ],
+    "context_order": [
+      "A",
+      "B"
+    ],
+    "backed": true,
+    "densified": false,
+    "nnz": 14485194,
+    "dtype": "int32",
+    "explicit_zeros": 0,
+    "negative_values": 0,
+    "min_library_size": 737,
+    "max_library_size": 52420,
+    "median_library_size": 20472.5,
+    "library_size_quantiles": {
+      "q0.1": 9605.6,
+      "q0.25": 15286.5,
+      "q0.5": 20472.5,
+      "q0.75": 26071.5,
+      "q0.9": 32443.3
+    },
+    "total_counts": 50034196,
+    "h5ad": "predictions/c06/probe/validation_model.h5ad",
+    "shards_written": 6,
+    "shards_reused": 0
+  },
+  "prediction": {
+    "h5ad": "validation_model.h5ad",
+    "h5ad_sha256": "91ec101f8b2109a1063ccafbe7a357128da6e2a1c714466539c2c20de373fafd",
+    "h5ad_bytes": 17465783253,
+    "validation": {
+      "n_obs": 360000,
+      "n_vars": 18533,
+      "cells_per_target": 400,
+      "n_contexts": 3,
+      "n_targets": 300,
+      "obs_columns": [
+        "context",
+        "target_gene"
+      ],
+      "context_order": [
+        "A",
+        "B",
+        "C"
+      ],
+      "backed": true,
+      "densified": false,
+      "nnz": 2175878738,
+      "dtype": "int32",
+      "explicit_zeros": 0,
+      "negative_values": 0,
+      "min_library_size": 710,
+      "max_library_size": 52420,
+      "median_library_size": 20037.0,
+      "library_size_quantiles": {
+        "q0.1": 9755.0,
+        "q0.25": 14745.0,
+        "q0.5": 20037.0,
+        "q0.75": 26073.0,
+        "q0.9": 32635.20000000007
+      },
+      "total_counts": 7481472887,
+      "shards_written": 900,
+      "shards_reused": 0
+    },
+    "shards_reused": 0,
+    "shards_written": 900,
+    "vcc": "validation_model.vcc",
+    "vcc_sha256": "84d22f3723c485e12560129ba5c03f03e4ef3b4701b113179cf40d5310c5d9fc",
+    "vcc_bytes": 3855226880
+  },
+  "vcc_prep": {
+    "dry_run": {
+      "command": "vcc prep predictions/c06/validation_model.h5ad -g /workspace/vcc-data/gene_names.csv --perts /workspace/vcc-data/pert_counts.csv -o predictions/c06/validation_model.vcc --dry-run --json",
+      "exit_code": 0,
+      "duration_s": 908.787,
+      "stdout": "{\"input\": \"predictions/c06/validation_model.h5ad\", \"output\": null, \"n_cells\": 360000, \"nnz\": 2175878738, \"n_genes\": 18533, \"encoding\": 32, \"pert_col\": \"target_gene\", \"output_pert_col\": \"target_gene\", \"celltype_col\": null, \"normalization\": \"counts-preserved\", \"context_col\": \"context\", \"cells_per_context\": {\"A\": 120000, \"B\": 120000, \"C\": 120000}, \"verified_targets\": true, \"dropped\": [], \"reordered_genes\": false, \"dry_run\": true, \"vcc_member\": \"pred.h5ad.zst\", \"notes\": []}\n",
+      "stderr": ""
+    },
+    "write": {
+      "command": "vcc prep predictions/c06/validation_model.h5ad -g /workspace/vcc-data/gene_names.csv --perts /workspace/vcc-data/pert_counts.csv -o predictions/c06/validation_model.vcc --force --json",
+      "exit_code": 0,
+      "duration_s": 344.088,
+      "stdout": "{\"input\": \"predictions/c06/validation_model.h5ad\", \"output\": \"predictions/c06/validation_model.vcc\", \"n_cells\": 360000, \"nnz\": 2175878738, \"n_genes\": 18533, \"encoding\": 32, \"pert_col\": \"target_gene\", \"output_pert_col\": \"target_gene\", \"celltype_col\": null, \"normalization\": \"counts-preserved\", \"context_col\": \"context\", \"cells_per_context\": {\"A\": 120000, \"B\": 120000, \"C\": 120000}, \"verified_targets\": true, \"dropped\": [], \"reordered_genes\": false, \"dry_run\": false, \"vcc_member\": \"pred.h5ad.zst\", \"notes\": []}\n",
+      "stderr": ""
+    },
+    "exit_code": 0
+  },
+  "ready_for_c07": true,
+  "ready_for_c08": false,
+  "next_step": "C07 may score this packaged file and must report the count-distribution result beside any number. C06 does not claim an official-score improvement. Do not refit W1 and do not promote GWPS, DepMap, or PIE.",
+  "duration_s": 3932.228,
+  "resources": {
+    "peak_rss_bytes": 336158720,
+    "duration_s": 3932.228,
+    "gpu_hours": 0,
+    "gpu_used": false,
+    "cost_usd": 0
+  },
+  "checkpoint_preservation": {
+    "checkpoint_sha256_before": "03ea3400c5112f2501b9a2fb6055d26fd5ebee86539d69b4ea37eaaf201ab1f2",
+    "checkpoint_sha256_after": "03ea3400c5112f2501b9a2fb6055d26fd5ebee86539d69b4ea37eaaf201ab1f2",
+    "checkpoint_changed": false,
+    "family_checkpoint_sha256_before": "04da18c9d20ee4dc7df8416823069b78a0bb5cd8278483fefb1912a04d8264d6",
+    "family_checkpoint_sha256_after": "04da18c9d20ee4dc7df8416823069b78a0bb5cd8278483fefb1912a04d8264d6",
+    "family_checkpoint_changed": false,
+    "sidecar_sha256_before": "eaf83534e6feb30d12247c06eca192211cc39b02915822cf84b0676ba7cc647a",
+    "sidecar_sha256_after": "eaf83534e6feb30d12247c06eca192211cc39b02915822cf84b0676ba7cc647a",
+    "sidecar_changed": false,
+    "sealed_hashes_match": true,
+    "w1_refit": false
+  }
+}

@@ -11,6 +11,7 @@ from vcc26.environment import fingerprint
 from vcc26.inference.memory import peak_rss_bytes
 from vcc26.io.controls import write_public_json
 from vcc26.io.step_c01 import capture_git, redact_local_paths
+from vcc26.runtime.allocation import observe_allocation
 from vcc26.runtime.bill import PRICE_CARD, load_price_card, project_bill
 from vcc26.runtime.health import collect_health
 
@@ -21,11 +22,21 @@ _SCRIPTS = (
     "scripts/sync_code.sh",
     "scripts/watchdog.sh",
 )
-_NEXT = (
+_NEXT_BLOCKED = (
     "Owner approves the live RunPod UI price, creates one non-spot pod with at least "
     "64 GB host RAM and 8 vCPUs plus a 200 GB network volume, then runs "
     "scripts/bootstrap_runpod.sh on that worker. C04 stays blocked until "
     "reports/steps/remote_health.json records a network volume."
+)
+_NEXT_PASS = (
+    "C04 may use this worker. C03 does not download data or train. Before Stop, confirm "
+    "checkpoints are on the network mount and pull reports with scripts/sync_code.sh. "
+    "Stop in the RunPod UI. The network volume keeps billing until that volume is deleted. "
+    "A pod volume does not follow a replacement GPU."
+)
+_APPROVAL_EVIDENCE = (
+    "Owner confirmed this pod is already running after bootstrap and asked to finish C03. "
+    "The agent did not create the pod, pay, or read a credential."
 )
 
 
@@ -37,6 +48,8 @@ def assemble_c03(
     local_health: dict[str, Any],
     remote_health: dict[str, Any] | None,
     duration_s: float,
+    owner_approved: bool = False,
+    observed: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     local_failures = [
         f"{row['command']} exited {row['exit_code']}"
@@ -56,13 +69,17 @@ def assemble_c03(
         if remote_status != "pass":
             blockers.append(f"remote health status is {remote_status}")
             blockers.extend(remote_health.get("failures", []))
+        if not owner_approved:
+            blockers.append("owner approval has not been recorded on this report")
+    approved = owner_approved and remote_status == "pass" and not local_failures
     if local_failures:
         status = "fail"
-    elif remote_status != "pass":
+    elif not approved:
         status = "blocked"
     else:
         status = "pass"
-    watchdog = local_health["watchdog"]
+    watchdog = remote_health["watchdog"] if remote_health else local_health["watchdog"]
+    allocation = observed or {}
     return {
         "step": "C03",
         "status": status,
@@ -75,14 +92,7 @@ def assemble_c03(
         "remote_health_status": remote_status,
         "mounted_storage_persistent": _persistent(remote_health),
         "price_and_capacity_logged": True,
-        "owner_approval": {
-            "status": "pending",
-            "approved_at": None,
-            "pod_created_by_agent": False,
-            "payment_by_agent": False,
-            "credentials_exposed": False,
-            "required_action": bill["checkout_required"],
-        },
+        "owner_approval": _approval(approved, bill),
         "bill": bill,
         "capacity": {
             "gpu": bill["preferred_sku"]["gpu"],
@@ -92,6 +102,7 @@ def assemble_c03(
             "network_volume_gb": bill["storage"]["network_volume_gb"],
             "spot": False,
         },
+        "observed_capacity": allocation,
         "watchdog": watchdog,
         "local_health": {
             "status": local_health["status"],
@@ -114,12 +125,19 @@ def assemble_c03(
         "duration_s": round(duration_s, 6),
         "resources": {
             "peak_rss_bytes": peak_rss_bytes(),
-            "memory_total_bytes": watchdog.get("memory_total_bytes"),
-            "memory_available_bytes": watchdog.get("memory_available_bytes"),
+            "memory_total_bytes": allocation.get("cgroup_memory_max_bytes")
+            or watchdog.get("memory_total_bytes"),
+            "memory_available_bytes": allocation.get("cgroup_memory_headroom_bytes")
+            or watchdog.get("memory_available_bytes"),
             "disk_free_bytes": watchdog["disks"]["container_root"]["free_bytes"],
+            "cgroup_memory_max_bytes": allocation.get("cgroup_memory_max_bytes"),
+            "cgroup_memory_headroom_bytes": allocation.get("cgroup_memory_headroom_bytes"),
+            "cgroup_cpu_quota_cores": allocation.get("cgroup_cpu_quota_cores"),
+            "persistent_df_is_shared_cluster": allocation.get("persistent_df_is_shared_cluster"),
             "duration_s": round(duration_s, 6),
             "gpu_hours": 0,
             "cost_usd": "0.00",
+            "charges_created_by_agent": False,
         },
         "artifacts": {
             "price_card": "configs/runtime/runpod_price_card.yaml",
@@ -133,7 +151,7 @@ def assemble_c03(
         "diff_summary": git_info.get("diff_summary"),
         "failures": local_failures,
         "blockers": blockers,
-        "next_step": _NEXT,
+        "next_step": _NEXT_PASS if status == "pass" else _NEXT_BLOCKED,
     }
 
 
@@ -143,6 +161,7 @@ def write_c03(
     repo: Path,
     with_pytest: bool = False,
     remote_health_path: Path | None = None,
+    owner_approved: bool = False,
 ) -> dict[str, Any]:
     started = time.perf_counter()
     card_path = repo / PRICE_CARD
@@ -172,6 +191,8 @@ def write_c03(
         local_health=local_health,
         remote_health=remote,
         duration_s=time.perf_counter() - started,
+        owner_approved=owner_approved,
+        observed=observe_allocation(),
     )
     write_public_json(path, document)
     return document
@@ -207,6 +228,28 @@ def _run(argv: list[str], *, cwd: Path) -> dict[str, Any]:
         }
     output = redact_local_paths(proc.stdout + proc.stderr).strip()
     return {"command": command, "exit_code": proc.returncode, "output": output}
+
+
+def _approval(approved: bool, bill: dict[str, Any]) -> dict[str, Any]:
+    if not approved:
+        return {
+            "status": "pending",
+            "approved_at": None,
+            "pod_created_by_agent": False,
+            "payment_by_agent": False,
+            "credentials_exposed": False,
+            "evidence": None,
+            "required_action": bill["checkout_required"],
+        }
+    return {
+        "status": "approved",
+        "approved_at": _now(),
+        "pod_created_by_agent": False,
+        "payment_by_agent": False,
+        "credentials_exposed": False,
+        "evidence": _APPROVAL_EVIDENCE,
+        "required_action": None,
+    }
 
 
 def _persistent(remote: dict[str, Any] | None) -> bool:

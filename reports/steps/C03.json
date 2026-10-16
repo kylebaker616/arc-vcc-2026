@@ -1,24 +1,24 @@
 {
   "step": "C03",
-  "status": "blocked",
-  "generated_at": "2026-10-15T20:54:06Z",
+  "status": "pass",
+  "generated_at": "2026-10-16T16:45:51Z",
   "git": {
-    "sha": null,
+    "sha": "65724dc8e62ce4f07bdc961c8e9030585d9e96db",
     "initialized": true,
     "commit_created": false,
     "root": "vcc-implementation",
-    "status_short": "?? .gitignore\n?? .python-version\n?? README.md\n?? configs/\n?? data/\n?? docs/\n?? pyproject.toml\n?? reports/\n?? requirements/\n?? scripts/\n?? src/\n?? tests/\n?? uv.lock",
-    "diff_stat": "",
-    "diff_summary": "?? .gitignore\n?? .python-version\n?? README.md\n?? configs/\n?? data/\n?? docs/\n?? pyproject.toml\n?? reports/\n?? requirements/\n?? scripts/\n?? src/\n?? tests/\n?? uv.lock"
+    "status_short": "M README.md\n M docs/decision_log.md\n M docs/runpod_worker.md\n M reports/steps/C03.json\n M scripts/bootstrap_runpod.sh\n M scripts/lib/common.sh\n M src/vcc26/cli.py\n M src/vcc26/io/step_c03.py\n M tests/unit/test_c03.py\n?? reports/steps/remote_health.json\n?? src/vcc26/runtime/allocation.py",
+    "diff_stat": "README.md                   |   4 +\n docs/decision_log.md        |  18 ++++\n docs/runpod_worker.md       |  15 ++-\n reports/steps/C03.json      | 246 ++++++++++++++++++++++++++++++++++----------\n scripts/bootstrap_runpod.sh |   5 +-\n scripts/lib/common.sh       |  12 +++\n src/vcc26/cli.py            |   6 ++\n src/vcc26/io/step_c03.py    |  71 ++++++++++---\n tests/unit/test_c03.py      |  91 ++++++++++++++++\n 9 files changed, 395 insertions(+), 73 deletions(-)",
+    "diff_summary": "M README.md\n M docs/decision_log.md\n M docs/runpod_worker.md\n M reports/steps/C03.json\n M scripts/bootstrap_runpod.sh\n M scripts/lib/common.sh\n M src/vcc26/cli.py\n M src/vcc26/io/step_c03.py\n M tests/unit/test_c03.py\n?? reports/steps/remote_health.json\n?? src/vcc26/runtime/allocation.py"
   },
   "environment": {
-    "python": "3.12.13",
+    "python": "3.12.11",
     "python_implementation": "CPython",
-    "os": "Darwin",
-    "os_release": "23.4.0",
-    "os_version": "14.4",
-    "arch": "arm64",
-    "platform": "macOS-14.4-arm64-arm-64bit"
+    "os": "Linux",
+    "os_release": "6.8.0-136-generic",
+    "os_version": "#136~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Jul  3 16:29:11 UTC ",
+    "arch": "x86_64",
+    "platform": "Linux-6.8.0-136-generic-x86_64-with-glibc2.39"
   },
   "commands": [
     {
@@ -64,12 +64,7 @@
     {
       "command": "bash scripts/watchdog.sh",
       "exit_code": 0,
-      "output": "{\n  \"collect_s\": 0.007312,\n  \"cpu_count\": 8,\n  \"disks\": {\n    \"container_root\": {\n      \"exists\": true,\n      \"free_bytes\": 9185886208,\n      \"label\": \"/\",\n      \"total_bytes\": 245107195904,\n      \"used_bytes\": 235921309696\n    }\n  },\n  \"elapsed_s\": 0.007314,\n  \"gpu\": {\n    \"cuda_driver_visible\": false,\n    \"present\": false\n  },\n  \"kind\": \"watchdog\",\n  \"memory_available_bytes\": 1311260672,\n  \"memory_total_bytes\": 8589934592,\n  \"notebook_server_started\": false,\n  \"open_file_limit_hard\": 9223372036854775807,\n  \"open_file_limit_soft\": 1048576,\n  \"persistent_root_distinct_from_container\": null,\n  \"persistent_root_label\": null,\n  \"single_shot\": true,\n  \"warnings\": [\n    \"measured root filesystem has under 20 GiB free\",\n    \"available RAM is under 8 GiB\"\n  ]\n}"
-    },
-    {
-      "command": "uv run pytest -q",
-      "exit_code": 0,
-      "output": "........................................................................ [ 93%]\n.....                                                                    [100%]\n77 passed in 6.72s\n"
+      "output": "{\n  \"collect_s\": 0.001468,\n  \"cpu_count\": 256,\n  \"disks\": {\n    \"container_root\": {\n      \"exists\": true,\n      \"free_bytes\": 36617252864,\n      \"label\": \"/\",\n      \"total_bytes\": 37580963840,\n      \"used_bytes\": 963710976\n    },\n    \"persistent_root\": {\n      \"exists\": true,\n      \"free_bytes\": 481232666165248,\n      \"label\": \"/workspace\",\n      \"total_bytes\": 1036535086579712,\n      \"used_bytes\": 555302420414464\n    }\n  },\n  \"elapsed_s\": 0.001475,\n  \"gpu\": {\n    \"cuda_driver_visible\": true,\n    \"memory_free_mib\": 48536,\n    \"memory_total_mib\": 49140,\n    \"name\": \"NVIDIA GeForce RTX 4090\",\n    \"present\": true\n  },\n  \"kind\": \"watchdog\",\n  \"memory_available_bytes\": 1011419635712,\n  \"memory_total_bytes\": 1081943908352,\n  \"notebook_server_started\": false,\n  \"open_file_limit_hard\": 524288,\n  \"open_file_limit_soft\": 524288,\n  \"persistent_root_distinct_from_container\": true,\n  \"persistent_root_label\": \"/workspace\",\n  \"single_shot\": true,\n  \"warnings\": []\n}"
     },
     {
       "command": "vcc --help",
@@ -78,17 +73,18 @@
     }
   ],
   "local_bootstrap_ready": true,
-  "remote_worker_healthy": false,
-  "remote_health_status": "not_run",
-  "mounted_storage_persistent": false,
+  "remote_worker_healthy": true,
+  "remote_health_status": "pass",
+  "mounted_storage_persistent": true,
   "price_and_capacity_logged": true,
   "owner_approval": {
-    "status": "pending",
-    "approved_at": null,
+    "status": "approved",
+    "approved_at": "2026-10-16T16:45:51Z",
     "pod_created_by_agent": false,
     "payment_by_agent": false,
     "credentials_exposed": false,
-    "required_action": "Compare this card with the live RunPod UI. Record the actual GPU hour, host RAM, vCPU count, and storage price, then provision the pod and the network volume there. An agent does not create the pod or pay."
+    "evidence": "Owner confirmed this pod is already running after bootstrap and asked to finish C03. The agent did not create the pod, pay, or read a credential.",
+    "required_action": null
   },
   "bill": {
     "quote": false,
@@ -223,36 +219,74 @@
     "network_volume_gb": 200,
     "spot": false
   },
+  "observed_capacity": {
+    "pod_id": "rr8h53swwuhxzz",
+    "datacenter": "EU-CZ-1",
+    "volume_id": "21csxo8r3v",
+    "volume_kind": "network",
+    "gpu_name": "NVIDIA GeForce RTX 4090",
+    "gpu_count": 1,
+    "advertised_cpu_count": 42,
+    "advertised_mem_gb": 167,
+    "cgroup_cpu_quota_cores": 40.86,
+    "cgroup_memory_max_bytes": 166999998464,
+    "cgroup_memory_current_bytes": 1974730752,
+    "cgroup_memory_headroom_bytes": 165025267712,
+    "host_cpu_count_visible": 256,
+    "host_counters_are_not_the_quota": true,
+    "container_mount": {
+      "source": "overlay",
+      "fstype": "overlay"
+    },
+    "persistent_mount": {
+      "source": "mfs#eu-cz-1.runpod.net:9421",
+      "fstype": "fuse"
+    },
+    "persistent_distinct_from_container": true,
+    "persistent_df_is_shared_cluster": true,
+    "purchased_volume_gb_visible": false,
+    "meets_ram_floor": true,
+    "meets_vcpu_floor": true,
+    "checkout_rate_visible_in_guest": false,
+    "secrets_read": false
+  },
   "watchdog": {
     "kind": "watchdog",
     "single_shot": true,
     "notebook_server_started": false,
-    "elapsed_s": 0.006288,
-    "collect_s": 0.006291,
-    "cpu_count": 8,
-    "open_file_limit_soft": 1048576,
-    "open_file_limit_hard": 9223372036854775807,
-    "memory_total_bytes": 8589934592,
-    "memory_available_bytes": 1376944128,
+    "elapsed_s": 0.001268,
+    "collect_s": 0.001306,
+    "cpu_count": 256,
+    "open_file_limit_soft": 524288,
+    "open_file_limit_hard": 524288,
+    "memory_total_bytes": 1081943908352,
+    "memory_available_bytes": 1011775991808,
     "disks": {
       "container_root": {
         "label": "/",
         "exists": true,
-        "total_bytes": 245107195904,
-        "free_bytes": 9185886208,
-        "used_bytes": 235921309696
+        "total_bytes": 37580963840,
+        "free_bytes": 36620062720,
+        "used_bytes": 960901120
+      },
+      "persistent_root": {
+        "label": "/workspace",
+        "exists": true,
+        "total_bytes": 1036535086579712,
+        "free_bytes": 481560939069440,
+        "used_bytes": 554974147510272
       }
     },
-    "persistent_root_label": null,
-    "persistent_root_distinct_from_container": null,
+    "persistent_root_label": "/workspace",
+    "persistent_root_distinct_from_container": true,
     "gpu": {
-      "present": false,
-      "cuda_driver_visible": false
+      "present": true,
+      "cuda_driver_visible": true,
+      "name": "NVIDIA GeForce RTX 4090",
+      "memory_total_mib": 49140,
+      "memory_free_mib": 48536
     },
-    "warnings": [
-      "measured root filesystem has under 20 GiB free",
-      "available RAM is under 8 GiB"
-    ]
+    "warnings": []
   },
   "local_health": {
     "status": "not_a_worker",
@@ -261,26 +295,127 @@
     "torch_cuda_group_installed": false,
     "failures": [],
     "versions": {
-      "python": "3.12.13",
+      "python": "3.12.11",
       "torch": "not_installed",
       "uv_exit_code": 0,
       "vcc_exit_code": 0
     }
   },
-  "remote_health": null,
+  "remote_health": {
+    "kind": "remote_health",
+    "status": "pass",
+    "worker": true,
+    "single_shot": true,
+    "notebook_server_started": false,
+    "training_started": false,
+    "large_download_started": false,
+    "secrets_read": false,
+    "volume_kind": "network",
+    "warnings": [],
+    "environment": {
+      "python": "3.12.11",
+      "python_implementation": "CPython",
+      "os": "Linux",
+      "os_release": "6.8.0-136-generic",
+      "os_version": "#136~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Jul  3 16:29:11 UTC ",
+      "arch": "x86_64",
+      "platform": "Linux-6.8.0-136-generic-x86_64-with-glibc2.39"
+    },
+    "git": {
+      "sha": "65724dc8e62ce4f07bdc961c8e9030585d9e96db",
+      "initialized": true,
+      "commit_created": false,
+      "root": "vcc-implementation",
+      "status_short": "M README.md\n M docs/runpod_worker.md\n M scripts/bootstrap_runpod.sh\n M scripts/lib/common.sh\n M src/vcc26/cli.py\n M src/vcc26/io/step_c03.py\n M tests/unit/test_c03.py\n?? reports/steps/remote_health.json\n?? src/vcc26/runtime/allocation.py",
+      "diff_stat": "README.md                   |  4 ++\n docs/runpod_worker.md       | 15 +++++++-\n scripts/bootstrap_runpod.sh |  5 ++-\n scripts/lib/common.sh       | 12 ++++++\n src/vcc26/cli.py            |  6 +++\n src/vcc26/io/step_c03.py    | 71 ++++++++++++++++++++++++++++-------\n tests/unit/test_c03.py      | 91 +++++++++++++++++++++++++++++++++++++++++++++\n 7 files changed, 188 insertions(+), 16 deletions(-)",
+      "diff_summary": "M README.md\n M docs/runpod_worker.md\n M scripts/bootstrap_runpod.sh\n M scripts/lib/common.sh\n M src/vcc26/cli.py\n M src/vcc26/io/step_c03.py\n M tests/unit/test_c03.py\n?? reports/steps/remote_health.json\n?? src/vcc26/runtime/allocation.py"
+    },
+    "versions": {
+      "python": "3.12.11",
+      "uv": {
+        "command": "uv --version",
+        "exit_code": 0,
+        "output": "uv 0.9.0\n"
+      },
+      "vcc": {
+        "command": "vcc --version",
+        "exit_code": 0,
+        "output": "vcc 0.2.2\nPython 3.12.11 (Linux-6.8.0-136-generic-x86_64-with-glibc2.39)\nbuild: release \u00b7 endpoint: https://virtualcellchallenge.org\n"
+      },
+      "torch": "not_installed",
+      "cuda_available": false
+    },
+    "torch_cuda_group_installed": false,
+    "watchdog": {
+      "kind": "watchdog",
+      "single_shot": true,
+      "notebook_server_started": false,
+      "elapsed_s": 0.001268,
+      "collect_s": 0.001306,
+      "cpu_count": 256,
+      "open_file_limit_soft": 524288,
+      "open_file_limit_hard": 524288,
+      "memory_total_bytes": 1081943908352,
+      "memory_available_bytes": 1011775991808,
+      "disks": {
+        "container_root": {
+          "label": "/",
+          "exists": true,
+          "total_bytes": 37580963840,
+          "free_bytes": 36620062720,
+          "used_bytes": 960901120
+        },
+        "persistent_root": {
+          "label": "/workspace",
+          "exists": true,
+          "total_bytes": 1036535086579712,
+          "free_bytes": 481560939069440,
+          "used_bytes": 554974147510272
+        }
+      },
+      "persistent_root_label": "/workspace",
+      "persistent_root_distinct_from_container": true,
+      "gpu": {
+        "present": true,
+        "cuda_driver_visible": true,
+        "name": "NVIDIA GeForce RTX 4090",
+        "memory_total_mib": 49140,
+        "memory_free_mib": 48536
+      },
+      "warnings": []
+    },
+    "checks": [
+      {
+        "command": "uv run pytest -q",
+        "exit_code": 0,
+        "output": "........................................................................ [ 90%]\n........                                                                 [100%]\n80 passed in 43.78s\n"
+      },
+      {
+        "command": "vcc --help",
+        "exit_code": 0,
+        "output": "Usage: vcc [OPTIONS] COMMAND [ARGS]...\n\n  vcc \u2014 submit predictions to the Virtual Cell Challenge.\n\n  Run `vcc version` for version details, or `vcc COMMAND --help` for a\n  command.\n\nOptions:\n  --json           Emit machine-readable JSON instead of human-readable text.\n  --profile TEXT   Named credential profile [env: VCC_PROFILE].\n  --endpoint TEXT  Base URL of the VCC site to talk to [env: VCC_ENDPOINT].\n  --version        Show the vcc version and exit.\n  -h, --help       Show this message and exit.\n\nCommands:\n  cancel    Abandon an in-progress submission, freeing your team's slot.\n  datasets  List and download Virtual Cell Challenge reference data.\n  login     Authenticate with a VCC API token.\n  logout    Remove the stored credential for the active profile.\n  prep      Validate, slim, normalize, and package an .h5ad into a .vcc.\n  sample    Generate a random, valid dummy prediction for testing `vcc...\n  skill     Install the VCC agent skill into your coding agent (Claude...\n  status    Show the status (and scores, once published) of one submission.\n  submit    Upload a prediction and start scoring.\n  version   Print the vcc version.\n  whoami    Show the authenticated account, team, and whether you can...\n"
+      }
+    ],
+    "failures": []
+  },
   "training_started": false,
   "large_download_started": false,
   "notebook_server_started": false,
   "secrets_loaded_for_training": false,
-  "duration_s": 7.928959,
+  "duration_s": 4.194389,
   "resources": {
-    "peak_rss_bytes": 108593152,
-    "memory_total_bytes": 8589934592,
-    "memory_available_bytes": 1376944128,
-    "disk_free_bytes": 9185886208,
-    "duration_s": 7.928959,
+    "peak_rss_bytes": 102821888,
+    "memory_total_bytes": 166999998464,
+    "memory_available_bytes": 165025267712,
+    "disk_free_bytes": 36620062720,
+    "cgroup_memory_max_bytes": 166999998464,
+    "cgroup_memory_headroom_bytes": 165025267712,
+    "cgroup_cpu_quota_cores": 40.86,
+    "persistent_df_is_shared_cluster": true,
+    "duration_s": 4.194389,
     "gpu_hours": 0,
-    "cost_usd": "0.00"
+    "cost_usd": "0.00",
+    "charges_created_by_agent": false
   },
   "artifacts": {
     "price_card": "configs/runtime/runpod_price_card.yaml",
@@ -291,11 +426,8 @@
     "watchdog": "scripts/watchdog.sh",
     "cuda_optional_group": "requirements/cuda.txt"
   },
-  "diff_summary": "?? .gitignore\n?? .python-version\n?? README.md\n?? configs/\n?? data/\n?? docs/\n?? pyproject.toml\n?? reports/\n?? requirements/\n?? scripts/\n?? src/\n?? tests/\n?? uv.lock",
+  "diff_summary": "M README.md\n M docs/decision_log.md\n M docs/runpod_worker.md\n M reports/steps/C03.json\n M scripts/bootstrap_runpod.sh\n M scripts/lib/common.sh\n M src/vcc26/cli.py\n M src/vcc26/io/step_c03.py\n M tests/unit/test_c03.py\n?? reports/steps/remote_health.json\n?? src/vcc26/runtime/allocation.py",
   "failures": [],
-  "blockers": [
-    "owner has not approved a pod or a network volume",
-    "remote health has not run; no worker was provisioned"
-  ],
-  "next_step": "Owner approves the live RunPod UI price, creates one non-spot pod with at least 64 GB host RAM and 8 vCPUs plus a 200 GB network volume, then runs scripts/bootstrap_runpod.sh on that worker. C04 stays blocked until reports/steps/remote_health.json records a network volume."
+  "blockers": [],
+  "next_step": "C04 may use this worker. C03 does not download data or train. Before Stop, confirm checkpoints are on the network mount and pull reports with scripts/sync_code.sh. Stop in the RunPod UI. The network volume keeps billing until that volume is deleted. A pod volume does not follow a replacement GPU."
 }

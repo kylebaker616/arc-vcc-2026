@@ -24,6 +24,8 @@ The projected C03 session is one GPU hour plus 14 days of the 200 GB network vol
 
 `/workspace` is the mount. A directory created on `/` is container disk even if it is named `workspace`. The bootstrap refuses a persistent root whose filesystem is the same device as `/`. Set `VCC_VOLUME_KIND=network` when the RunPod UI says the attached disk is a network volume. `VCC_VOLUME_KIND=pod` is accepted only as a degraded warning: the health check does not call that disk portable.
 
+On a RunPod network volume the guest `df` for `/workspace` reports the shared MooseFS cluster, not the purchased quota. The quota is the size shown for that volume in the RunPod UI. Host `/proc/meminfo` and `nproc` likewise show the machine, not the pod. The pod allocation is the cgroup memory max and cpu quota (`RUNPOD_MEM_GB` and `RUNPOD_CPU_COUNT` match those limits). C03 records those cgroup numbers. It does not read a checkout rate from inside the guest.
+
 ## Bootstrap
 
 After the pod is up and the network volume is mounted at `/workspace`, copy the repo with `scripts/sync_code.sh` and run:
@@ -34,7 +36,7 @@ export VCC_PERSISTENT_ROOT=/workspace
 bash scripts/bootstrap_runpod.sh
 ```
 
-That installs uv and Python 3.12, runs `uv sync --frozen`, installs the `vcc` CLI, creates `/workspace/vcc-data`, `/workspace/checkpoints`, `/workspace/predictions`, and `/workspace/logs`, runs one health check, and exits. It does not start a notebook or any other process that stays up. Training does not need a token. Leave `VCC_TOKEN` unset. A later submit step, after a person approves it, can pass a token from the environment into `vcc login --token-stdin`. The bootstrap does not write that variable into `vcc-worker.env`.
+That installs uv and Python 3.12, runs `uv sync --frozen`, installs the `vcc` CLI, links it to `/usr/local/bin/vcc`, creates `/workspace/vcc-data`, `/workspace/checkpoints`, `/workspace/predictions`, and `/workspace/logs`, runs one health check, and exits. Thread caps in `vcc-worker.env` follow the cgroup CPU quota, not the host `nproc`. It does not start a notebook or any other process that stays up. The pod image may already be listening with its own proxy; these scripts do not launch that. Training does not need a token. Leave `VCC_TOKEN` unset. A later submit step, after a person approves it, can pass a token from the environment into `vcc login --token-stdin`. The bootstrap does not write that variable into `vcc-worker.env`.
 
 The CUDA group is `requirements/cuda.txt` (`torch==2.14.1`). Default bootstrap skips it. `bash scripts/bootstrap_runpod.sh --with-cuda` installs it on Linux only, after `nvidia-smi` reports CUDA 12.8, 12.9, or 13. C03 does not use that flag. `uv sync` on the Mac does not install it.
 
@@ -56,6 +58,17 @@ uv run vcc26 runpod-preflight --out reports/steps/C03.json
 ```
 
 `remote_health.sh --local` writes `reports/steps/local_preflight.json`. That file is a workstation snapshot. It does not mean a RunPod worker ran.
+
+On the worker, after bootstrap has written `reports/steps/remote_health.json` and the owner has already created the pod:
+
+```bash
+uv run vcc26 runpod-preflight \
+  --remote-health reports/steps/remote_health.json \
+  --owner-approved \
+  --out reports/steps/C03.json
+```
+
+`--owner-approved` records that approval. It does not create a pod or send a payment.
 
 ## Sync
 

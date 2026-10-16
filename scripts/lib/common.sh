@@ -30,6 +30,18 @@ require_distinct_persistent_mount() {
   printf '%s\n' "$root"
 }
 
+pod_thread_count() {
+  local quota period
+  if [[ -r /sys/fs/cgroup/cpu.max ]]; then
+    read -r quota period < /sys/fs/cgroup/cpu.max
+    if [[ "$quota" != "max" && "$period" =~ ^[0-9]+$ && "$period" -gt 0 && "$quota" =~ ^[0-9]+$ ]]; then
+      echo $(( (quota + period - 1) / period ))
+      return
+    fi
+  fi
+  nproc 2>/dev/null || echo 8
+}
+
 require_volume_kind() {
   case "${VCC_VOLUME_KIND:-}" in
     network)

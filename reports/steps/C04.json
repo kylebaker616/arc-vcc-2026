@@ -1,0 +1,300 @@
+{
+  "step": "C04",
+  "status": "pass",
+  "scientific_gate": "pass",
+  "generated_at": "2026-10-16T17:21:23Z",
+  "git": {
+    "sha": "65724dc8e62ce4f07bdc961c8e9030585d9e96db",
+    "initialized": true,
+    "commit_created": false,
+    "root": "vcc-implementation",
+    "status_short": "M README.md\n M docs/decision_log.md\n M docs/runpod_worker.md\n M pyproject.toml\n M reports/steps/C03.json\n M scripts/bootstrap_runpod.sh\n M scripts/lib/common.sh\n M src/vcc26/cli.py\n M src/vcc26/errors.py\n M src/vcc26/inference/leakage.py\n M src/vcc26/io/step_c03.py\n M tests/unit/test_c03.py\n M uv.lock\n?? reports/data_coverage.csv\n?? reports/dataset_manifest.json\n?? reports/donor_response_memory_manifest.csv\n?? reports/feature_coverage.csv\n?? reports/fold_target_overlap.csv\n?? reports/folds.json\n?? reports/h1_benchmark_inventory.json\n?? reports/mol_z_dataset_audit.json\n?? reports/pie_readiness.json\n?? reports/steps/C04.json\n?? reports/steps/remote_health.json\n?? src/vcc26/data/\n?? src/vcc26/io/step_c04.py\n?? src/vcc26/runtime/allocation.py\n?? tests/unit/test_c04.py",
+    "diff_stat": "README.md                      |   4 +\n docs/decision_log.md           |  18 +++\n docs/runpod_worker.md          |  15 ++-\n pyproject.toml                 |   1 +\n reports/steps/C03.json         | 246 +++++++++++++++++++++++++++++++----------\n scripts/bootstrap_runpod.sh    |   5 +-\n scripts/lib/common.sh          |  12 ++\n src/vcc26/cli.py               |  54 +++++++++\n src/vcc26/errors.py            |   4 +\n src/vcc26/inference/leakage.py |  20 ++--\n src/vcc26/io/step_c03.py       |  71 +++++++++---\n tests/unit/test_c03.py         |  91 +++++++++++++++\n uv.lock                        | 150 ++++++++++++++-----------\n 13 files changed, 547 insertions(+), 144 deletions(-)",
+    "diff_summary": "M README.md\n M docs/decision_log.md\n M docs/runpod_worker.md\n M pyproject.toml\n M reports/steps/C03.json\n M scripts/bootstrap_runpod.sh\n M scripts/lib/common.sh\n M src/vcc26/cli.py\n M src/vcc26/errors.py\n M src/vcc26/inference/leakage.py\n M src/vcc26/io/step_c03.py\n M tests/unit/test_c03.py\n M uv.lock\n?? reports/data_coverage.csv\n?? reports/dataset_manifest.json\n?? reports/donor_response_memory_manifest.csv\n?? reports/feature_coverage.csv\n?? reports/fold_target_overlap.csv\n?? reports/folds.json\n?? reports/h1_benchmark_inventory.json\n?? reports/mol_z_dataset_audit.json\n?? reports/pie_readiness.json\n?? reports/steps/C04.json\n?? reports/steps/remote_health.json\n?? src/vcc26/data/\n?? src/vcc26/io/step_c04.py\n?? src/vcc26/runtime/allocation.py\n?? tests/unit/test_c04.py"
+  },
+  "environment": {
+    "python": "3.12.11",
+    "python_implementation": "CPython",
+    "os": "Linux",
+    "os_release": "6.8.0-136-generic",
+    "os_version": "#136~22.04.1-Ubuntu SMP PREEMPT_DYNAMIC Fri Jul  3 16:29:11 UTC ",
+    "arch": "x86_64",
+    "platform": "Linux-6.8.0-136-generic-x86_64-with-glibc2.39"
+  },
+  "commands": [
+    {
+      "command": "GET https://api.github.com/repos/xinyizhanglab/perturbation-decomposition",
+      "exit_code": 0,
+      "commit": "a15214780619736d393f40240e56ba992fd416a3",
+      "license": null
+    }
+  ],
+  "mol_z_status": "BLOCKED",
+  "mol_z_commit": "a15214780619736d393f40240e56ba992fd416a3",
+  "c04r_executed": false,
+  "pie_status": "DEFER",
+  "w2r_status": "DEFER",
+  "h1_in_training": false,
+  "h1_primary_holdout": false,
+  "downloads_above_10gb": false,
+  "confirm_above_bytes": 10737418240,
+  "holdout_labels_in_training": false,
+  "w1_reads_response_files": false,
+  "n_training_contexts": 2,
+  "n_development_holdout_contexts": 1,
+  "n_sealed_contexts": 4,
+  "usable_context_count": 8,
+  "sealed_independent_confirmation": "registered_not_inspected",
+  "limitations": [
+    "Training labels are Replogle essential-screen CPM log2 fold changes.",
+    "The development holdout is a Jiang Parse cytokine-stimulated cell line. Its labels are author Mixscale log2 fold changes, not CPM, and were not used in training.",
+    "Guide efficiency is recorded only where Replogle published pct_expr. Jiang values are null.",
+    "median_umi is null. Replogle UMI_count_unfiltered is not a median, and Jiang does not report it.",
+    "Single-cell detection rates are unavailable from these processed tables.",
+    "Jiang K562 is excluded from the independent holdout because the cell line matches training.",
+    "The 15.48 GB Arc 2025 H1 count matrix was not downloaded. The third-party v0.2.0 reference was not copied into training or into the primary holdout.",
+    "Nadig HepG2 and Jurkat single-cell files were not downloaded. Their copyright license is not stated on the GEO FTP listing.",
+    "Official validation pert_counts.csv is not mounted, so validation-target coverage is blank.",
+    "W1 and the decoder do not read these response files. Only a future audited W2-R branch may read the train-fold donor manifest.",
+    "Sealed Jiang contexts are registered by hash and were not used to choose a model.",
+    "Never-trained targets are the frozen family 7BS N6-adenosine DNA/RNA methyltransferases."
+  ],
+  "missing_gene_rates": [
+    {
+      "context_id": "replogle_k562_essential",
+      "fraction_genes_with_any_missing": 0.0,
+      "mean_missing_fraction_across_genes": 0.0
+    },
+    {
+      "context_id": "replogle_rpe1_essential",
+      "fraction_genes_with_any_missing": 0.0,
+      "mean_missing_fraction_across_genes": 0.0
+    },
+    {
+      "context_id": "jiang_a549",
+      "fraction_genes_with_any_missing": 1.0,
+      "mean_missing_fraction_across_genes": 0.468732
+    },
+    {
+      "context_id": "jiang_bxpc3",
+      "fraction_genes_with_any_missing": 1.0,
+      "mean_missing_fraction_across_genes": 0.3953
+    },
+    {
+      "context_id": "jiang_hap1",
+      "fraction_genes_with_any_missing": 1.0,
+      "mean_missing_fraction_across_genes": 0.387589
+    },
+    {
+      "context_id": "jiang_ht29",
+      "fraction_genes_with_any_missing": 0.999908,
+      "mean_missing_fraction_across_genes": 0.381108
+    },
+    {
+      "context_id": "jiang_k562",
+      "fraction_genes_with_any_missing": 1.0,
+      "mean_missing_fraction_across_genes": 0.420167
+    },
+    {
+      "context_id": "jiang_mcf7",
+      "fraction_genes_with_any_missing": 0.999908,
+      "mean_missing_fraction_across_genes": 0.357747
+    }
+  ],
+  "source_files": [
+    {
+      "dataset_id": "replogle2022-k562-essential-raw-bulk",
+      "name": "K562_essential_raw_bulk_01.h5ad",
+      "bytes": 79766954,
+      "sha256": "80de95e54fcbca0e0537d569b43ec92fde6bd0482801505504baebe3118dcadf",
+      "md5": "8321d5d3ffc99db2a5c71edca4189735",
+      "expected_md5": "8321d5d3ffc99db2a5c71edca4189735",
+      "md5_matches_upstream": true,
+      "license": "CC-BY-4.0"
+    },
+    {
+      "dataset_id": "replogle2022-rpe1-essential-raw-bulk",
+      "name": "rpe1_raw_bulk_01.h5ad",
+      "bytes": 95350546,
+      "sha256": "603c655f1cfa41d649baf3ae63fca224cc11f297e40d4ed59d390b1e8d2e2db2",
+      "md5": "74765fa87635467a869ea972356ae0e7",
+      "expected_md5": "74765fa87635467a869ea972356ae0e7",
+      "md5_matches_upstream": true,
+      "license": "CC-BY-4.0"
+    },
+    {
+      "dataset_id": "jiang2024-de-results",
+      "name": "DE_results_all_pathway.zip",
+      "bytes": 324112587,
+      "sha256": "d2f6d920abaf5e05de6e5343acdfae6a18537d23bf9003e80aa73cce97193c80",
+      "md5": "f077cba680a1affc599f5153d99b0e45",
+      "expected_md5": "f077cba680a1affc599f5153d99b0e45",
+      "md5_matches_upstream": true,
+      "license": "CC-BY-4.0"
+    }
+  ],
+  "not_downloaded": [
+    {
+      "dataset_id": "replogle2022-figshare-20029387-all",
+      "bytes": 171486801162,
+      "license": "CC-BY-4.0",
+      "reason": "full article is above 10 GB; only the two essential raw-bulk files were taken"
+    },
+    {
+      "dataset_id": "arc2025-h1-adata-training",
+      "bytes": 15482497461,
+      "license": "public challenge object; third-party zip does not relicense it",
+      "reason": "above 10 GB without human confirmation"
+    },
+    {
+      "dataset_id": "nadig2024-hepg2-raw-singlecell",
+      "bytes": null,
+      "listed_size": "5.2G on the GEO FTP index",
+      "license_status": "ambiguous",
+      "reason": "GEO FTP listing does not state a copyright license"
+    },
+    {
+      "dataset_id": "nadig2024-jurkat-raw-singlecell",
+      "bytes": null,
+      "listed_size": "8.7G on the GEO FTP index",
+      "license_status": "ambiguous",
+      "reason": "GEO FTP listing does not state a copyright license"
+    },
+    {
+      "dataset_id": "jiang2024-seurat-rds",
+      "license": "CC-BY-4.0",
+      "reason": "individual RDS objects are 2.6-5.6 GB and this runtime does not parse RDS"
+    },
+    {
+      "dataset_id": "tahoe-100m",
+      "role": "optional_cell_state_pretraining_not_crispri_labels",
+      "reason": "not required for the two-context minimum"
+    },
+    {
+      "dataset_id": "scbasecount",
+      "role": "optional_cell_state_pretraining_not_crispri_labels",
+      "reason": "not required for the two-context minimum"
+    }
+  ],
+  "table_artifacts": {
+    "tables": [
+      {
+        "context_id": "replogle_k562_essential",
+        "npz": "replogle_k562_essential.logfc.npz",
+        "parquet": "replogle_k562_essential.obs.parquet",
+        "npz_sha256": "7a31969b3ed2ce6e0a79116cceb4c7821713f413d1e7a448725236e2b3f43a64",
+        "parquet_sha256": "1deaaaa75b16cedd1648fef726009ad80a0f9cf0ad97031a88b28f900a6452b5",
+        "npz_bytes": 69455485,
+        "parquet_bytes": 127702,
+        "logfc_sha256": "33ef3d941865e8652af4065850f840be5485b27d7cfff6a1f43b5c15285f9560"
+      },
+      {
+        "context_id": "replogle_rpe1_essential",
+        "npz": "replogle_rpe1_essential.logfc.npz",
+        "parquet": "replogle_rpe1_essential.obs.parquet",
+        "npz_sha256": "7a0554f7ac97f5a7a5d4f8b6de553d70173ee90bff8f350609191c565dbef1f9",
+        "parquet_sha256": "b6c5eb49b79a661af214e21492f4732a19e9b663683845079e54b442cbcd3747",
+        "npz_bytes": 83149955,
+        "parquet_bytes": 147859,
+        "logfc_sha256": "2cb8a1e72fa8b463f935598d506509f350495bf12cd2d3011a07a2ee66da772b"
+      },
+      {
+        "context_id": "jiang_a549",
+        "npz": "jiang_a549.logfc.npz",
+        "parquet": "jiang_a549.obs.parquet",
+        "npz_sha256": "f507a07207924a263471a442cc1f9a0078ac4e531a6f087e3e87b569af2bf94e",
+        "parquet_sha256": "f9911a2c4a7bb8d36f0eae5ffe7d3f72e55a45a6321a769e9877bb2cc540c95b",
+        "npz_bytes": 6759470,
+        "parquet_bytes": 11943,
+        "logfc_sha256": "5fe8951317e9e18d7edf7f704113189a2f30d3f542e6b0065c8dfe9daa60e825"
+      },
+      {
+        "context_id": "jiang_bxpc3",
+        "npz": "jiang_bxpc3.logfc.npz",
+        "parquet": "jiang_bxpc3.obs.parquet",
+        "npz_sha256": "f8a74a17b6088f5647dbc584e7ff4bec79f32c1ae05c073380e923c2bed433f2",
+        "parquet_sha256": "319e33931e5c611bbebe7b8b2cb4aaf63b1fa94196aedd8a4bc9c6502928feb0",
+        "npz_bytes": 7527828,
+        "parquet_bytes": 11948,
+        "logfc_sha256": "3c9d860dfebe4ac265bed921b322d2f0feec47e71beb4ce23f13a94f3615e325"
+      },
+      {
+        "context_id": "jiang_hap1",
+        "npz": "jiang_hap1.logfc.npz",
+        "parquet": "jiang_hap1.obs.parquet",
+        "npz_sha256": "35da821e76f593600fe76396709c3ab7208e6400c3484cdf7494db5b472cd502",
+        "parquet_sha256": "8122f77ff8b4e8215b0c704f62a450d705429cbeb15c42fe5fe53a6ad9fa7a4e",
+        "npz_bytes": 7560430,
+        "parquet_bytes": 11943,
+        "logfc_sha256": "2f618d2b6b97b5b1fc2fdbdadb0ff25f4260821b6914b15c028afaba41b11d81"
+      },
+      {
+        "context_id": "jiang_ht29",
+        "npz": "jiang_ht29.logfc.npz",
+        "parquet": "jiang_ht29.obs.parquet",
+        "npz_sha256": "03b19cfc039130454671e9196be3459644e6cf515917a7ccea1cbc8b9711ea12",
+        "parquet_sha256": "7edc4e6ed598a6b973b0da91b7bd3099892622027653857f5587c1356e7ea6c4",
+        "npz_bytes": 7666421,
+        "parquet_bytes": 11943,
+        "logfc_sha256": "a2269f25baa67fa3cf661141a06288c43e2584d8897a0ca9f66570988fb68eb2"
+      },
+      {
+        "context_id": "jiang_k562",
+        "npz": "jiang_k562.logfc.npz",
+        "parquet": "jiang_k562.obs.parquet",
+        "npz_sha256": "c5908cd5fc72a038403c768001ea5b7d66d039d1703963fec27a7175bbe69943",
+        "parquet_sha256": "dcaf7aacea0c860fc1dfc6bffb92bc7bf42348210a1e9a64c0d6caeac1e49ef4",
+        "npz_bytes": 7216732,
+        "parquet_bytes": 11943,
+        "logfc_sha256": "6de9bdf9e2eb916b96c9027afabc31d804d78787578a55e7944422aa6b2393c6"
+      },
+      {
+        "context_id": "jiang_mcf7",
+        "npz": "jiang_mcf7.logfc.npz",
+        "parquet": "jiang_mcf7.obs.parquet",
+        "npz_sha256": "02017c06194c01668ac85031e7b63210f00e0acf266bc98e6993c635348fd1fa",
+        "parquet_sha256": "2d1a631fe8c6cc2fdd5401e2f47334f12681aff1746da4da04be3e4955140a8b",
+        "npz_bytes": 7848800,
+        "parquet_bytes": 11943,
+        "logfc_sha256": "c4b36b51c2d6c331fe6703582834d2793ef6b425cc9d0248afd7e7f1f2d21cd7"
+      }
+    ],
+    "projection_dev_whole_context": {
+      "path": "projection_dev_whole_context.npz",
+      "sha256": "e701ea29ed1d0bb4b53c8d61496cad5c2418dbacceabcdefaa504804a05fcc53",
+      "n_genes": 7226,
+      "n_rows": 4450,
+      "n_components": 16,
+      "excluded_target_count": 0,
+      "loadings_sha256": "80b004ec66f77b7ef2397fb652319a41806eac2df2916300eaf962e235d3e9a6",
+      "train_contexts": [
+        "replogle_k562_essential",
+        "replogle_rpe1_essential"
+      ],
+      "holdout_rows_included": false
+    },
+    "projection_dev_never_trained_target": {
+      "path": "projection_dev_never_trained_target.npz",
+      "sha256": "9999815f9f547769e4b4b2a5e8cf878ae8b4288cb550c52e407264ceb83bef27",
+      "n_genes": 7226,
+      "n_rows": 4445,
+      "n_components": 16,
+      "excluded_target_count": 3,
+      "loadings_sha256": "d5f76f1e88c337eb8e5585bab583d2fb4c0624cf0a342a84b20abb276e461d70",
+      "train_contexts": [
+        "replogle_k562_essential",
+        "replogle_rpe1_essential"
+      ],
+      "holdout_rows_included": false
+    }
+  },
+  "duration_s": 147.693,
+  "resources": {
+    "peak_rss_bytes": 3112816640,
+    "duration_s": 147.693,
+    "gpu_hours": 0,
+    "cost_usd": 0
+  },
+  "blockers": [],
+  "next_step": "C05 trains W1 on the dev_whole_context fold only. Do not open data/processed/c04/sealed_fold.json for model selection. Do not train on jiang_* or on the H1 reference."
+}

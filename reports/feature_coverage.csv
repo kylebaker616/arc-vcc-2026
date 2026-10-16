@@ -1,0 +1,3 @@
+feature_id,provenance,license,license_status,local_file,target_join_rate,n_targets_joined,n_targets_considered,novel_target_family_overlap,notes
+depmap_crispr_gene_effect,https://depmap.org/portal/download/,CC-BY-4.0,clear_upstream_not_downloaded,,,0,2395,,Functional dependency matrix was not downloaded in C04.
+hgnc_gene_group,https://www.genenames.org/download/statistics-and-files/,HGNC public-use policy: no restrictions on access or use,clear,,0.0012526096033402922,3,2395,7BS N6-adenosine DNA/RNA methyltransferases,"Used only when the file states CC0, Creative Commons, public domain, or the HGNC no-restrictions policy. Blocked family: 7BS N6-adenosine DNA/RNA methyltransferases."
