@@ -1,0 +1,13 @@
+# Conservative defaults from the v2.2 roadmap, section 2B.
+# check_permissions() fails closed. A disputed flag is accepted only when that
+# flag is on an explicit allowlist and a written authorization artifact names it.
+challenge_phase: validation
+retrieval_mode: weights_only
+pie_enabled: false
+decoder_mode: distribution_faithful
+ntc_mode: fit_and_sample
+resource_mode: personal
+require_written_permission_for_optional: true
+log_artifact_licenses: true
+forbid_experimental_response_files_in_inference: true
+forbid_literal_ntc_row_copy: true

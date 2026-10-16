@@ -1,0 +1,354 @@
+{
+  "step": "C01",
+  "status": "pass",
+  "generated_at": "2026-10-15T01:10:50Z",
+  "git": {
+    "sha": null,
+    "initialized": true,
+    "commit_created": false,
+    "root": "vcc-implementation",
+    "status_short": "?? .gitignore\n?? .python-version\n?? README.md\n?? configs/\n?? data/\n?? docs/\n?? pyproject.toml\n?? reports/\n?? src/\n?? tests/\n?? uv.lock",
+    "diff_stat": "",
+    "diff_summary": "?? .gitignore\n?? .python-version\n?? README.md\n?? configs/\n?? data/\n?? docs/\n?? pyproject.toml\n?? reports/\n?? src/\n?? tests/\n?? uv.lock"
+  },
+  "environment": {
+    "python": "3.12.13",
+    "python_implementation": "CPython",
+    "os": "Darwin",
+    "os_release": "23.4.0",
+    "os_version": "14.4",
+    "arch": "arm64",
+    "platform": "macOS-14.4-arm64-arm-64bit"
+  },
+  "commands": [
+    {
+      "command": "uv run ruff check .",
+      "exit_code": 0,
+      "outcome": "All checks passed!"
+    },
+    {
+      "command": "uv run pytest -q",
+      "exit_code": 0,
+      "outcome": ".............................................                            [100%]\n45 passed in 0.95s"
+    },
+    {
+      "command": "vcc --version",
+      "exit_code": 0,
+      "output": "vcc 0.2.2\nPython 3.11.15 (macOS-14.4)\nbuild: release \u00b7 endpoint: https://virtualcellchallenge.org\n"
+    },
+    {
+      "command": "vcc datasets list",
+      "exit_code": 0,
+      "output": "  \u2713 controls  vcc_2026_controls.zip\n      Control (non-targeting) cells for all 3 cell contexts (A, B, C), one .h5ad each, plus gene_names.csv, pert_counts.csv and manifest.json.\n\nDownload with: vcc datasets download <id>\n"
+    },
+    {
+      "command": "vcc prep --help",
+      "exit_code": 0,
+      "output": "Usage: vcc prep [OPTIONS] [INPUT.h5ad]\n\n  Validate, slim, normalize, and package an .h5ad into a .vcc.\n\n  Native reimplementation of `cell-eval prep` \u2014 no network calls, no cell-eval\n  dependency. Catches locally the same errors the server would reject.\n\nOptions:\n  -i, --input PATH                Path to the input .h5ad (alternative to the\n                                  positional argument).\n  -g, --genes PATH                Headerless CSV of expected gene symbols, in\n                                  order.\n  --perts PATH                    pert_counts.csv from the controls bundle \u2014\n                                  the official perturbation list, checked per\n                                  context.\n  --verify-targets / --no-verify-targets\n                                  Check each context predicts exactly its\n                                  official perturbations. Needs --perts.\n                                  [default: verify-targets]\n  --check-cell-counts / --no-check-cell-counts\n                                  Require each perturbation to have exactly\n                                  the official number of cells.  [default:\n                                  check-cell-counts]\n  --cells-per-pert INTEGER        Cells required per perturbation (the panel's\n                                  count). An n_cells column in --perts wins\n                                  over it; -1 means no built-in expectation.\n                                  [default: 400]\n  -o, --output PATH               Path to write the .vcc [default:\n                                  <input>.prep.vcc].\n  -p, --pert-col TEXT             Input column naming perturbations.\n                                  [default: target_gene]\n  -c, --celltype-col TEXT         Input column naming cell type (optional).\n  -n, --ntc-name TEXT             Negative-control label expected in the\n                                  perturbation column.  [default: non-\n                                  targeting]\n  -P, --output-pert-col TEXT      Perturbation column name in the output.\n                                  [default: target_gene]\n  -C, --output-celltype-col TEXT  Cell-type column name in the output.\n                                  [default: celltype]\n  --context-col TEXT              Input column naming the cell context\n                                  (A/B/C), as in the control files.  [default:\n                                  context]\n  --contexts TEXT                 Comma-separated contexts a submission must\n                                  cover; empty disables the check.  [default:\n                                  A,B,C]\n  -e, --encoding [32|64]          Float bit width for X.  [default: 32]\n  --allow-discrete                Legacy: with --no-require-counts, keep\n                                  integer counts as-is instead of log-\n                                  normalizing.\n  --require-counts / --no-require-counts\n                                  Require raw integer counts (2026 scores in\n                                  counts space). --no-require-counts restores\n                                  log-normalization.  [default: require-\n                                  counts]\n  --reject-controls / --allow-controls\n                                  Reject submitted control cells (scoring uses\n                                  the held-out controls, never yours).\n                                  [default: reject-controls]\n  --expected-gene-dim INTEGER     Expected gene dimension; -1 disables the\n                                  check.  [default: 18533]\n  --max-cell-dim INTEGER          Maximum cell count; -1 disables the cap.\n                                  [default: 400000]\n  --max-nnz INTEGER               Maximum nonzero values (density cap); -1\n                                  disables the cap.  [default: the scoring\n                                  hardware's limit]\n  --max-counts-per-cell INTEGER   Maximum per-cell count total (sum over\n                                  genes); -1 disables the cap.  [default:\n                                  1000000]\n  --dry-run                       Validate and report what prep would do,\n                                  without writing output.\n  -f, --force                     Overwrite the output file if it already\n                                  exists.\n  --json                          Emit machine-readable JSON instead of human-\n                                  readable text.\n  -h, --help                      Show this message and exit.\n"
+    },
+    {
+      "command": "vcc26 inspect-controls --bundle ${VCC_DATA_ROOT} --out reports/controls_A_B_C.json --manifest-out data/manifests/validation.json --cache data/cache/validation_control_stats.json --step-out reports/steps/C01.json",
+      "exit_code": 0,
+      "outcome": "status=pass stage=validation warnings=0 peak_rss_bytes=184270848 duration_s=4.991 memory_limits_respected=True"
+    }
+  ],
+  "official_manifest_excerpt": {
+    "season": "2026",
+    "partition": "val",
+    "panel_id": "vcc2026-val-1",
+    "contexts": [
+      "A",
+      "B",
+      "C"
+    ],
+    "pert_col": "target_gene",
+    "context_col": "context",
+    "control_label": "non-targeting",
+    "n_genes": 18533,
+    "n_constructs": 300,
+    "per_context": {
+      "A": {
+        "n_perturbations": 300,
+        "control_cells": 18400,
+        "ground_truth_cells": 138400,
+        "n_ntc_ids": 46
+      },
+      "B": {
+        "n_perturbations": 300,
+        "control_cells": 18400,
+        "ground_truth_cells": 138400,
+        "n_ntc_ids": 46
+      },
+      "C": {
+        "n_perturbations": 300,
+        "control_cells": 18400,
+        "ground_truth_cells": 138400,
+        "n_ntc_ids": 46
+      }
+    },
+    "cells_per_pert": 400
+  },
+  "manifest_excerpt_is_full_file": true,
+  "memory_limits_respected": true,
+  "memory": {
+    "ram_limit_bytes": 8589934592,
+    "peak_rss_bytes": 184270848,
+    "limits_respected": true,
+    "platform_rss": "ru_maxrss"
+  },
+  "read_mode": {
+    "anndata_backed": "r",
+    "csr_chunks": true,
+    "densified_full_matrix": false,
+    "sample_cells": 64,
+    "chunk_rows": 128,
+    "max_chunk_bytes": 8388608,
+    "max_chunk_bytes_seen": 3274736
+  },
+  "stage": "validation",
+  "panel_id": "vcc2026-val-1",
+  "context_labels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "context_label_source": "phase_manifest",
+  "n_genes": 18533,
+  "target_count": 300,
+  "gene_order_sha256": "e7f9a3f37c34fac61d98d2478eceec0806e2dffd19df49c7b9eb2f258fa42529",
+  "gene_order_head": [
+    "TSPAN6",
+    "TNMD",
+    "DPM1",
+    "SCYL3",
+    "C1orf112",
+    "FGR",
+    "CFH",
+    "FUCA2"
+  ],
+  "gene_order_tail": [
+    "GABARAPL2",
+    "SLC39A4",
+    "TKT",
+    "PRH1"
+  ],
+  "gene_id_alignment": true,
+  "files": [
+    {
+      "name": "manifest.json",
+      "alias": "${VCC_DATA_ROOT}/manifest.json",
+      "sha256": "2c2b5d425df817ca35e9edf08282d12494ce42913ba824375bf0f98a1cc676f5",
+      "bytes": 715,
+      "role": "phase_manifest"
+    },
+    {
+      "name": "gene_names.csv",
+      "alias": "${VCC_DATA_ROOT}/gene_names.csv",
+      "sha256": "25bfa66715e186bebabce7ac788bbcea47e2bf59ca70be1f8f3a06f2f0e47201",
+      "bytes": 119295,
+      "role": "gene_axis"
+    },
+    {
+      "name": "pert_counts.csv",
+      "alias": "${VCC_DATA_ROOT}/pert_counts.csv",
+      "sha256": "f57edd7b912ebd718efc7ee9d0f334772513e7cc418d133ce525470e373b3276",
+      "bytes": 1906,
+      "role": "target_panel"
+    },
+    {
+      "name": "context_A.h5ad",
+      "alias": "${VCC_DATA_ROOT}/context_A.h5ad",
+      "sha256": "f22e71968487d3da9402769dcd0c73a47851fad4cd7dd25510283c923031fe3e",
+      "bytes": 224973316,
+      "role": "control_matrix"
+    },
+    {
+      "name": "context_B.h5ad",
+      "alias": "${VCC_DATA_ROOT}/context_B.h5ad",
+      "sha256": "41557555b3febf6db19fd930b4dd7db88941840077bf985d14dfff959c782380",
+      "bytes": 210966111,
+      "role": "control_matrix"
+    },
+    {
+      "name": "context_C.h5ad",
+      "alias": "${VCC_DATA_ROOT}/context_C.h5ad",
+      "sha256": "e090e7c7cfdd0006f689214ba38ba0cd2669578e89c9bc325b65f0bd940c02e0",
+      "bytes": 226056691,
+      "role": "control_matrix"
+    },
+    {
+      "name": "vcc_2026_controls.zip",
+      "alias": "${VCC_DATA_ROOT}/vcc_2026_controls.zip",
+      "sha256": "329a22bc29cac4f43ad0b846b9bb1a383f7a945c83a8cb0450c465f6dc5cc4b5",
+      "bytes": 662118680,
+      "role": "archive"
+    }
+  ],
+  "archive": {
+    "container": "directory",
+    "zip_present": true,
+    "alias": "${VCC_DATA_ROOT}/vcc_2026_controls.zip",
+    "sha256": "329a22bc29cac4f43ad0b846b9bb1a383f7a945c83a8cb0450c465f6dc5cc4b5",
+    "bytes": 662118680,
+    "members": [
+      "context_A.h5ad",
+      "context_B.h5ad",
+      "context_C.h5ad",
+      "gene_names.csv",
+      "pert_counts.csv",
+      "manifest.json"
+    ]
+  },
+  "contexts": [
+    {
+      "context": "A",
+      "n_obs": 18400,
+      "n_vars": 18533,
+      "nnz": 109910478,
+      "sparsity": 0.67768869,
+      "sample_sparsity": 0.68170544,
+      "sample_cells": 64,
+      "library_size_quantiles": {
+        "q0": 3275,
+        "q0.25": 13986,
+        "q0.5": 20109,
+        "q0.75": 27234.5,
+        "q1": 52420
+      },
+      "detected_gene_quantiles": {
+        "q0": 2205,
+        "q0.25": 5296,
+        "q0.5": 6147,
+        "q0.75": 6842,
+        "q1": 8453
+      },
+      "counts_are_integers": true,
+      "stored_dtype": "float32",
+      "gene_ids_aligned": true,
+      "context_labels_observed": [
+        "A"
+      ],
+      "target_labels_observed": [
+        "non-targeting"
+      ],
+      "n_ntc_ids_observed": 46,
+      "sha256": "f22e71968487d3da9402769dcd0c73a47851fad4cd7dd25510283c923031fe3e"
+    },
+    {
+      "context": "B",
+      "n_obs": 18400,
+      "n_vars": 18533,
+      "nnz": 101546777,
+      "sparsity": 0.70221515,
+      "sample_sparsity": 0.69311245,
+      "sample_cells": 64,
+      "library_size_quantiles": {
+        "q0": 710,
+        "q0.25": 15721.5,
+        "q0.5": 19946,
+        "q0.75": 24708.75,
+        "q1": 42666
+      },
+      "detected_gene_quantiles": {
+        "q0": 580,
+        "q0.25": 5197,
+        "q0.5": 5756,
+        "q0.75": 6241,
+        "q1": 7649
+      },
+      "counts_are_integers": true,
+      "stored_dtype": "float32",
+      "gene_ids_aligned": true,
+      "context_labels_observed": [
+        "B"
+      ],
+      "target_labels_observed": [
+        "non-targeting"
+      ],
+      "n_ntc_ids_observed": 46,
+      "sha256": "41557555b3febf6db19fd930b4dd7db88941840077bf985d14dfff959c782380"
+    },
+    {
+      "context": "C",
+      "n_obs": 18400,
+      "n_vars": 18533,
+      "nnz": 108213983,
+      "sparsity": 0.68266364,
+      "sample_sparsity": 0.68562159,
+      "sample_cells": 64,
+      "library_size_quantiles": {
+        "q0": 3447,
+        "q0.25": 14414,
+        "q0.5": 20034,
+        "q0.75": 26741.5,
+        "q1": 50965
+      },
+      "detected_gene_quantiles": {
+        "q0": 1937,
+        "q0.25": 5182,
+        "q0.5": 6006,
+        "q0.75": 6720,
+        "q1": 8482
+      },
+      "counts_are_integers": true,
+      "stored_dtype": "float32",
+      "gene_ids_aligned": true,
+      "context_labels_observed": [
+        "C"
+      ],
+      "target_labels_observed": [
+        "non-targeting"
+      ],
+      "n_ntc_ids_observed": 46,
+      "sha256": "e090e7c7cfdd0006f689214ba38ba0cd2669578e89c9bc325b65f0bd940c02e0"
+    }
+  ],
+  "warnings": [],
+  "phase_switch": {
+    "active_stage": "validation",
+    "switch_to": "final",
+    "validation_bundle_env": "VCC_DATA_ROOT",
+    "final_bundle_env": "VCC_DATA_ROOT_FINAL",
+    "validation_contexts_default": [
+      "A",
+      "B",
+      "C"
+    ],
+    "final_contexts_default": [
+      "D",
+      "E",
+      "F"
+    ],
+    "context_order": "phase manifest order",
+    "target_panel": "pert_counts.csv inside the bundle for that phase",
+    "final_controls_not_before": "2026-10-22",
+    "final_download_attempted": false,
+    "final_download_implemented": false
+  },
+  "ground_truth_loaded": false,
+  "duration_s": 4.991,
+  "resources": {
+    "peak_rss_bytes": 184270848,
+    "ram_limit_bytes": 8589934592,
+    "duration_s": 4.991,
+    "gpu_hours": 0,
+    "cost_usd": 0
+  },
+  "artifacts": {
+    "controls_report": "reports/controls_A_B_C.json",
+    "source_manifest": "data/manifests/validation.json",
+    "control_stats_cache": "data/cache/validation_control_stats.json"
+  },
+  "diff_summary": "?? .gitignore\n?? .python-version\n?? README.md\n?? configs/\n?? data/\n?? docs/\n?? pyproject.toml\n?? reports/\n?? src/\n?? tests/\n?? uv.lock",
+  "failures": [],
+  "blockers": [],
+  "next_step": "C02: tiny engineering fixture with a mock predictor, CSR chunk writer, and vcc26 smoke --fixture tiny. Do not build 360,000 cells on this machine.",
+  "tests": {
+    "collected": 45,
+    "passed": 45,
+    "failed": 0
+  },
+  "notes": [
+    "gene_names.csv starts with a gene_name header. The 18533 symbols under that header match each H5AD var index. vcc prep --help describes -g as a headerless CSV, so later prep must not pass the header row as a gene."
+  ]
+}

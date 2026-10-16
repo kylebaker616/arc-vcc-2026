@@ -1,0 +1,119 @@
+{
+  "format": "vcc26.control_stats.v1",
+  "stage": "validation",
+  "source_root_alias": "${VCC_DATA_ROOT}",
+  "panel_id": "vcc2026-val-1",
+  "context_labels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "n_genes": 18533,
+  "target_count": 300,
+  "gene_order_sha256": "e7f9a3f37c34fac61d98d2478eceec0806e2dffd19df49c7b9eb2f258fa42529",
+  "file_sha256": {
+    "manifest.json": "2c2b5d425df817ca35e9edf08282d12494ce42913ba824375bf0f98a1cc676f5",
+    "gene_names.csv": "25bfa66715e186bebabce7ac788bbcea47e2bf59ca70be1f8f3a06f2f0e47201",
+    "pert_counts.csv": "f57edd7b912ebd718efc7ee9d0f334772513e7cc418d133ce525470e373b3276",
+    "context_A.h5ad": "f22e71968487d3da9402769dcd0c73a47851fad4cd7dd25510283c923031fe3e",
+    "context_B.h5ad": "41557555b3febf6db19fd930b4dd7db88941840077bf985d14dfff959c782380",
+    "context_C.h5ad": "e090e7c7cfdd0006f689214ba38ba0cd2669578e89c9bc325b65f0bd940c02e0",
+    "vcc_2026_controls.zip": "329a22bc29cac4f43ad0b846b9bb1a383f7a945c83a8cb0450c465f6dc5cc4b5"
+  },
+  "contexts": [
+    {
+      "context": "A",
+      "n_obs": 18400,
+      "n_vars": 18533,
+      "nnz": 109910478,
+      "sparsity": 0.67768869,
+      "sample_sparsity": 0.68170544,
+      "sample_cells": 64,
+      "library_size_quantiles": {
+        "q0": 3275,
+        "q0.25": 13986,
+        "q0.5": 20109,
+        "q0.75": 27234.5,
+        "q1": 52420
+      },
+      "detected_gene_quantiles": {
+        "q0": 2205,
+        "q0.25": 5296,
+        "q0.5": 6147,
+        "q0.75": 6842,
+        "q1": 8453
+      },
+      "counts_are_integers": true,
+      "stored_dtype": "float32",
+      "gene_ids_aligned": true,
+      "context_labels_observed": [
+        "A"
+      ],
+      "sha256": "f22e71968487d3da9402769dcd0c73a47851fad4cd7dd25510283c923031fe3e"
+    },
+    {
+      "context": "B",
+      "n_obs": 18400,
+      "n_vars": 18533,
+      "nnz": 101546777,
+      "sparsity": 0.70221515,
+      "sample_sparsity": 0.69311245,
+      "sample_cells": 64,
+      "library_size_quantiles": {
+        "q0": 710,
+        "q0.25": 15721.5,
+        "q0.5": 19946,
+        "q0.75": 24708.75,
+        "q1": 42666
+      },
+      "detected_gene_quantiles": {
+        "q0": 580,
+        "q0.25": 5197,
+        "q0.5": 5756,
+        "q0.75": 6241,
+        "q1": 7649
+      },
+      "counts_are_integers": true,
+      "stored_dtype": "float32",
+      "gene_ids_aligned": true,
+      "context_labels_observed": [
+        "B"
+      ],
+      "sha256": "41557555b3febf6db19fd930b4dd7db88941840077bf985d14dfff959c782380"
+    },
+    {
+      "context": "C",
+      "n_obs": 18400,
+      "n_vars": 18533,
+      "nnz": 108213983,
+      "sparsity": 0.68266364,
+      "sample_sparsity": 0.68562159,
+      "sample_cells": 64,
+      "library_size_quantiles": {
+        "q0": 3447,
+        "q0.25": 14414,
+        "q0.5": 20034,
+        "q0.75": 26741.5,
+        "q1": 50965
+      },
+      "detected_gene_quantiles": {
+        "q0": 1937,
+        "q0.25": 5182,
+        "q0.5": 6006,
+        "q0.75": 6720,
+        "q1": 8482
+      },
+      "counts_are_integers": true,
+      "stored_dtype": "float32",
+      "gene_ids_aligned": true,
+      "context_labels_observed": [
+        "C"
+      ],
+      "sha256": "e090e7c7cfdd0006f689214ba38ba0cd2669578e89c9bc325b65f0bd940c02e0"
+    }
+  ],
+  "warnings": [],
+  "memory_limits_respected": true,
+  "densified_full_matrix": false,
+  "contains_expression_matrix": false
+}

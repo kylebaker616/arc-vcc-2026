@@ -1,0 +1,113 @@
+{
+  "step": "C00",
+  "status": "pass",
+  "generated_at": "2026-10-15T00:49:57Z",
+  "git": {
+    "sha": null,
+    "initialized": true,
+    "commit_created": false,
+    "root": "vcc-implementation",
+    "note": "Repository initialized. No commit was created. Large control files live in the parent directory and are outside this Git root."
+  },
+  "environment": {
+    "python": "3.12.13",
+    "python_implementation": "CPython",
+    "os": "Darwin",
+    "os_release": "23.4.0",
+    "os_version": "14.4",
+    "arch": "arm64",
+    "platform": "macOS-14.4-arm64-arm-64bit",
+    "host_target": "apple_silicon_m1_8gb"
+  },
+  "commands": [
+    {
+      "command": "uv sync",
+      "exit_code": 0,
+      "outcome": "CPython 3.12.13, 37 packages installed, vcc26 0.1.0 editable. PyTorch not resolved."
+    },
+    {
+      "command": "uv run ruff check .",
+      "exit_code": 0,
+      "outcome": "All checks passed!"
+    },
+    {
+      "command": "uv run pytest",
+      "exit_code": 0,
+      "outcome": "34 passed in 2.41s"
+    },
+    {
+      "command": "uv run vcc26 fingerprint",
+      "exit_code": 0,
+      "outcome": "python 3.12.13, Darwin 14.4, arm64"
+    },
+    {
+      "command": "uv run vcc26 check-permissions",
+      "exit_code": 0,
+      "outcome": "permissions ok"
+    }
+  ],
+  "tests": {
+    "collected": 34,
+    "passed": 34,
+    "failed": 0,
+    "permissions_fail_closed": true
+  },
+  "resources": {
+    "pytest_duration_s": 2.41,
+    "pytest_wall_s": 5.98,
+    "peak_rss_bytes": 92946432,
+    "gpu_hours": 0,
+    "cost_usd": 0
+  },
+  "data": {
+    "ingested_into_repo": false,
+    "datasets_downloaded_by_c00": false,
+    "external_root": "parent of vcc-implementation",
+    "official_counts_observed": {
+      "genes": 18533,
+      "targets": 300,
+      "manifest_contexts_in_file_order": ["A", "B", "C"]
+    },
+    "external_files": [
+      {
+        "name": "manifest.json",
+        "bytes": 715,
+        "sha256": "2c2b5d425df817ca35e9edf08282d12494ce42913ba824375bf0f98a1cc676f5"
+      },
+      {
+        "name": "gene_names.csv",
+        "bytes": 119295,
+        "sha256": "25bfa66715e186bebabce7ac788bbcea47e2bf59ca70be1f8f3a06f2f0e47201"
+      },
+      {
+        "name": "pert_counts.csv",
+        "bytes": 1906,
+        "sha256": "f57edd7b912ebd718efc7ee9d0f334772513e7cc418d133ce525470e373b3276"
+      },
+      {
+        "name": "context_A.h5ad",
+        "bytes": 224973316,
+        "sha256": "f22e71968487d3da9402769dcd0c73a47851fad4cd7dd25510283c923031fe3e"
+      },
+      {
+        "name": "context_B.h5ad",
+        "bytes": 210966111,
+        "sha256": "41557555b3febf6db19fd930b4dd7db88941840077bf985d14dfff959c782380"
+      },
+      {
+        "name": "context_C.h5ad",
+        "bytes": 226056691,
+        "sha256": "e090e7c7cfdd0006f689214ba38ba0cd2669578e89c9bc325b65f0bd940c02e0"
+      },
+      {
+        "name": "vcc_2026_controls.zip",
+        "bytes": 662118680,
+        "sha256": "329a22bc29cac4f43ad0b846b9bb1a383f7a945c83a8cb0450c465f6dc5cc4b5"
+      }
+    ]
+  },
+  "diff_summary": "Initial tree under vcc-implementation: pyproject.toml, uv.lock, src/vcc26 contracts and CLIs, conservative permissions, local and RunPod runtime configs, compliance docs, and 34 unit tests. No H5AD, zip, checkpoint, or secret is inside the Git root.",
+  "failures": [],
+  "blockers": [],
+  "next_step": "C01: inspect the official validation controls with vcc26 in backed or chunked mode, write hashes and data/manifests/validation.json, and do not densify a full H5AD."
+}

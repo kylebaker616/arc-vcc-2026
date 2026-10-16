@@ -1,0 +1,26 @@
+name: runpod
+host_ram_gb_min: 64
+vcpus_min: 8
+gpu_vram_gb: 24
+gpu_preference: cheapest 24GB RTX 3090 or 4090 with at least 64GB host RAM
+persistent_storage_gb_min: 150
+workspace: /workspace
+require_persistent_volume: true
+spot: false
+provision_without_human_approval: false
+submit_without_human_approval: false
+torch_cuda: optional_and_not_installed_on_the_mac
+torch_cuda_optional_group: requirements/cuda.txt
+torch_cuda_installed_by_default: false
+data_root_env: VCC_DATA_ROOT
+persistent_root_env: VCC_PERSISTENT_ROOT
+persistent_root_default: /workspace
+volume_kind_env: VCC_VOLUME_KIND
+accepted_volume_kind: network
+price_card: configs/runtime/runpod_price_card.yaml
+container_disk_gb: 30
+pod_volume_gb: 0
+network_volume_gb: 200
+starts_notebook_server: false
+bootstrap: scripts/bootstrap_runpod.sh
+worker_doc: docs/runpod_worker.md

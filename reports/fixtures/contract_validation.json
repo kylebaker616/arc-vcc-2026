@@ -1,0 +1,97 @@
+{
+  "step": "C02",
+  "kind": "official_contract_metadata",
+  "status": "pass",
+  "issues": [],
+  "source_manifest": "data/manifests/validation.json",
+  "context_labels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "context_order_source": "phase_manifest",
+  "n_genes": 18533,
+  "n_targets": 300,
+  "cells_per_pert": 400,
+  "official_cell_count_metadata": 360000,
+  "model_cells_constructed": 0,
+  "h5ad_opened": false,
+  "h5ad_bytes_read": 0,
+  "live_bundle_checked": true,
+  "live_panel": {
+    "n_genes": 18533,
+    "gene_order_sha256": "e7f9a3f37c34fac61d98d2478eceec0806e2dffd19df49c7b9eb2f258fa42529",
+    "n_targets": 300,
+    "target_order_sha256": "c9c4c9a69f76afd4507e9a7619fe9925c19ff34e5878c7854493683b23bea5ca",
+    "files": [
+      {
+        "name": "manifest.json",
+        "present": true,
+        "bytes": 715,
+        "bytes_match_c01": true,
+        "sha256": "2c2b5d425df817ca35e9edf08282d12494ce42913ba824375bf0f98a1cc676f5",
+        "sha256_match_c01": true,
+        "opened_as_matrix": false
+      },
+      {
+        "name": "gene_names.csv",
+        "present": true,
+        "bytes": 119295,
+        "bytes_match_c01": true,
+        "sha256": "25bfa66715e186bebabce7ac788bbcea47e2bf59ca70be1f8f3a06f2f0e47201",
+        "sha256_match_c01": true,
+        "opened_as_matrix": false
+      },
+      {
+        "name": "pert_counts.csv",
+        "present": true,
+        "bytes": 1906,
+        "bytes_match_c01": true,
+        "sha256": "f57edd7b912ebd718efc7ee9d0f334772513e7cc418d133ce525470e373b3276",
+        "sha256_match_c01": true,
+        "opened_as_matrix": false
+      },
+      {
+        "name": "context_A.h5ad",
+        "present": true,
+        "bytes": 224973316,
+        "bytes_match_c01": true,
+        "opened": false,
+        "sha256_recomputed": false
+      },
+      {
+        "name": "context_B.h5ad",
+        "present": true,
+        "bytes": 210966111,
+        "bytes_match_c01": true,
+        "opened": false,
+        "sha256_recomputed": false
+      },
+      {
+        "name": "context_C.h5ad",
+        "present": true,
+        "bytes": 226056691,
+        "bytes_match_c01": true,
+        "opened": false,
+        "sha256_recomputed": false
+      },
+      {
+        "name": "vcc_2026_controls.zip",
+        "present": true,
+        "bytes": 662118680,
+        "bytes_match_c01": true,
+        "opened": false,
+        "sha256_recomputed": false
+      }
+    ]
+  },
+  "memory": {
+    "estimated_dense_float64_bytes": 53375040000,
+    "ram_limit_bytes": 8589934592,
+    "exceeds_local_ram": true,
+    "allocated": false,
+    "warning": "validate-contract does not construct the 360,000 model cells; a dense float64 matrix of that shape exceeds the local RAM limit"
+  },
+  "official_raw_data_modified": false,
+  "scores_computed": false
+}

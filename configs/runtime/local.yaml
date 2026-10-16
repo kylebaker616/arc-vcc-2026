@@ -1,0 +1,14 @@
+name: local
+host: apple_silicon_m1
+os: darwin
+arch: arm64
+ram_gb: 8
+python: "3.12"
+data_root_env: VCC_DATA_ROOT
+forbid_full_matrix_densify: true
+forbid_unbacked_full_h5ad_read: true
+generate_full_submission_locally: false
+thread_caps:
+  OPENBLAS_NUM_THREADS: "2"
+  OMP_NUM_THREADS: "2"
+  MALLOC_ARENA_MAX: "2"

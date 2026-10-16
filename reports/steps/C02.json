@@ -1,0 +1,242 @@
+{
+  "step": "C02",
+  "status": "pass",
+  "generated_at": "2026-10-15T20:21:01Z",
+  "git": {
+    "sha": null,
+    "initialized": true,
+    "commit_created": false,
+    "root": "vcc-implementation",
+    "status_short": "?? .gitignore\n?? .python-version\n?? README.md\n?? configs/\n?? data/\n?? docs/\n?? pyproject.toml\n?? reports/\n?? src/\n?? tests/\n?? uv.lock",
+    "diff_stat": "",
+    "diff_summary": "?? .gitignore\n?? .python-version\n?? README.md\n?? configs/\n?? data/\n?? docs/\n?? pyproject.toml\n?? reports/\n?? src/\n?? tests/\n?? uv.lock"
+  },
+  "environment": {
+    "python": "3.12.13",
+    "python_implementation": "CPython",
+    "os": "Darwin",
+    "os_release": "23.4.0",
+    "os_version": "14.4",
+    "arch": "arm64",
+    "platform": "macOS-14.4-arm64-arm-64bit"
+  },
+  "commands": [
+    {
+      "command": "uv run ruff check .",
+      "exit_code": 0,
+      "outcome": "All checks passed!"
+    },
+    {
+      "command": "uv run pytest -q",
+      "exit_code": 0,
+      "outcome": ".....................................................................    [100%]\n69 passed in 6.71s"
+    },
+    {
+      "command": "uv run vcc26 smoke --fixture tiny --out artifacts/fixtures/tiny --health-out reports/fixtures/tiny_health.json --seed 0",
+      "exit_code": 0,
+      "outcome": "smoke fixture=tiny status=pass reproducible=True nnz=1129 vcc_sample_ran=False official_submission=False"
+    },
+    {
+      "command": "uv run vcc26 validate-contract --manifest data/manifests/validation.json --bundle ${VCC_DATA_ROOT} --out reports/fixtures/contract_validation.json",
+      "exit_code": 0,
+      "outcome": "validate-contract status=pass issues=0 model_cells_constructed=0 h5ad_opened=False live_bundle_checked=True"
+    },
+    {
+      "command": "vcc sample --help",
+      "exit_code": 0,
+      "output": "Usage: vcc sample [OPTIONS]\n\n  Generate a random, valid dummy prediction for testing `vcc submit`.\n\n  Builds synthetic random counts over the given gene list \u2014 one cell group per\n  perturbation \u2014 and packages a submittable .vcc (same format as `vcc prep`).\n  The result is minimal but *complete*: every official perturbation from\n  `pert_counts.csv`, in every context, with exactly the 400 cells each the\n  panel uses, so scoring accepts it. The values are noise, so it is for\n  pipeline testing (upload \u2192 scoring), NOT for scoring well.\n\n  Both -g and -p come from `vcc datasets download controls`.\n\nOptions:\n  -g, --genes PATH          Headerless CSV of gene symbols (the official VCC\n                            gene list, from `vcc datasets download`).\n                            [required]\n  -o, --output PATH         Where to write the sample [default: sample.vcc, or\n                            sample.h5ad with --h5ad].\n  -p, --perts PATH          pert_counts.csv from the controls bundle \u2014 the\n                            official perturbation list. Required: a sample\n                            built from anything else is rejected by scoring.\n                            [required]\n  --cells-per-pert INTEGER  Cells per perturbation [default: 400 with --full,\n                            5 with --no-full]. An n_cells column in --perts\n                            still wins.\n  --full / --no-full        Give each perturbation the official 400 cells.\n                            --no-full makes a small, DELIBERATELY INVALID file\n                            that scoring will reject \u2014 upload-path testing\n                            only.  [default: full]\n  --ntc-cells INTEGER       Non-targeting control cell count [default:\n                            --cells-per-pert]. Only for the legacy --contexts\n                            '' shape.\n  --genes-per-cell INTEGER  Nonzero genes per cell (controls sparsity and file\n                            size).  [default: 300]\n  --context-col TEXT        Context column name to write into the sample.\n                            [default: context]\n  --contexts TEXT           Comma-separated contexts the sample must cover;\n                            empty disables contexts.  [default: A,B,C]\n  --max-cell-dim INTEGER    Maximum total cells; -1 disables the cap (raise it\n                            for a very large --full sample).  [default:\n                            400000]\n  --seed INTEGER            RNG seed. Omitted, each run generates a different\n                            sample (and prints the seed it used); pass that\n                            value back to reproduce one exactly.\n  --h5ad                    Write a raw .h5ad instead of packaging a .vcc.\n  -f, --force               Overwrite the output file if it already exists.\n  --json                    Emit machine-readable JSON instead of human-\n                            readable text.\n  -h, --help                Show this message and exit.\n",
+      "generated_sample": false,
+      "note": "Help only. vcc sample --full was not executed."
+    }
+  ],
+  "fixture": {
+    "name": "tiny",
+    "contexts": [
+      "CTX_B",
+      "CTX_A"
+    ],
+    "targets": [
+      "TGT_B",
+      "TGT_A"
+    ],
+    "n_genes": 40,
+    "controls_per_context": 10,
+    "cells_per_target": 10,
+    "predicted_cells": 40,
+    "context_order_source": "fixture_spec",
+    "gene_axis_head": [
+      "G01",
+      "G00"
+    ]
+  },
+  "reproducible": true,
+  "seed": 0,
+  "shard_sha256": "c95fbfdd88a8e09c70386e2d7f34d4689d8adf0324fae9f3927ac1e6ab1eb769",
+  "matrix": {
+    "n_obs": 40,
+    "n_vars": 40,
+    "nnz": 1129,
+    "density": 0.705625,
+    "total_counts": 21967,
+    "stored_zeros": 0,
+    "dtype": "int32",
+    "h5ad_dtype": "int32",
+    "obs_columns": [
+      "context",
+      "target_gene"
+    ],
+    "var_matches_spec": true,
+    "context_order": [
+      "CTX_B",
+      "CTX_A"
+    ],
+    "depth_min": 410,
+    "depth_max": 801,
+    "depth_median": 524.0
+  },
+  "predictor": {
+    "family": "ridge",
+    "alpha": 0.01,
+    "varies_by_context": true,
+    "varies_by_target": true,
+    "max_abs_context_delta": 0.5640773019083887,
+    "max_abs_target_delta": 1.161003247943746,
+    "contains_perturbation_labels": false,
+    "weights_sha256": "04aedb87a0d1723a590955a1d9010d2bd1ff5743ec6810905d69b9a1e6e7b0eb",
+    "artifact_id": "fixture-tiny-mock-ridge"
+  },
+  "decoder": {
+    "mode": "distribution_faithful",
+    "ntc_mode": "fit_and_sample",
+    "sampling": "multinomial",
+    "fresh_samples": true,
+    "copied_control_rows": 0,
+    "control_relative_mean_correlation_min": 0.9956681745998871
+  },
+  "leakage": {
+    "static": {
+      "passed": true,
+      "modules_reached": [
+        "compliance/permissions.py",
+        "contracts.py",
+        "environment.py",
+        "errors.py",
+        "fixture/spec.py",
+        "inference/__init__.py",
+        "inference/decode.py",
+        "inference/leakage.py",
+        "inference/memory.py",
+        "inference/mock_predict.py",
+        "inference/stage.py",
+        "io/challenge_contract.py",
+        "io/controls.py",
+        "io/csr_writer.py",
+        "io/phase.py",
+        "model/coefficient_io.py",
+        "model/design.py",
+        "pipeline/boundaries.py",
+        "pipeline/predict.py",
+        "seed.py"
+      ],
+      "violations": [],
+      "banned_modules": [
+        "vcc26.train_labels",
+        "vcc26.model.mock_fit"
+      ]
+    },
+    "fresh_interpreter": {
+      "exit_code": 0,
+      "banned_modules_loaded": [],
+      "passed": true
+    },
+    "canary_absent_from_inference_outputs": true,
+    "inference_accepts_perturbation_labels": false
+  },
+  "memory": {
+    "fixture_nnz": 1129,
+    "fixture_cells": 40,
+    "fixture_genes": 40,
+    "fixture_density": 0.705625,
+    "official_cells_not_allocated": 360000,
+    "official_genes": 18533,
+    "estimated_official_nnz": 4707845325,
+    "estimated_sparse_csr_bytes": 37665642608,
+    "estimated_dense_float64_bytes": 53375040000,
+    "ram_limit_bytes": 8589934592,
+    "allocated": false,
+    "warning": "estimated official matrix at the measured fixture density exceeds the local RAM limit and was not allocated"
+  },
+  "memory_limits_respected": true,
+  "vcc_sample": {
+    "command": "vcc sample --full",
+    "ran": false,
+    "trained": false,
+    "competitive": false,
+    "claimed_as_submission": false,
+    "memory_permits": false,
+    "reasons": [
+      "local 8 GiB profile refuses a full 360,000-cell vcc sample",
+      "conservative peak estimate exceeds measured reclaimable memory"
+    ],
+    "genes_per_cell": 300,
+    "cells": 360000,
+    "nnz": 108000000,
+    "payload_bytes": 866880008,
+    "peak_factor": 4,
+    "peak_factor_basis": "unmeasured generator overhead; four times the CSR payload is the local refusal threshold",
+    "estimated_peak_bytes": 3467520032,
+    "available_bytes": 1423130624,
+    "ram_limit_bytes": 8589934592
+  },
+  "contract": {
+    "status": "pass",
+    "issues": [],
+    "context_labels": [
+      "A",
+      "B",
+      "C"
+    ],
+    "context_order_source": "phase_manifest",
+    "n_genes": 18533,
+    "n_targets": 300,
+    "cells_per_pert": 400,
+    "official_cell_count_metadata": 360000,
+    "model_cells_constructed": 0,
+    "h5ad_opened": false,
+    "h5ad_bytes_read": 0,
+    "live_bundle_checked": true,
+    "official_memory": {
+      "estimated_dense_float64_bytes": 53375040000,
+      "ram_limit_bytes": 8589934592,
+      "exceeds_local_ram": true,
+      "allocated": false,
+      "warning": "validate-contract does not construct the 360,000 model cells; a dense float64 matrix of that shape exceeds the local RAM limit"
+    }
+  },
+  "warnings": [
+    "estimated official matrix at the measured fixture density exceeds the local RAM limit and was not allocated",
+    "vcc sample was not generated; it is an official CLI smoke, not a trained model",
+    "validate-contract does not construct the 360,000 model cells; a dense float64 matrix of that shape exceeds the local RAM limit"
+  ],
+  "official_submission": false,
+  "scores_computed": false,
+  "official_raw_data_modified": false,
+  "model_cells_constructed": 0,
+  "duration_s": 0.612,
+  "resources": {
+    "peak_rss_bytes": 180060160,
+    "ram_limit_bytes": 8589934592,
+    "duration_s": 0.612,
+    "gpu_hours": 0,
+    "cost_usd": 0
+  },
+  "artifacts": {
+    "health": "reports/fixtures/tiny_health.json",
+    "contract": "reports/fixtures/contract_validation.json",
+    "fixture_outputs": "artifacts/fixtures/tiny"
+  },
+  "diff_summary": "?? .gitignore\n?? .python-version\n?? README.md\n?? configs/\n?? data/\n?? docs/\n?? pyproject.toml\n?? reports/\n?? src/\n?? tests/\n?? uv.lock",
+  "failures": [],
+  "blockers": [],
+  "next_step": "C03: write the RunPod bootstrap and resource bill. Do not provision a pod, pay for compute, or construct 360,000 model cells on this machine."
+}

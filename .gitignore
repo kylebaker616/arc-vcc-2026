@@ -1,0 +1,43 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+build/
+
+# Environments and secrets
+.venv/
+.env
+.env.*
+secrets/
+*.pem
+*.key
+
+# Challenge data, checkpoints, and submissions stay outside Git
+*.h5ad
+*.vcc
+*.h5
+*.hdf5
+*.zip
+*.parquet
+*.feather
+*.npz
+*.npy
+data/raw/
+data/processed/
+artifacts/
+checkpoints/
+predictions/
+*.pt
+*.pth
+*.ckpt
+*.safetensors
+*.bin
+
+# OS
+.DS_Store

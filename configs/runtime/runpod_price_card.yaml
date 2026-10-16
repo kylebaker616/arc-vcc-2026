@@ -1,0 +1,45 @@
+# Published RunPod list prices. This is not a checkout quote.
+# Source page "Updated October 8, 2026": https://www.runpod.io/pricing
+# Captured October 15, 2026. The owner records the live UI price before deploy.
+source_url: https://www.runpod.io/pricing
+source_page_updated: "2026-10-08"
+captured_on: "2026-10-15"
+quote: false
+hours_per_month: 730
+gpus:
+  rtx_3090:
+    name: RTX 3090
+    vram_gb: 24
+    community_usd_per_hour: "0.22"
+    secure_usd_per_hour: "0.50"
+  rtx_4090:
+    name: RTX 4090
+    vram_gb: 24
+    community_usd_per_hour: "0.34"
+    secure_usd_per_hour: "0.89"
+storage:
+  container_disk_running_usd_per_gb_month: "0.10"
+  volume_disk_running_usd_per_gb_month: "0.10"
+  volume_disk_idle_usd_per_gb_month: "0.20"
+  network_standard_under_1tb_usd_per_gb_month: "0.07"
+  network_standard_over_1tb_usd_per_gb_month: "0.05"
+  network_high_performance_usd_per_gb_month: "0.14"
+proposal:
+  gpu: rtx_3090
+  cloud: community
+  host_ram_gb_min: 64
+  vcpus_min: 8
+  spot: false
+  network_volume_gb: 200
+  network_tier: standard_under_1tb
+  container_disk_gb: 30
+  pod_volume_gb: 0
+  storage_days: 14
+  bootstrap_gpu_hours: 1
+  later_gate_gpu_hours_not_authorized: 20
+  idle_pod_hours_warning: 24
+fallback_if_preferred_listing_lacks_ram:
+  gpu: rtx_4090
+  cloud: community
+  host_ram_gb_min: 64
+  vcpus_min: 8

@@ -1,0 +1,345 @@
+{
+  "step": "C01",
+  "status": "pass",
+  "stage": "validation",
+  "source_root_alias": "${VCC_DATA_ROOT}",
+  "season": "2026",
+  "partition": "val",
+  "panel_id": "vcc2026-val-1",
+  "context_labels": [
+    "A",
+    "B",
+    "C"
+  ],
+  "context_label_source": "phase_manifest",
+  "n_genes": 18533,
+  "target_count": 300,
+  "target_order_head": [
+    "ABCD1",
+    "ACLY",
+    "ADNP",
+    "AGO1",
+    "AKAP1",
+    "AKIRIN1",
+    "AKT2",
+    "ALG12"
+  ],
+  "target_order_sha256": "c9c4c9a69f76afd4507e9a7619fe9925c19ff34e5878c7854493683b23bea5ca",
+  "cells_per_pert": 400,
+  "control_label": "non-targeting",
+  "gene_order_sha256": "e7f9a3f37c34fac61d98d2478eceec0806e2dffd19df49c7b9eb2f258fa42529",
+  "gene_order_head": [
+    "TSPAN6",
+    "TNMD",
+    "DPM1",
+    "SCYL3",
+    "C1orf112",
+    "FGR",
+    "CFH",
+    "FUCA2"
+  ],
+  "gene_order_tail": [
+    "GABARAPL2",
+    "SLC39A4",
+    "TKT",
+    "PRH1"
+  ],
+  "gene_id_alignment": true,
+  "duplicate_gene_count": 0,
+  "ground_truth_loaded": false,
+  "files": [
+    {
+      "name": "manifest.json",
+      "alias": "${VCC_DATA_ROOT}/manifest.json",
+      "sha256": "2c2b5d425df817ca35e9edf08282d12494ce42913ba824375bf0f98a1cc676f5",
+      "bytes": 715,
+      "role": "phase_manifest"
+    },
+    {
+      "name": "gene_names.csv",
+      "alias": "${VCC_DATA_ROOT}/gene_names.csv",
+      "sha256": "25bfa66715e186bebabce7ac788bbcea47e2bf59ca70be1f8f3a06f2f0e47201",
+      "bytes": 119295,
+      "role": "gene_axis"
+    },
+    {
+      "name": "pert_counts.csv",
+      "alias": "${VCC_DATA_ROOT}/pert_counts.csv",
+      "sha256": "f57edd7b912ebd718efc7ee9d0f334772513e7cc418d133ce525470e373b3276",
+      "bytes": 1906,
+      "role": "target_panel"
+    },
+    {
+      "name": "context_A.h5ad",
+      "alias": "${VCC_DATA_ROOT}/context_A.h5ad",
+      "sha256": "f22e71968487d3da9402769dcd0c73a47851fad4cd7dd25510283c923031fe3e",
+      "bytes": 224973316,
+      "role": "control_matrix"
+    },
+    {
+      "name": "context_B.h5ad",
+      "alias": "${VCC_DATA_ROOT}/context_B.h5ad",
+      "sha256": "41557555b3febf6db19fd930b4dd7db88941840077bf985d14dfff959c782380",
+      "bytes": 210966111,
+      "role": "control_matrix"
+    },
+    {
+      "name": "context_C.h5ad",
+      "alias": "${VCC_DATA_ROOT}/context_C.h5ad",
+      "sha256": "e090e7c7cfdd0006f689214ba38ba0cd2669578e89c9bc325b65f0bd940c02e0",
+      "bytes": 226056691,
+      "role": "control_matrix"
+    },
+    {
+      "name": "vcc_2026_controls.zip",
+      "alias": "${VCC_DATA_ROOT}/vcc_2026_controls.zip",
+      "sha256": "329a22bc29cac4f43ad0b846b9bb1a383f7a945c83a8cb0450c465f6dc5cc4b5",
+      "bytes": 662118680,
+      "role": "archive"
+    }
+  ],
+  "archive": {
+    "container": "directory",
+    "zip_present": true,
+    "alias": "${VCC_DATA_ROOT}/vcc_2026_controls.zip",
+    "sha256": "329a22bc29cac4f43ad0b846b9bb1a383f7a945c83a8cb0450c465f6dc5cc4b5",
+    "bytes": 662118680,
+    "members": [
+      "context_A.h5ad",
+      "context_B.h5ad",
+      "context_C.h5ad",
+      "gene_names.csv",
+      "pert_counts.csv",
+      "manifest.json"
+    ]
+  },
+  "contexts": [
+    {
+      "context": "A",
+      "alias": "${VCC_DATA_ROOT}/context_A.h5ad",
+      "sha256": "f22e71968487d3da9402769dcd0c73a47851fad4cd7dd25510283c923031fe3e",
+      "bytes": 224973316,
+      "n_obs": 18400,
+      "n_vars": 18533,
+      "nnz": 109910478,
+      "stored_dtype": "float32",
+      "encoding": "csr_matrix",
+      "sparsity": 0.67768869,
+      "sample_cells": 64,
+      "sample_nnz": 377533,
+      "sample_sparsity": 0.68170544,
+      "library_size_quantiles": {
+        "q0": 3275,
+        "q0.25": 13986,
+        "q0.5": 20109,
+        "q0.75": 27234.5,
+        "q1": 52420
+      },
+      "detected_gene_quantiles": {
+        "q0": 2205,
+        "q0.25": 5296,
+        "q0.5": 6147,
+        "q0.75": 6842,
+        "q1": 8453
+      },
+      "sample_library_size_quantiles": {
+        "q0": 4472,
+        "q0.25": 14319.75,
+        "q0.5": 19290.5,
+        "q0.75": 24265,
+        "q1": 49868
+      },
+      "counts_are_integers": true,
+      "gene_ids_aligned": true,
+      "context_labels_observed": [
+        "A"
+      ],
+      "target_labels_observed": [
+        "non-targeting"
+      ],
+      "n_ntc_ids_observed": 46,
+      "obs_columns": [
+        "target_gene",
+        "context",
+        "ntc_id"
+      ],
+      "backed": true
+    },
+    {
+      "context": "B",
+      "alias": "${VCC_DATA_ROOT}/context_B.h5ad",
+      "sha256": "41557555b3febf6db19fd930b4dd7db88941840077bf985d14dfff959c782380",
+      "bytes": 210966111,
+      "n_obs": 18400,
+      "n_vars": 18533,
+      "nnz": 101546777,
+      "stored_dtype": "float32",
+      "encoding": "csr_matrix",
+      "sparsity": 0.70221515,
+      "sample_cells": 64,
+      "sample_nnz": 364003,
+      "sample_sparsity": 0.69311245,
+      "library_size_quantiles": {
+        "q0": 710,
+        "q0.25": 15721.5,
+        "q0.5": 19946,
+        "q0.75": 24708.75,
+        "q1": 42666
+      },
+      "detected_gene_quantiles": {
+        "q0": 580,
+        "q0.25": 5197,
+        "q0.5": 5756,
+        "q0.75": 6241,
+        "q1": 7649
+      },
+      "sample_library_size_quantiles": {
+        "q0": 3043,
+        "q0.25": 16964,
+        "q0.5": 19001.5,
+        "q0.75": 23944.25,
+        "q1": 37219
+      },
+      "counts_are_integers": true,
+      "gene_ids_aligned": true,
+      "context_labels_observed": [
+        "B"
+      ],
+      "target_labels_observed": [
+        "non-targeting"
+      ],
+      "n_ntc_ids_observed": 46,
+      "obs_columns": [
+        "target_gene",
+        "context",
+        "ntc_id"
+      ],
+      "backed": true
+    },
+    {
+      "context": "C",
+      "alias": "${VCC_DATA_ROOT}/context_C.h5ad",
+      "sha256": "e090e7c7cfdd0006f689214ba38ba0cd2669578e89c9bc325b65f0bd940c02e0",
+      "bytes": 226056691,
+      "n_obs": 18400,
+      "n_vars": 18533,
+      "nnz": 108213983,
+      "stored_dtype": "float32",
+      "encoding": "csr_matrix",
+      "sparsity": 0.68266364,
+      "sample_cells": 64,
+      "sample_nnz": 372888,
+      "sample_sparsity": 0.68562159,
+      "library_size_quantiles": {
+        "q0": 3447,
+        "q0.25": 14414,
+        "q0.5": 20034,
+        "q0.75": 26741.5,
+        "q1": 50965
+      },
+      "detected_gene_quantiles": {
+        "q0": 1937,
+        "q0.25": 5182,
+        "q0.5": 6006,
+        "q0.75": 6720,
+        "q1": 8482
+      },
+      "sample_library_size_quantiles": {
+        "q0": 6513,
+        "q0.25": 13416,
+        "q0.5": 19930,
+        "q0.75": 25409.25,
+        "q1": 46970
+      },
+      "counts_are_integers": true,
+      "gene_ids_aligned": true,
+      "context_labels_observed": [
+        "C"
+      ],
+      "target_labels_observed": [
+        "non-targeting"
+      ],
+      "n_ntc_ids_observed": 46,
+      "obs_columns": [
+        "target_gene",
+        "context",
+        "ntc_id"
+      ],
+      "backed": true
+    }
+  ],
+  "warnings": [],
+  "read_mode": {
+    "anndata_backed": "r",
+    "csr_chunks": true,
+    "densified_full_matrix": false,
+    "sample_cells": 64,
+    "chunk_rows": 128,
+    "max_chunk_bytes": 8388608,
+    "max_chunk_bytes_seen": 3274736
+  },
+  "memory": {
+    "ram_limit_bytes": 8589934592,
+    "peak_rss_bytes": 184270848,
+    "limits_respected": true,
+    "platform_rss": "ru_maxrss"
+  },
+  "duration_s": 4.991,
+  "phase_switch": {
+    "active_stage": "validation",
+    "switch_to": "final",
+    "validation_bundle_env": "VCC_DATA_ROOT",
+    "final_bundle_env": "VCC_DATA_ROOT_FINAL",
+    "validation_contexts_default": [
+      "A",
+      "B",
+      "C"
+    ],
+    "final_contexts_default": [
+      "D",
+      "E",
+      "F"
+    ],
+    "context_order": "phase manifest order",
+    "target_panel": "pert_counts.csv inside the bundle for that phase",
+    "final_controls_not_before": "2026-10-22",
+    "final_download_attempted": false,
+    "final_download_implemented": false
+  },
+  "manifest": {
+    "season": "2026",
+    "partition": "val",
+    "panel_id": "vcc2026-val-1",
+    "contexts": [
+      "A",
+      "B",
+      "C"
+    ],
+    "pert_col": "target_gene",
+    "context_col": "context",
+    "control_label": "non-targeting",
+    "n_genes": 18533,
+    "n_constructs": 300,
+    "per_context": {
+      "A": {
+        "n_perturbations": 300,
+        "control_cells": 18400,
+        "ground_truth_cells": 138400,
+        "n_ntc_ids": 46
+      },
+      "B": {
+        "n_perturbations": 300,
+        "control_cells": 18400,
+        "ground_truth_cells": 138400,
+        "n_ntc_ids": 46
+      },
+      "C": {
+        "n_perturbations": 300,
+        "control_cells": 18400,
+        "ground_truth_cells": 138400,
+        "n_ntc_ids": 46
+      }
+    },
+    "cells_per_pert": 400
+  }
+}

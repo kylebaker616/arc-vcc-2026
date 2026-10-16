@@ -1,0 +1,6 @@
+# Optional CUDA group. Not installed by `uv sync` or by the default bootstrap.
+# scripts/bootstrap_runpod.sh --with-cuda selects the wheel index from nvidia-smi
+# and installs torch==2.14.1 on Linux only. C03 does not pass --with-cuda.
+# PyPI torch 2.14.1 was observed on 2026-10-15. A mismatched driver CUDA version
+# fails closed instead of falling back to another build.
+torch==2.14.1

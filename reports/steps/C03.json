@@ -1,0 +1,301 @@
+{
+  "step": "C03",
+  "status": "blocked",
+  "generated_at": "2026-10-15T20:54:06Z",
+  "git": {
+    "sha": null,
+    "initialized": true,
+    "commit_created": false,
+    "root": "vcc-implementation",
+    "status_short": "?? .gitignore\n?? .python-version\n?? README.md\n?? configs/\n?? data/\n?? docs/\n?? pyproject.toml\n?? reports/\n?? requirements/\n?? scripts/\n?? src/\n?? tests/\n?? uv.lock",
+    "diff_stat": "",
+    "diff_summary": "?? .gitignore\n?? .python-version\n?? README.md\n?? configs/\n?? data/\n?? docs/\n?? pyproject.toml\n?? reports/\n?? requirements/\n?? scripts/\n?? src/\n?? tests/\n?? uv.lock"
+  },
+  "environment": {
+    "python": "3.12.13",
+    "python_implementation": "CPython",
+    "os": "Darwin",
+    "os_release": "23.4.0",
+    "os_version": "14.4",
+    "arch": "arm64",
+    "platform": "macOS-14.4-arm64-arm-64bit"
+  },
+  "commands": [
+    {
+      "command": "bash -n scripts/lib/common.sh",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "bash -n scripts/bootstrap_runpod.sh",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "bash -n scripts/remote_health.sh",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "bash -n scripts/sync_code.sh",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "bash -n scripts/watchdog.sh",
+      "exit_code": 0,
+      "output": ""
+    },
+    {
+      "command": "uv run ruff check .",
+      "exit_code": 0,
+      "output": "\u001b[1;32mAll checks passed!\u001b[0m"
+    },
+    {
+      "command": "bash scripts/bootstrap_runpod.sh --dry-run",
+      "exit_code": 0,
+      "output": "dry-run: uv python install 3.12\ndry-run: uv sync --frozen\ndry-run: uv tool install vcc-cli\ndry-run: cuda group skipped\ndry-run: one health check, then exit\ndry-run: no pod, no payment, no dataset download, no training"
+    },
+    {
+      "command": "bash scripts/sync_code.sh --dry-run push",
+      "exit_code": 0,
+      "output": "dry-run: mode push\ndry-run: exclude file scripts/rsync-excludes.txt\ndry-run: destination repo path is the remote workspace checkout\ndry-run: no connection opened\ndry-run: checkpoints and training matrices are excluded"
+    },
+    {
+      "command": "bash scripts/watchdog.sh",
+      "exit_code": 0,
+      "output": "{\n  \"collect_s\": 0.007312,\n  \"cpu_count\": 8,\n  \"disks\": {\n    \"container_root\": {\n      \"exists\": true,\n      \"free_bytes\": 9185886208,\n      \"label\": \"/\",\n      \"total_bytes\": 245107195904,\n      \"used_bytes\": 235921309696\n    }\n  },\n  \"elapsed_s\": 0.007314,\n  \"gpu\": {\n    \"cuda_driver_visible\": false,\n    \"present\": false\n  },\n  \"kind\": \"watchdog\",\n  \"memory_available_bytes\": 1311260672,\n  \"memory_total_bytes\": 8589934592,\n  \"notebook_server_started\": false,\n  \"open_file_limit_hard\": 9223372036854775807,\n  \"open_file_limit_soft\": 1048576,\n  \"persistent_root_distinct_from_container\": null,\n  \"persistent_root_label\": null,\n  \"single_shot\": true,\n  \"warnings\": [\n    \"measured root filesystem has under 20 GiB free\",\n    \"available RAM is under 8 GiB\"\n  ]\n}"
+    },
+    {
+      "command": "uv run pytest -q",
+      "exit_code": 0,
+      "output": "........................................................................ [ 93%]\n.....                                                                    [100%]\n77 passed in 6.72s\n"
+    },
+    {
+      "command": "vcc --help",
+      "exit_code": 0,
+      "output": "Usage: vcc [OPTIONS] COMMAND [ARGS]...\n\n  vcc \u2014 submit predictions to the Virtual Cell Challenge.\n\n  Run `vcc version` for version details, or `vcc COMMAND --help` for a\n  command.\n\nOptions:\n  --json           Emit machine-readable JSON instead of human-readable text.\n  --profile TEXT   Named credential profile [env: VCC_PROFILE].\n  --endpoint TEXT  Base URL of the VCC site to talk to [env: VCC_ENDPOINT].\n  --version        Show the vcc version and exit.\n  -h, --help       Show this message and exit.\n\nCommands:\n  cancel    Abandon an in-progress submission, freeing your team's slot.\n  datasets  List and download Virtual Cell Challenge reference data.\n  login     Authenticate with a VCC API token.\n  logout    Remove the stored credential for the active profile.\n  prep      Validate, slim, normalize, and package an .h5ad into a .vcc.\n  sample    Generate a random, valid dummy prediction for testing `vcc...\n  skill     Install the VCC agent skill into your coding agent (Claude...\n  status    Show the status (and scores, once published) of one submission.\n  submit    Upload a prediction and start scoring.\n  version   Print the vcc version.\n  whoami    Show the authenticated account, team, and whether you can...\n"
+    }
+  ],
+  "local_bootstrap_ready": true,
+  "remote_worker_healthy": false,
+  "remote_health_status": "not_run",
+  "mounted_storage_persistent": false,
+  "price_and_capacity_logged": true,
+  "owner_approval": {
+    "status": "pending",
+    "approved_at": null,
+    "pod_created_by_agent": false,
+    "payment_by_agent": false,
+    "credentials_exposed": false,
+    "required_action": "Compare this card with the live RunPod UI. Record the actual GPU hour, host RAM, vCPU count, and storage price, then provision the pod and the network volume there. An agent does not create the pod or pay."
+  },
+  "bill": {
+    "quote": false,
+    "source_url": "https://www.runpod.io/pricing",
+    "source_page_updated": "2026-10-08",
+    "captured_on": "2026-10-15",
+    "currency": "USD",
+    "hours_per_month": 730,
+    "preferred_sku": {
+      "gpu": "RTX 3090",
+      "vram_gb": 24,
+      "cloud": "community",
+      "gpu_usd_per_hour": "0.22",
+      "host_ram_gb_min": 64,
+      "host_ram_usd_per_hour": "0.00",
+      "host_ram_billing": "included_in_pod_hour",
+      "vcpus_min": 8,
+      "vcpu_usd_per_hour": "0.00",
+      "vcpu_billing": "included_in_pod_hour",
+      "spot": false,
+      "reject_if_host_ram_gb_below": 64,
+      "reject_if_vcpus_below": 8
+    },
+    "storage": {
+      "network_volume_gb": 200,
+      "network_tier": "standard_under_1tb",
+      "network_usd_per_gb_month": "0.07",
+      "network_usd_per_hour": "0.02",
+      "network_bills_while_pod_stopped": true,
+      "container_disk_gb": 30,
+      "container_disk_usd_per_gb_month_running": "0.10",
+      "pod_volume_gb": 0,
+      "pod_volume_usd": "0.00",
+      "where_training_data_lives": "network_volume"
+    },
+    "scenarios": {
+      "c03_bootstrap": {
+        "name": "c03_bootstrap",
+        "authorized": false,
+        "gpu": "RTX 3090",
+        "cloud": "community",
+        "gpu_hours": 1,
+        "gpu_usd_per_hour": "0.22",
+        "gpu_usd": "0.22",
+        "host_ram_usd": "0.00",
+        "vcpu_usd": "0.00",
+        "storage_hours": 336,
+        "network_volume_usd": "6.44",
+        "container_disk_usd": "0.00",
+        "pod_volume_usd": "0.00",
+        "total_usd": "6.67",
+        "note": "One bootstrap hour plus the network volume kept for the stated storage window. Deploy only after the owner approves the live UI price."
+      },
+      "network_volume_full_month_plus_one_gpu_hour": {
+        "name": "network_volume_full_month_plus_one_gpu_hour",
+        "authorized": false,
+        "gpu": "RTX 3090",
+        "cloud": "community",
+        "gpu_hours": 1,
+        "gpu_usd_per_hour": "0.22",
+        "gpu_usd": "0.22",
+        "host_ram_usd": "0.00",
+        "vcpu_usd": "0.00",
+        "storage_hours": 730,
+        "network_volume_usd": "14.00",
+        "container_disk_usd": "0.00",
+        "pod_volume_usd": "0.00",
+        "total_usd": "14.22",
+        "note": "Storage keeps billing after the pod is stopped, until the volume is deleted."
+      },
+      "idle_pod_left_running": {
+        "name": "idle_pod_left_running",
+        "authorized": false,
+        "gpu": "RTX 3090",
+        "cloud": "community",
+        "gpu_hours": 24,
+        "gpu_usd_per_hour": "0.22",
+        "gpu_usd": "5.28",
+        "host_ram_usd": "0.00",
+        "vcpu_usd": "0.00",
+        "storage_hours": 24,
+        "network_volume_usd": "0.46",
+        "container_disk_usd": "0.10",
+        "pod_volume_usd": "0.00",
+        "total_usd": "5.84",
+        "note": "Cost if the pod is left running with no workload. Scripts do not do this."
+      },
+      "later_gate_not_authorized": {
+        "name": "later_gate_not_authorized",
+        "authorized": false,
+        "gpu": "RTX 3090",
+        "cloud": "community",
+        "gpu_hours": 20,
+        "gpu_usd_per_hour": "0.22",
+        "gpu_usd": "4.40",
+        "host_ram_usd": "0.00",
+        "vcpu_usd": "0.00",
+        "storage_hours": 336,
+        "network_volume_usd": "6.44",
+        "container_disk_usd": "0.08",
+        "pod_volume_usd": "0.00",
+        "total_usd": "10.93",
+        "note": "Informational envelope for later steps. C03 does not authorize those hours."
+      },
+      "fallback_4090_if_3090_lacks_host_ram": {
+        "name": "fallback_4090_if_3090_lacks_host_ram",
+        "authorized": false,
+        "gpu": "RTX 4090",
+        "cloud": "community",
+        "gpu_hours": 1,
+        "gpu_usd_per_hour": "0.34",
+        "gpu_usd": "0.34",
+        "host_ram_usd": "0.00",
+        "vcpu_usd": "0.00",
+        "storage_hours": 336,
+        "network_volume_usd": "6.44",
+        "container_disk_usd": "0.00",
+        "pod_volume_usd": "0.00",
+        "total_usd": "6.79",
+        "note": "Use only when every RTX 3090 listing is under the host-RAM minimum. A cheaper card with too little RAM is rejected."
+      }
+    },
+    "projected_c03_total_usd": "6.67",
+    "agent_may_provision": false,
+    "checkout_required": "Compare this card with the live RunPod UI. Record the actual GPU hour, host RAM, vCPU count, and storage price, then provision the pod and the network volume there. An agent does not create the pod or pay."
+  },
+  "capacity": {
+    "gpu": "RTX 3090",
+    "gpu_vram_gb": 24,
+    "host_ram_gb_min": 64,
+    "vcpus_min": 8,
+    "network_volume_gb": 200,
+    "spot": false
+  },
+  "watchdog": {
+    "kind": "watchdog",
+    "single_shot": true,
+    "notebook_server_started": false,
+    "elapsed_s": 0.006288,
+    "collect_s": 0.006291,
+    "cpu_count": 8,
+    "open_file_limit_soft": 1048576,
+    "open_file_limit_hard": 9223372036854775807,
+    "memory_total_bytes": 8589934592,
+    "memory_available_bytes": 1376944128,
+    "disks": {
+      "container_root": {
+        "label": "/",
+        "exists": true,
+        "total_bytes": 245107195904,
+        "free_bytes": 9185886208,
+        "used_bytes": 235921309696
+      }
+    },
+    "persistent_root_label": null,
+    "persistent_root_distinct_from_container": null,
+    "gpu": {
+      "present": false,
+      "cuda_driver_visible": false
+    },
+    "warnings": [
+      "measured root filesystem has under 20 GiB free",
+      "available RAM is under 8 GiB"
+    ]
+  },
+  "local_health": {
+    "status": "not_a_worker",
+    "single_shot": true,
+    "notebook_server_started": false,
+    "torch_cuda_group_installed": false,
+    "failures": [],
+    "versions": {
+      "python": "3.12.13",
+      "torch": "not_installed",
+      "uv_exit_code": 0,
+      "vcc_exit_code": 0
+    }
+  },
+  "remote_health": null,
+  "training_started": false,
+  "large_download_started": false,
+  "notebook_server_started": false,
+  "secrets_loaded_for_training": false,
+  "duration_s": 7.928959,
+  "resources": {
+    "peak_rss_bytes": 108593152,
+    "memory_total_bytes": 8589934592,
+    "memory_available_bytes": 1376944128,
+    "disk_free_bytes": 9185886208,
+    "duration_s": 7.928959,
+    "gpu_hours": 0,
+    "cost_usd": "0.00"
+  },
+  "artifacts": {
+    "price_card": "configs/runtime/runpod_price_card.yaml",
+    "worker_doc": "docs/runpod_worker.md",
+    "bootstrap": "scripts/bootstrap_runpod.sh",
+    "remote_health": "scripts/remote_health.sh",
+    "sync_code": "scripts/sync_code.sh",
+    "watchdog": "scripts/watchdog.sh",
+    "cuda_optional_group": "requirements/cuda.txt"
+  },
+  "diff_summary": "?? .gitignore\n?? .python-version\n?? README.md\n?? configs/\n?? data/\n?? docs/\n?? pyproject.toml\n?? reports/\n?? requirements/\n?? scripts/\n?? src/\n?? tests/\n?? uv.lock",
+  "failures": [],
+  "blockers": [
+    "owner has not approved a pod or a network volume",
+    "remote health has not run; no worker was provisioned"
+  ],
+  "next_step": "Owner approves the live RunPod UI price, creates one non-spot pod with at least 64 GB host RAM and 8 vCPUs plus a 200 GB network volume, then runs scripts/bootstrap_runpod.sh on that worker. C04 stays blocked until reports/steps/remote_health.json records a network volume."
+}

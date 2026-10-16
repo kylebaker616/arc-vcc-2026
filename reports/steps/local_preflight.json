@@ -1,0 +1,85 @@
+{
+  "kind": "local_preflight",
+  "status": "not_a_worker",
+  "worker": false,
+  "single_shot": true,
+  "notebook_server_started": false,
+  "training_started": false,
+  "large_download_started": false,
+  "secrets_read": false,
+  "volume_kind": null,
+  "warnings": [],
+  "environment": {
+    "python": "3.12.13",
+    "python_implementation": "CPython",
+    "os": "Darwin",
+    "os_release": "23.4.0",
+    "os_version": "14.4",
+    "arch": "arm64",
+    "platform": "macOS-14.4-arm64-arm-64bit"
+  },
+  "git": {
+    "sha": null,
+    "initialized": true,
+    "commit_created": false,
+    "root": "vcc-implementation",
+    "status_short": "?? .gitignore\n?? .python-version\n?? README.md\n?? configs/\n?? data/\n?? docs/\n?? pyproject.toml\n?? reports/\n?? requirements/\n?? scripts/\n?? src/\n?? tests/\n?? uv.lock",
+    "diff_stat": "",
+    "diff_summary": "?? .gitignore\n?? .python-version\n?? README.md\n?? configs/\n?? data/\n?? docs/\n?? pyproject.toml\n?? reports/\n?? requirements/\n?? scripts/\n?? src/\n?? tests/\n?? uv.lock"
+  },
+  "versions": {
+    "python": "3.12.13",
+    "uv": {
+      "command": "uv --version",
+      "exit_code": 0,
+      "output": "uv 0.12.1 (329541a50 2026-07-31 aarch64-apple-darwin)\n"
+    },
+    "vcc": {
+      "command": "vcc --version",
+      "exit_code": 0,
+      "output": "vcc 0.2.2\nPython 3.11.15 (macOS-14.4)\nbuild: release \u00b7 endpoint: https://virtualcellchallenge.org\n"
+    },
+    "torch": "not_installed",
+    "cuda_available": false
+  },
+  "torch_cuda_group_installed": false,
+  "watchdog": {
+    "kind": "watchdog",
+    "single_shot": true,
+    "notebook_server_started": false,
+    "elapsed_s": 0.006124,
+    "collect_s": 0.006127,
+    "cpu_count": 8,
+    "open_file_limit_soft": 1048576,
+    "open_file_limit_hard": 9223372036854775807,
+    "memory_total_bytes": 8589934592,
+    "memory_available_bytes": 1488519168,
+    "disks": {
+      "container_root": {
+        "label": "/",
+        "exists": true,
+        "total_bytes": 245107195904,
+        "free_bytes": 9185701888,
+        "used_bytes": 235921494016
+      }
+    },
+    "persistent_root_label": null,
+    "persistent_root_distinct_from_container": null,
+    "gpu": {
+      "present": false,
+      "cuda_driver_visible": false
+    },
+    "warnings": [
+      "measured root filesystem has under 20 GiB free",
+      "available RAM is under 8 GiB"
+    ]
+  },
+  "checks": [
+    {
+      "command": "vcc --help",
+      "exit_code": 0,
+      "output": "Usage: vcc [OPTIONS] COMMAND [ARGS]...\n\n  vcc \u2014 submit predictions to the Virtual Cell Challenge.\n\n  Run `vcc version` for version details, or `vcc COMMAND --help` for a\n  command.\n\nOptions:\n  --json           Emit machine-readable JSON instead of human-readable text.\n  --profile TEXT   Named credential profile [env: VCC_PROFILE].\n  --endpoint TEXT  Base URL of the VCC site to talk to [env: VCC_ENDPOINT].\n  --version        Show the vcc version and exit.\n  -h, --help       Show this message and exit.\n\nCommands:\n  cancel    Abandon an in-progress submission, freeing your team's slot.\n  datasets  List and download Virtual Cell Challenge reference data.\n  login     Authenticate with a VCC API token.\n  logout    Remove the stored credential for the active profile.\n  prep      Validate, slim, normalize, and package an .h5ad into a .vcc.\n  sample    Generate a random, valid dummy prediction for testing `vcc...\n  skill     Install the VCC agent skill into your coding agent (Claude...\n  status    Show the status (and scores, once published) of one submission.\n  submit    Upload a prediction and start scoring.\n  version   Print the vcc version.\n  whoami    Show the authenticated account, team, and whether you can...\n"
+    }
+  ],
+  "failures": []
+}
